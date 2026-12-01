@@ -1,14 +1,33 @@
 # FXR MQTT API schema review
 
-Reviews of the supplied FXR MQTT OpenAPI specification against the service-check report dated 24 November 2026.
+All 58 service-check findings are organized into 11 groups. Each group PDF explains the current supplied schema, proposed corrections, examples and acceptance criteria.
 
-Each PDF includes current and proposed schema rules, examples, local line references and acceptance checks. Schema checks were performed locally. Firmware-dependent behavior is identified for confirmation against the applicable released build.
+The reviews compare the supplied OpenAPI JSON with the FXR MQTT API service-check report dated 24 November 2026. They identify differences between that report and the supplied copy, including items already corrected in that copy.
 
-| Group | Topic | Findings | PDF |
+## Group PDFs
+
+| Group | Topic | Findings | Document |
 |---|---|---|---|
-| 1 | Request fields, IDs and error codes | ASC-9, ASC-13, ASC-14, ASC-15, ASC-50 | [Read Group 1](pdfs/Group-1-MQTT-schema-ticket.pdf) |
-| 2 | User application commands | ASC-12, ASC-39, ASC-40, ASC-41, ASC-42 | [Read Group 2](pdfs/Group-2-user-application-schema-ticket.pdf) |
-| 3 | Reader modes, tag memory and tag events | ASC-6, ASC-7, ASC-8, ASC-16, ASC-24, ASC-29, ASC-33, ASC-34, ASC-57 | [Read Group 3](pdfs/Group-3-reader-mode-and-tag-event-schema-ticket.pdf) |
-| 4 | Network settings and hostname | ASC-1, ASC-17, ASC-18, ASC-27, ASC-28, ASC-30 | [Read Group 4](pdfs/Group-4-network-and-hostname-schema-ticket.pdf) |
+| 1 | Request fields IDs and error codes | ASC-9, ASC-13, ASC-14, ASC-15, ASC-50 | [PDF](pdfs/Group-1-MQTT-schema-ticket.pdf) |
+| 2 | User application commands | ASC-12, ASC-39, ASC-40, ASC-41, ASC-42 | [PDF](pdfs/Group-2-user-application-schema-ticket.pdf) |
+| 3 | Reader modes tag memory and tag events | ASC-6, ASC-7, ASC-8, ASC-16, ASC-24, ASC-29, ASC-33, ASC-34, ASC-57 | [PDF](pdfs/Group-3-reader-mode-and-tag-event-schema-ticket.pdf) |
+| 4 | Network settings and hostname | ASC-1, ASC-17, ASC-18, ASC-27, ASC-28, ASC-30 | [PDF](pdfs/Group-4-network-and-hostname-schema-ticket.pdf) |
+| 5 | Data connections batching retention and alerts | ASC-2, ASC-3, ASC-4, ASC-5, ASC-32 | [PDF](pdfs/Group-5-data-connections-and-event-settings-ticket.pdf) |
+| 6 | Time zones NTP reader status and versions | ASC-19, ASC-22, ASC-23, ASC-31, ASC-43, ASC-51, ASC-55, ASC-56 | [PDF](pdfs/Group-6-time-ntp-and-reader-status-ticket.pdf) |
+| 7 | GPIO and LED settings | ASC-20, ASC-44, ASC-52 | [PDF](pdfs/Group-7-GPIO-and-LED-schema-ticket.pdf) |
+| 8 | Region channels and radio settings | ASC-21, ASC-53, ASC-54 | [PDF](pdfs/Group-8-region-and-channel-schema-ticket.pdf) |
+| 9 | Antenna cable compensation | ASC-10, ASC-35, ASC-36 | [PDF](pdfs/Group-9-cable-compensation-schema-ticket.pdf) |
+| 10 | Logging levels and side effects | ASC-11, ASC-37, ASC-45, ASC-58 | [PDF](pdfs/Group-10-logging-schema-ticket.pdf) |
+| 11 | Certificates firmware and app installation | ASC-25, ASC-26, ASC-38, ASC-46, ASC-47, ASC-48, ASC-49 | [PDF](pdfs/Group-11-certificates-updates-and-installation-ticket.pdf) |
 
-The reviews flag differences between the service-check report and the supplied specification, including findings already addressed in that copy.
+## Earlier ticket and editable documents
+
+- [ASC-9 individual ticket PDF](pdfs/ASC-9-MQTT-schema-ticket.pdf)
+- [ASC-9 editable Word ticket](documents/ASC-9-MQTT-schema-ticket.docx)
+- [Group 1 editable Word document](documents/Group-1-MQTT-schema-ticket.docx)
+
+## Validation and firmware decisions
+
+The PDFs include selected local schema checks. Runtime reader behavior comes from the source review and requires confirmation against the applicable released firmware. Firmware-owner decisions and release differences are stated within the relevant group.
+
+The documents propose specification and documentation changes. Reported firmware defects, asynchronous completion behavior, model-dependent capabilities and runtime-dependent limits require their corresponding implementation or device verification.
