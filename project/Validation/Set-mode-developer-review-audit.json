@@ -1,0 +1,3503 @@
+{
+  "Developer": {
+    "file": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Developer Updates\\openAPISpec 16.yaml",
+    "sha256": "51916258a365f4f2885230b31736df1b8ac157f028e1b6ab63037a9b9d5160be",
+    "tests": {
+      "inventory_settings": {
+        "valid": false,
+        "matching_branches": [
+          0,
+          1
+        ]
+      },
+      "portal_settings": {
+        "valid": false,
+        "matching_branches": [
+          0,
+          1
+        ]
+      },
+      "interval_missing_unit_accepted": true,
+      "interval_negative_accepted": true,
+      "trigger_missing_port_accepted": true,
+      "trigger_port_zero_accepted": true,
+      "empty_antennas_accepted": true,
+      "antenna_zero_accepted": true,
+      "reportFilter_empty_accepted": false,
+      "inventoryProtocol_empty_accepted": false,
+      "disabled_delay_nonzero_accepted": true,
+      "delay_256_accepted": true
+    },
+    "examples": [
+      {
+        "name": "set_mode",
+        "valid": true,
+        "errors": []
+      },
+      {
+        "name": "set_mode_default_FXR90",
+        "valid": true,
+        "errors": []
+      },
+      {
+        "name": "set_mode_TAG_FOCUS",
+        "valid": false,
+        "errors": [
+          {
+            "path": "modeSpecificSettings",
+            "validator": "oneOf",
+            "message": "{'interval': {'unit': 'seconds', 'value': 0}} is valid under each of {'$ref': '#/components/schemas/portalsettings.v1'}, {'$ref': '#/components/schemas/inventorysettings.v1'}"
+          }
+        ]
+      }
+    ],
+    "selected_nodes": [
+      {
+        "path": "#/components/schemas/inventorysettings.v1/properties/interval",
+        "schema": {
+          "type": "object",
+          "description": "The time interval (how often) to report each tag",
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "seconds",
+                "minutes",
+                "hours",
+                "days"
+              ]
+            },
+            "value": {
+              "type": "integer"
+            }
+          }
+        }
+      },
+      {
+        "path": "#/components/schemas/portalsettings.v1/properties/startTrigger",
+        "schema": {
+          "type": "object",
+          "description": "The GPI trigger to start reads on the portal",
+          "properties": {
+            "port": {
+              "type": "integer",
+              "description": "The GPI port to signal. If absent, port 1 is used."
+            },
+            "signal": {
+              "type": "string",
+              "enum": [
+                "HIGH",
+                "LOW"
+              ],
+              "description": "The signal value for the trigger. If absent, signal LOW is used"
+            }
+          }
+        }
+      },
+      {
+        "path": "#/components/schemas/portalsettings.v1/properties/startTrigger/properties/port",
+        "schema": {
+          "type": "integer",
+          "description": "The GPI port to signal. If absent, port 1 is used."
+        }
+      },
+      {
+        "path": "#/components/schemas/portalsettings.v1/properties/startTrigger/properties/signal",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "HIGH",
+            "LOW"
+          ],
+          "description": "The signal value for the trigger. If absent, signal LOW is used"
+        }
+      },
+      {
+        "path": "#/components/schemas/operatingMode.v1/properties/antennas",
+        "schema": {
+          "type": "array",
+          "description": "\n\n\n\n\n An array of integers representing the antenna ports to use to read tags.\n\n If absent, all antenna ports are used.",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      {
+        "path": "#/components/schemas/operatingMode.v1/properties/filter",
+        "schema": {
+          "$ref": "#/components/schemas/tagidfilter.v1"
+        }
+      },
+      {
+        "path": "#/components/schemas/operatingMode.v1/properties/inventoryProtocol",
+        "schema": {
+          "$ref": "#/components/schemas/inventoryProtocol.v1"
+        }
+      },
+      {
+        "path": "#/components/schemas/operatingMode.v1/properties/transmitPower",
+        "schema": {
+          "oneOf": [
+            {
+              "type": "number",
+              "description": "Single value applies to all antennas"
+            },
+            {
+              "type": "array",
+              "description": "Each value applies to each antenna in the antennas array\nArray length must match antennas array length",
+              "items": {
+                "type": "number"
+              }
+            }
+          ],
+          "description": "\n\n\n\n\n Desired Transmit Power (in dbm).\n\n If absent, the value is set to 27 dbm.\n\n Cross-field constraint: when provided as an array, the array length must match the size of antennas."
+        }
+      },
+      {
+        "path": "#/components/schemas/gpi.v1/properties/port",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "enum": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "GPI Port Number"
+        }
+      },
+      {
+        "path": "#/components/schemas/gpi.v1/properties/signal",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "HIGH",
+            "LOW"
+          ],
+          "description": "Transition to this GPI will trigger event"
+        }
+      },
+      {
+        "path": "#/components/schemas/operatingMode.v1/properties/query",
+        "schema": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/query.v1"
+            },
+            {
+              "type": "array",
+              "description": "Each value applies to each antenna in the antennas array\nArray length must match antennas array length",
+              "items": {
+                "$ref": "#/components/schemas/query.v1"
+              }
+            }
+          ],
+          "description": "\n\n\n\n\n Gen2 query parameters. See Gen2 spec for details.\n\n If absent, \"sel\" is set to ALL, session is set to 1, target is set to A, and tag population set to 1.\n\n Cross-field constraints: cannot be configured at the same time as filter with prefix; when provided as an array, the array length must match the size of antennas."
+        }
+      },
+      {
+        "path": "#/components/schemas/select.v1/properties/membank",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "EPC",
+            "TID",
+            "USER",
+            "RES"
+          ],
+          "description": "Membank Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "#/components/schemas/select.v1/properties/pointer",
+        "schema": {
+          "type": "integer",
+          "description": "Pointer Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "#/components/schemas/select.v1/properties/length",
+        "schema": {
+          "type": "integer",
+          "description": "Length Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "#/components/schemas/select.v1/properties/mask",
+        "schema": {
+          "type": "string",
+          "description": "Mask Field (see EPC Gen2 Spec). The value must be a hex string (only values 0-9 and a-f) and must have an even number of characters. "
+        }
+      },
+      {
+        "path": "#/components/schemas/operatingMode.v1/properties/delayAfterSelects",
+        "schema": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65,
+          "description": "Duration in milliseconds to wait after issuing the final select before issuing a query. If absent, the minimum time will be used. "
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_read.v1/properties/config/properties/membank",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "EPC",
+            "TID",
+            "USER",
+            "RESERVED"
+          ],
+          "description": "Membank Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_read.v1/properties/config/properties/wordPointer",
+        "schema": {
+          "type": "integer",
+          "description": "WordPtr Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_read.v1/properties/config/properties/wordCount",
+        "schema": {
+          "type": "integer",
+          "description": "WordPtr Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_write.v1/properties/config/properties/membank",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "EPC",
+            "TID",
+            "USER",
+            "RESERVED"
+          ],
+          "description": "Membank Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_write.v1/properties/config/properties/wordPointer",
+        "schema": {
+          "type": "integer",
+          "description": "WordPtr Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_write.v1/properties/config/properties/data",
+        "schema": {
+          "type": "string",
+          "description": "Data Field (see EPC Gen2 Spec) Hex string indicating the word(s) to be written. Unlike the Gen2 Spec, the length of the data field can be more than a single 16 bit word. However, the length of the string must be a multiple of 16 bit words",
+          "example": "11112222"
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_write.v1/properties/config/properties/blockSize",
+        "schema": {
+          "type": "integer",
+          "description": "Block size - if set to non-zero value, the reader will use the BlockWrite command set write the data (and not the simple Write command). The value indicates the number of 16-bit words to use for each block"
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_access.v1/properties/config/properties/password",
+        "schema": {
+          "type": "string",
+          "description": "Password Field (see EPC Gen2 Spec)\nMust be a hex string with 8 hex characters. "
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_lock.v1/properties/config/properties/actions",
+        "schema": {
+          "type": "array",
+          "description": "Payload Field (see EPC Gen2 Spec)",
+          "items": {
+            "type": "string",
+            "enum": [
+              "PERMALOCK_USER_BANK",
+              "WRITE_LOCK_USER_BANK",
+              "WRITE_UNLOCK_USER_BANK",
+              "WRITE_UNLOCK_USER_BANK",
+              "WRITE_LOCK_TID_BANK",
+              "WRITE_UNLOCK_TID_BANK",
+              "PERMALOCK_EPC_BANK",
+              "WRITE_LOCK_EPC_BANK",
+              "PERMALOCK_ACCESS_PASSWORD",
+              "READ_WRITE_LOCK_ACCESS_PASSWORD",
+              "READ_WRITE_UNLOCK_ACCESS_PASSWORD",
+              "PERMALOCK_KILL_PASSWORD",
+              "READ_WRITE_LOCK_KILL_PASSWORD",
+              "READ_WRITE_UNLOCK_KILL_PASSWORD"
+            ]
+          }
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_kill.v1/properties/config/properties/password",
+        "schema": {
+          "type": "string",
+          "description": "Password Field (see EPC Gen2 Spec)\nMust be a hex string with 8 hex characters. "
+        }
+      },
+      {
+        "path": "#/components/schemas/operatingMode.v1/properties/delayBetweenAntennaCycles",
+        "schema": {
+          "$ref": "#/components/schemas/delayBetweenAntennaCycles.v1"
+        }
+      },
+      {
+        "path": "#/components/schemas/operatingMode.v1/properties/reportFilter",
+        "schema": {
+          "description": "Controls when and how often a tag is reported.\n\nCross-field constraints:\n- Cannot be set while in INVENTORY mode.\n- Cannot be set at the same time as accesses.\n- Cannot be set at the same time as tagMetaData containing RESERVED/EPC/TID/USER unless addl_keys is configured.",
+          "$ref": "#/components/schemas/tagReportFilter.v1"
+        }
+      },
+      {
+        "path": "#/components/schemas/operatingMode.v1/properties/rssiFilter",
+        "schema": {
+          "$ref": "#/components/schemas/rssiFilter.v1"
+        }
+      },
+      {
+        "path": "payload/allOf/1/properties/linkProfile",
+        "schema": {
+          "type": "number",
+          "description": "Link profile identifier.",
+          "example": 3
+        }
+      }
+    ],
+    "inventory_description": "Reader settings for inventory mode. If absent, the reader will report each tag on each antenna once per minute.",
+    "interval_schema": {
+      "type": "object",
+      "description": "The time interval (how often) to report each tag",
+      "properties": {
+        "unit": {
+          "type": "string",
+          "enum": [
+            "seconds",
+            "minutes",
+            "hours",
+            "days"
+          ]
+        },
+        "value": {
+          "type": "integer"
+        }
+      }
+    },
+    "trigger_schema": {
+      "type": "object",
+      "description": "The GPI trigger to start reads on the portal",
+      "properties": {
+        "port": {
+          "type": "integer",
+          "description": "The GPI port to signal. If absent, port 1 is used."
+        },
+        "signal": {
+          "type": "string",
+          "enum": [
+            "HIGH",
+            "LOW"
+          ],
+          "description": "The signal value for the trigger. If absent, signal LOW is used"
+        }
+      }
+    },
+    "top_properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "SIMPLE",
+          "INVENTORY",
+          "PORTAL",
+          "CONVEYOR",
+          "CUSTOM",
+          "DIRECTIONALITY"
+        ],
+        "description": "The type of mode of operation ",
+        "default": "SIMPLE"
+      },
+      "modeSpecificSettings": {
+        "description": "One of inventorySettings or portalSettings, depending on the selected mode type.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/inventorysettings.v1"
+          },
+          {
+            "$ref": "#/components/schemas/portalsettings.v1"
+          },
+          {
+            "$ref": "#/components/schemas/directionality.v1"
+          }
+        ]
+      },
+      "environment": {
+        "type": "string",
+        "enum": [
+          "LOW_INTERFERENCE",
+          "HIGH_INTERFERENCE",
+          "VERY_HIGH_INTERFERENCE",
+          "AUTO_DETECT",
+          "DEMO"
+        ],
+        "description": "\n\n\n\n\n  The type of environment in which the reader operates. Along with the regulatory configuration of the reader, the environment parameter will set the default link profile parameters (i.e., Miller mode, BLF, Tari, etc.) and the receiver dynamic range (interference immunity).\n\n  LOW_INTERFERENCE:  The reader is operating in an environment when the likelihood of interference is very low or only occurs for very brief periods of time (defined as a single interrogator environment in the Gen2 and ISO standards).\n\n  HIGH_INTERFERENCE: The reader is operating in the presence of other readers (defined as a multi-interrogator or dense interrogator environment in the Gen2 and ISO standards).\n\n  VERY_HIGH_INTERFERENCE: The reader is operating in an environment where the number of readers is greater than the number of available channels, or when interfering readers are in very close proximity to each other.\n\n  AUTO_DETECT: This will cause the reader to try and assess the environment and adjust accordingly. \n\n  DEMO: Should be used when demonstrating the maximum performance (fastest read rate) of a reader. This assumes no other readers in the environment.\n\n  If absent, the environment is set to HIGH_INTERFERENCE",
+        "default": "HIGH_INTERFERENCE"
+      },
+      "antennas": {
+        "type": "array",
+        "description": "\n\n\n\n\n An array of integers representing the antenna ports to use to read tags.\n\n If absent, all antenna ports are used.",
+        "items": {
+          "type": "integer"
+        }
+      },
+      "filter": {
+        "$ref": "#/components/schemas/tagidfilter.v1"
+      },
+      "inventoryProtocol": {
+        "$ref": "#/components/schemas/inventoryProtocol.v1"
+      },
+      "transmitPower": {
+        "oneOf": [
+          {
+            "type": "number",
+            "description": "Single value applies to all antennas"
+          },
+          {
+            "type": "array",
+            "description": "Each value applies to each antenna in the antennas array\nArray length must match antennas array length",
+            "items": {
+              "type": "number"
+            }
+          }
+        ],
+        "description": "\n\n\n\n\n Desired Transmit Power (in dbm).\n\n If absent, the value is set to 27 dbm.\n\n Cross-field constraint: when provided as an array, the array length must match the size of antennas."
+      },
+      "antennaStopCondition": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/antennaStopCondition.v1"
+          },
+          {
+            "type": "array",
+            "description": "Each value applies to each antenna in the antennas array\nArray length must match antennas array length",
+            "items": {
+              "$ref": "#/components/schemas/antennaStopCondition.v1"
+            }
+          }
+        ],
+        "description": "\n\n\n\n\n Stop Condition for antennas. \n\n If absent, the antenna stop condition is set to run a single inventory round for no longer than 1/N seconds. Where N is the number of enabled antennas."
+      },
+      "query": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/query.v1"
+          },
+          {
+            "type": "array",
+            "description": "Each value applies to each antenna in the antennas array\nArray length must match antennas array length",
+            "items": {
+              "$ref": "#/components/schemas/query.v1"
+            }
+          }
+        ],
+        "description": "\n\n\n\n\n Gen2 query parameters. See Gen2 spec for details.\n\n If absent, \"sel\" is set to ALL, session is set to 1, target is set to A, and tag population set to 1.\n\n Cross-field constraints: cannot be configured at the same time as filter with prefix; when provided as an array, the array length must match the size of antennas."
+      },
+      "selects": {
+        "description": "\n\n\n\n\n Gen2 select parameters. See Gen2 spec for details.\n\n If absent, no select will be issued. Cannot be set when filter with prefix type is also set. \n\n If there is an array of select objects, all of the selects in the array will be applied to all antennas.\n \n If there is an array of array of select objects, each array of select objects will apply to each antenna. The array of arrays must have the same number of entries as the antennas array.",
+        "oneOf": [
+          {
+            "items": {
+              "$ref": "#/components/schemas/select.v1"
+            }
+          },
+          {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/select.v1"
+              }
+            }
+          }
+        ],
+        "type": "array"
+      },
+      "delayAfterSelects": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65,
+        "description": "Duration in milliseconds to wait after issuing the final select before issuing a query. If absent, the minimum time will be used. "
+      },
+      "accesses": {
+        "description": "\n\n\n\n\n Gen2 access parameters. See Gen2 spec for details.\n\n If absent, no access will be issued. \n\n Cross-field constraints:\n - Cannot be set in INVENTORY mode.\n - Cannot be set at the same time as reportFilter.\n - Cannot be set at the same time as tagMetaData containing RESERVED/EPC/TID/USER.\n\n If there is an array of access objects, all of the accesss in the array will be applied to all antennas.\n \n If there is an array of array of access objects, each array of access objects will apply to each antenna. The array of arrays must have the same number of entries as the antennas array.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/access_cmds.v1"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/access_cmds.v1"
+            }
+          }
+        ]
+      },
+      "delayBetweenAntennaCycles": {
+        "$ref": "#/components/schemas/delayBetweenAntennaCycles.v1"
+      },
+      "tagMetaData": {
+        "$ref": "#/components/schemas/tagMetaData.v1"
+      },
+      "radioStartConditions": {
+        "description": "Controls when, after a start command is issued, the radio starts trying to inventory tags.\nThis is distinct from antennaStopCondition.\nCross-field constraint: cannot be set in PORTAL mode.\n",
+        "$ref": "#/components/schemas/radioStartConditions.v1"
+      },
+      "radioStopConditions": {
+        "description": "Controls when an ongoing radio operation completes.\nThis is distinct from antennaStopCondition.\nCross-field constraint: cannot be set in PORTAL mode.\n",
+        "$ref": "#/components/schemas/radioStopConditions.v1"
+      },
+      "reportFilter": {
+        "description": "Controls when and how often a tag is reported.\n\nCross-field constraints:\n- Cannot be set while in INVENTORY mode.\n- Cannot be set at the same time as accesses.\n- Cannot be set at the same time as tagMetaData containing RESERVED/EPC/TID/USER unless addl_keys is configured.",
+        "$ref": "#/components/schemas/tagReportFilter.v1"
+      },
+      "rssiFilter": {
+        "$ref": "#/components/schemas/rssiFilter.v1"
+      },
+      "component": {
+        "type": "string",
+        "description": "Legacy wrapper field retained for backward compatibility.",
+        "example": "RC"
+      },
+      "linkProfile": {
+        "type": "number",
+        "description": "Link profile identifier.",
+        "example": 3
+      },
+      "payload": {
+        "type": "string",
+        "description": "Legacy wrapper field retained for backward compatibility.",
+        "example": "status"
+      }
+    },
+    "response_keys": [
+      "200"
+    ],
+    "components": {
+      "operatingMode.v1": {
+        "title": "operatingMode",
+        "type": "object",
+        "description": "Represents the reader operating mode.\n\nCross-field constraints:\n- accesses is not allowed in INVENTORY mode.\n- query and filter with prefix cannot be configured at the same time.\n- radioStartConditions and radioStopConditions are not allowed in PORTAL mode.\n- reportFilter and accesses cannot both be set.\n- accesses cannot be set with tagMetaData containing RESERVED, EPC, TID, or USER.\n- reportFilter cannot be set with tagMetaData containing RESERVED, EPC, TID, or USER unless reportFilter.addl_keys is configured.\n- transmitPower array length, antennaStopCondition array length, and query array length must match the size of antennas.\n\nNote: DIRECTIONALITY mode is only supported by ATR7000 readers.",
+        "example": {
+          "type": "INVENTORY",
+          "antennas": [
+            1,
+            2,
+            3
+          ],
+          "transmitPower": 30.1,
+          "antennaStopCondition": [
+            {
+              "type": "DURATION",
+              "value": 500
+            },
+            {
+              "type": "INVENTORY_COUNT",
+              "value": 1
+            },
+            {
+              "type": "GPI",
+              "value": {
+                "port": 2,
+                "signal": "HIGH"
+              }
+            }
+          ],
+          "tagMetaData": [
+            "PC",
+            "CRC",
+            {
+              "userDefined": "readerABC"
+            }
+          ],
+          "rssiFilter": {
+            "threshold": -72
+          }
+        },
+        "examples": [
+          {
+            "type": "INVENTORY",
+            "antennas": [
+              1,
+              2,
+              3
+            ],
+            "transmitPower": 30.1,
+            "antennaStopCondition": [
+              {
+                "type": "DURATION",
+                "value": 500
+              },
+              {
+                "type": "INVENTORY_COUNT",
+                "value": 1
+              },
+              {
+                "type": "GPI",
+                "value": {
+                  "port": 2,
+                  "signal": "HIGH"
+                }
+              }
+            ],
+            "tagMetaData": [
+              "PC",
+              "CRC",
+              {
+                "userDefined": "readerABC"
+              }
+            ],
+            "rssiFilter": {
+              "threshold": -72
+            }
+          }
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "SIMPLE",
+              "INVENTORY",
+              "PORTAL",
+              "CONVEYOR",
+              "CUSTOM",
+              "DIRECTIONALITY"
+            ],
+            "description": "The type of mode of operation ",
+            "default": "SIMPLE"
+          },
+          "modeSpecificSettings": {
+            "description": "One of inventorySettings or portalSettings, depending on the selected mode type.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/inventorysettings.v1"
+              },
+              {
+                "$ref": "#/components/schemas/portalsettings.v1"
+              },
+              {
+                "$ref": "#/components/schemas/directionality.v1"
+              }
+            ]
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "LOW_INTERFERENCE",
+              "HIGH_INTERFERENCE",
+              "VERY_HIGH_INTERFERENCE",
+              "AUTO_DETECT",
+              "DEMO"
+            ],
+            "description": "\n\n\n\n\n  The type of environment in which the reader operates. Along with the regulatory configuration of the reader, the environment parameter will set the default link profile parameters (i.e., Miller mode, BLF, Tari, etc.) and the receiver dynamic range (interference immunity).\n\n  LOW_INTERFERENCE:  The reader is operating in an environment when the likelihood of interference is very low or only occurs for very brief periods of time (defined as a single interrogator environment in the Gen2 and ISO standards).\n\n  HIGH_INTERFERENCE: The reader is operating in the presence of other readers (defined as a multi-interrogator or dense interrogator environment in the Gen2 and ISO standards).\n\n  VERY_HIGH_INTERFERENCE: The reader is operating in an environment where the number of readers is greater than the number of available channels, or when interfering readers are in very close proximity to each other.\n\n  AUTO_DETECT: This will cause the reader to try and assess the environment and adjust accordingly. \n\n  DEMO: Should be used when demonstrating the maximum performance (fastest read rate) of a reader. This assumes no other readers in the environment.\n\n  If absent, the environment is set to HIGH_INTERFERENCE",
+            "default": "HIGH_INTERFERENCE"
+          },
+          "antennas": {
+            "type": "array",
+            "description": "\n\n\n\n\n An array of integers representing the antenna ports to use to read tags.\n\n If absent, all antenna ports are used.",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "filter": {
+            "$ref": "#/components/schemas/tagidfilter.v1"
+          },
+          "inventoryProtocol": {
+            "$ref": "#/components/schemas/inventoryProtocol.v1"
+          },
+          "transmitPower": {
+            "oneOf": [
+              {
+                "type": "number",
+                "description": "Single value applies to all antennas"
+              },
+              {
+                "type": "array",
+                "description": "Each value applies to each antenna in the antennas array\nArray length must match antennas array length",
+                "items": {
+                  "type": "number"
+                }
+              }
+            ],
+            "description": "\n\n\n\n\n Desired Transmit Power (in dbm).\n\n If absent, the value is set to 27 dbm.\n\n Cross-field constraint: when provided as an array, the array length must match the size of antennas."
+          },
+          "antennaStopCondition": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/antennaStopCondition.v1"
+              },
+              {
+                "type": "array",
+                "description": "Each value applies to each antenna in the antennas array\nArray length must match antennas array length",
+                "items": {
+                  "$ref": "#/components/schemas/antennaStopCondition.v1"
+                }
+              }
+            ],
+            "description": "\n\n\n\n\n Stop Condition for antennas. \n\n If absent, the antenna stop condition is set to run a single inventory round for no longer than 1/N seconds. Where N is the number of enabled antennas."
+          },
+          "query": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/query.v1"
+              },
+              {
+                "type": "array",
+                "description": "Each value applies to each antenna in the antennas array\nArray length must match antennas array length",
+                "items": {
+                  "$ref": "#/components/schemas/query.v1"
+                }
+              }
+            ],
+            "description": "\n\n\n\n\n Gen2 query parameters. See Gen2 spec for details.\n\n If absent, \"sel\" is set to ALL, session is set to 1, target is set to A, and tag population set to 1.\n\n Cross-field constraints: cannot be configured at the same time as filter with prefix; when provided as an array, the array length must match the size of antennas."
+          },
+          "selects": {
+            "description": "\n\n\n\n\n Gen2 select parameters. See Gen2 spec for details.\n\n If absent, no select will be issued. Cannot be set when filter with prefix type is also set. \n\n If there is an array of select objects, all of the selects in the array will be applied to all antennas.\n \n If there is an array of array of select objects, each array of select objects will apply to each antenna. The array of arrays must have the same number of entries as the antennas array.",
+            "oneOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/select.v1"
+                }
+              },
+              {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/select.v1"
+                  }
+                }
+              }
+            ],
+            "type": "array"
+          },
+          "delayAfterSelects": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 65,
+            "description": "Duration in milliseconds to wait after issuing the final select before issuing a query. If absent, the minimum time will be used. "
+          },
+          "accesses": {
+            "description": "\n\n\n\n\n Gen2 access parameters. See Gen2 spec for details.\n\n If absent, no access will be issued. \n\n Cross-field constraints:\n - Cannot be set in INVENTORY mode.\n - Cannot be set at the same time as reportFilter.\n - Cannot be set at the same time as tagMetaData containing RESERVED/EPC/TID/USER.\n\n If there is an array of access objects, all of the accesss in the array will be applied to all antennas.\n \n If there is an array of array of access objects, each array of access objects will apply to each antenna. The array of arrays must have the same number of entries as the antennas array.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/access_cmds.v1"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/access_cmds.v1"
+                }
+              }
+            ]
+          },
+          "delayBetweenAntennaCycles": {
+            "$ref": "#/components/schemas/delayBetweenAntennaCycles.v1"
+          },
+          "tagMetaData": {
+            "$ref": "#/components/schemas/tagMetaData.v1"
+          },
+          "radioStartConditions": {
+            "description": "Controls when, after a start command is issued, the radio starts trying to inventory tags.\nThis is distinct from antennaStopCondition.\nCross-field constraint: cannot be set in PORTAL mode.\n",
+            "$ref": "#/components/schemas/radioStartConditions.v1"
+          },
+          "radioStopConditions": {
+            "description": "Controls when an ongoing radio operation completes.\nThis is distinct from antennaStopCondition.\nCross-field constraint: cannot be set in PORTAL mode.\n",
+            "$ref": "#/components/schemas/radioStopConditions.v1"
+          },
+          "reportFilter": {
+            "description": "Controls when and how often a tag is reported.\n\nCross-field constraints:\n- Cannot be set while in INVENTORY mode.\n- Cannot be set at the same time as accesses.\n- Cannot be set at the same time as tagMetaData containing RESERVED/EPC/TID/USER unless addl_keys is configured.",
+            "$ref": "#/components/schemas/tagReportFilter.v1"
+          },
+          "rssiFilter": {
+            "$ref": "#/components/schemas/rssiFilter.v1"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "inventorysettings.v1": {
+        "title": "inventorySettings",
+        "type": "object",
+        "description": "Reader settings for inventory mode. If absent, the reader will report each tag on each antenna once per minute.",
+        "properties": {
+          "interval": {
+            "type": "object",
+            "description": "The time interval (how often) to report each tag",
+            "properties": {
+              "unit": {
+                "type": "string",
+                "enum": [
+                  "seconds",
+                  "minutes",
+                  "hours",
+                  "days"
+                ]
+              },
+              "value": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      },
+      "portalsettings.v1": {
+        "title": "portalSettings",
+        "type": "object",
+        "description": "Reader settings for portal mode.",
+        "properties": {
+          "startTrigger": {
+            "type": "object",
+            "description": "The GPI trigger to start reads on the portal",
+            "properties": {
+              "port": {
+                "type": "integer",
+                "description": "The GPI port to signal. If absent, port 1 is used."
+              },
+              "signal": {
+                "type": "string",
+                "enum": [
+                  "HIGH",
+                  "LOW"
+                ],
+                "description": "The signal value for the trigger. If absent, signal LOW is used"
+              }
+            }
+          },
+          "stopInterval": {
+            "type": "integer",
+            "description": "The interval at which to stop reads after the last unique tag is read (seconds). If absent, the reader will stop after not reading a unique tag in 3 seconds"
+          }
+        },
+        "examples": [
+          {
+            "startTrigger": {
+              "port": 0,
+              "signal": "HIGH"
+            },
+            "stopInterval": 0
+          }
+        ]
+      },
+      "tagidfilter.v1": {
+        "title": "tagIdFilter",
+        "type": "object",
+        "description": "Represents filter on the tag id.\n\nIf absent, no filter is used.\n\nCross-field constraint: When match is set to prefix, query cannot be configured at the same time.",
+        "properties": {
+          "value": {
+            "type": "string",
+            "example": "[a-zA-Z0-9]{2,}",
+            "description": "The value to match.\n\n\nFor prefix and suffix filters. Only hex digits are allowed and there must be an even number of hex digits.\n\nWhen prefix filter is used, selects cannot be used. \n\nFor regex filter, C++ STL regex values should be used."
+          },
+          "match": {
+            "type": "string",
+            "description": "The segment or method of the id to match.",
+            "enum": [
+              "prefix",
+              "suffix",
+              "regex"
+            ],
+            "example": "regex"
+          },
+          "operation": {
+            "type": "string",
+            "default": "include",
+            "enum": [
+              "include",
+              "exclude"
+            ],
+            "example": "include",
+            "description": "The filter operation (include/exclude)."
+          }
+        },
+        "required": [
+          "value",
+          "match",
+          "operation"
+        ]
+      },
+      "query.v1": {
+        "title": "query",
+        "type": "object",
+        "properties": {
+          "tagPopulation": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Expected number of tags "
+          },
+          "sel": {
+            "type": "string",
+            "enum": [
+              "ALL",
+              "SL",
+              "NOT_SL"
+            ],
+            "description": "Sel field (see EPC Gen2 Spec)"
+          },
+          "session": {
+            "type": "string",
+            "description": "Session Field (see EPC Gen2 Spec)",
+            "enum": [
+              "S0",
+              "S1",
+              "S2",
+              "S3"
+            ]
+          },
+          "target": {
+            "type": "string",
+            "description": "Target Field (see EPC Gen2 Spec)",
+            "enum": [
+              "A",
+              "B",
+              "AB"
+            ]
+          }
+        }
+      },
+      "select.v1": {
+        "title": "select",
+        "x-stoplight": {
+          "id": "n25fojejbi5ko"
+        },
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "SL",
+              "S0",
+              "S1",
+              "S2",
+              "S3"
+            ],
+            "description": "Target Field (see EPC Gen2 Spec)"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "ASSERTSL_DEASSERTSL",
+              "ASSERTSL_NOTHING",
+              "NOTHING_DEASSERTSL",
+              "NEGATESL_NOTHING",
+              "DEASSERTSL_ASSERTSL",
+              "DEASSERTSL_NOTHING",
+              "NOTHING_ASSERTSL",
+              "NOTHING_NEGATESL",
+              "INVA_INVB",
+              "INVA_NOTHING",
+              "NOTHING_INVB",
+              "FLIPAB_NOTHING",
+              "INVB_INVA",
+              "INVB_NOTHING",
+              "NOTHING_INVA",
+              "NOTHING_FLIPAB"
+            ],
+            "description": "Action Field (see EPC Gen2 Spec)"
+          },
+          "membank": {
+            "type": "string",
+            "enum": [
+              "EPC",
+              "TID",
+              "USER",
+              "RES"
+            ],
+            "description": "Membank Field (see EPC Gen2 Spec)"
+          },
+          "pointer": {
+            "type": "integer",
+            "description": "Pointer Field (see EPC Gen2 Spec)"
+          },
+          "length": {
+            "type": "integer",
+            "description": "Length Field (see EPC Gen2 Spec)"
+          },
+          "mask": {
+            "type": "string",
+            "description": "Mask Field (see EPC Gen2 Spec). The value must be a hex string (only values 0-9 and a-f) and must have an even number of characters. "
+          },
+          "truncate": {
+            "type": "integer",
+            "default": 0,
+            "description": "Truncate Field (see EPC Gen2 Spec) If absent, truncation is disabled. If non-zero, the value indicates the number of bits to expect in the tag response."
+          }
+        },
+        "required": [
+          "target",
+          "action",
+          "membank",
+          "pointer",
+          "length",
+          "mask"
+        ]
+      },
+      "access_cmd_read.v1": {
+        "title": "read",
+        "x-stoplight": {
+          "id": "1apkl27d5ciin"
+        },
+        "type": "object",
+        "properties": {
+          "config": {
+            "type": "object",
+            "properties": {
+              "membank": {
+                "type": "string",
+                "enum": [
+                  "EPC",
+                  "TID",
+                  "USER",
+                  "RESERVED"
+                ],
+                "description": "Membank Field (see EPC Gen2 Spec)"
+              },
+              "wordPointer": {
+                "type": "integer",
+                "description": "WordPtr Field (see EPC Gen2 Spec)"
+              },
+              "wordCount": {
+                "type": "integer",
+                "description": "WordPtr Field (see EPC Gen2 Spec)"
+              }
+            },
+            "required": [
+              "membank",
+              "wordPointer",
+              "wordCount"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "READ"
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "access_cmd_write.v1": {
+        "title": "write",
+        "x-stoplight": {
+          "id": "91z911vfjeequ"
+        },
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "WRITE"
+            ]
+          },
+          "config": {
+            "type": "object",
+            "required": [
+              "membank",
+              "wordPointer",
+              "data"
+            ],
+            "properties": {
+              "membank": {
+                "type": "string",
+                "enum": [
+                  "EPC",
+                  "TID",
+                  "USER",
+                  "RESERVED"
+                ],
+                "description": "Membank Field (see EPC Gen2 Spec)"
+              },
+              "wordPointer": {
+                "type": "integer",
+                "description": "WordPtr Field (see EPC Gen2 Spec)"
+              },
+              "data": {
+                "type": "string",
+                "description": "Data Field (see EPC Gen2 Spec) Hex string indicating the word(s) to be written. Unlike the Gen2 Spec, the length of the data field can be more than a single 16 bit word. However, the length of the string must be a multiple of 16 bit words",
+                "example": "11112222"
+              },
+              "blockSize": {
+                "type": "integer",
+                "description": "Block size - if set to non-zero value, the reader will use the BlockWrite command set write the data (and not the simple Write command). The value indicates the number of 16-bit words to use for each block"
+              }
+            }
+          }
+        },
+        "required": [
+          "type",
+          "config"
+        ]
+      },
+      "access_cmd_access.v1": {
+        "title": "access",
+        "x-stoplight": {
+          "id": "q1exintgft9jj"
+        },
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "ACCESS"
+            ]
+          },
+          "config": {
+            "type": "object",
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "Password Field (see EPC Gen2 Spec)\nMust be a hex string with 8 hex characters. "
+              }
+            },
+            "required": [
+              "password"
+            ]
+          }
+        }
+      },
+      "access_cmd_lock.v1": {
+        "title": "lock",
+        "x-stoplight": {
+          "id": "0zfd32y0jjov5"
+        },
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "LOCK"
+            ]
+          },
+          "config": {
+            "type": "object",
+            "required": [
+              "actions"
+            ],
+            "properties": {
+              "actions": {
+                "type": "array",
+                "description": "Payload Field (see EPC Gen2 Spec)",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "PERMALOCK_USER_BANK",
+                    "WRITE_LOCK_USER_BANK",
+                    "WRITE_UNLOCK_USER_BANK",
+                    "WRITE_UNLOCK_USER_BANK",
+                    "WRITE_LOCK_TID_BANK",
+                    "WRITE_UNLOCK_TID_BANK",
+                    "PERMALOCK_EPC_BANK",
+                    "WRITE_LOCK_EPC_BANK",
+                    "PERMALOCK_ACCESS_PASSWORD",
+                    "READ_WRITE_LOCK_ACCESS_PASSWORD",
+                    "READ_WRITE_UNLOCK_ACCESS_PASSWORD",
+                    "PERMALOCK_KILL_PASSWORD",
+                    "READ_WRITE_LOCK_KILL_PASSWORD",
+                    "READ_WRITE_UNLOCK_KILL_PASSWORD"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "config"
+        ]
+      },
+      "access_cmd_kill.v1": {
+        "title": "kill",
+        "x-stoplight": {
+          "id": "vedcpho6hvsy1"
+        },
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "KILL"
+            ]
+          },
+          "config": {
+            "type": "object",
+            "required": [
+              "password"
+            ],
+            "properties": {
+              "password": {
+                "type": "string",
+                "description": "Password Field (see EPC Gen2 Spec)\nMust be a hex string with 8 hex characters. "
+              }
+            }
+          }
+        },
+        "required": [
+          "type",
+          "config"
+        ]
+      },
+      "tagReportFilter.v1": {
+        "title": "reportFilter",
+        "type": "object",
+        "description": "Controls when and how often a tag is reported\n\nNOTE: This cannot be set while in \"INVENTORY\" mode. Setting the modeSpecificSetting for interval must be used in \"INVENTORY\" mode.\n\nIf absent, each mode uses a different default.\n\n\"SIMPLE\": report tag read once.\n\n\"PORTAL\" and \"CONVEYOR\": report each tag the first time it is read on each antenna.",
+        "x-examples": {
+          "Report Unique Tags for Radio (\"SIMPLE\" Mode Default)": {
+            "type": "RADIO_WIDE",
+            "value": 4294967295
+          },
+          "Report Unique Tags for each antenna (\"PORTAL\" and \"CONVEYOR\" Modes Defaults)": {
+            "type": "PER_ANTENNA",
+            "value": 4294967295
+          },
+          "Report tags once every minute (equivalent to the default configuration for \"INVENTORY\" Mode)": {
+            "type": "PER_ANTENNA",
+            "value": 60
+          }
+        },
+        "properties": {
+          "duration": {
+            "type": "integer",
+            "description": "Duration (in seconds) to wait to report a tag again once it has already been reported\nIt should be noted that the way the filter works is that as long as the tag is being read by the reader, it will not report unless the time since the previous report of this tag on this antenna meets the type and duration. \nDuration is a uint32 value and the max value is bound by the data type. ",
+            "format": "int32",
+            "minimum": 0
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "RADIO_WIDE",
+              "PER_ANTENNA"
+            ],
+            "description": "Configures the timeout (in seconds) by antenna or for entire radio \n"
+          },
+          "addl_keys": {
+            "type": "array",
+            "description": "Filters tag reports based on additional configured keys.\n\nSupported value: TID.\n\nCross-field constraints:\n- addl_keys can only contain TID when tagMetaData also contains TID, PC and CRC.\n- When type is PER_ANTENNA and addl_keys contains TID, tagMetaData must also include ANTENNA.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "TID"
+              ]
+            }
+          }
+        },
+        "required": [
+          "duration",
+          "type"
+        ]
+      },
+      "rssiFilter.v1": {
+        "title": "rssiFilter",
+        "type": "object",
+        "description": "Tag with RSSI below threshold will not be inventoried by the radio\n\nIf absent, rssi filter is not used.",
+        "x-examples": {},
+        "properties": {
+          "threshold": {
+            "type": "integer",
+            "description": "Threshold (in dbm) below which the radio will ignore a tag response",
+            "format": "int32",
+            "minimum": -128,
+            "maximum": -20
+          }
+        }
+      },
+      "inventoryProtocol.v1": {
+        "title": "inventoryProtocol",
+        "type": "object",
+        "description": "Inventory protocol settings for tag interrogation.",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "description": "Inventory protocol mode.",
+            "enum": [
+              "GEN2X",
+              "GEN2",
+              "HYBRID"
+            ]
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "delayBetweenAntennaCycles.v1": {
+        "title": "delayBetweenAntennaCycles",
+        "x-stoplight": {
+          "id": "991y6rfkb67lh"
+        },
+        "type": "object",
+        "description": "This introduces a delay between antenna cycles if no tags are read or if no unique tags are read. This allows the reader to share the spectrum if there are no tags to be read. \n\nIf absent, \non the ATR7000 and the FX9600, delayBetweenAntennas cycles is set to wait for 75 mS if no unique tags are read during a antenna cycle.  \non the FX7500, delayBetweenAntennas cycles is set to wait for 75 mS if no tags are read during a antenna cycle. ",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "DISABLED",
+              "NO_TAGS",
+              "NO_UNIQUE_TAGS"
+            ],
+            "description": "Condition under which to delay between antenna cycles"
+          },
+          "duration": {
+            "type": "integer",
+            "description": "Delay between antenna cycles in milliseconds. Will only wait if the type condition (no tags or no unique tags) is met. If the type is DISABLED, duration must be set to 0. If the type is not DISABLED, the value must be set to a non-zero value."
+          }
+        },
+        "required": [
+          "type",
+          "duration"
+        ]
+      }
+    },
+    "leaf_tests": {
+      "RES_accepted": true,
+      "RESERVED_accepted": false,
+      "select_pointer_negative_accepted": true,
+      "SL_with_inventory_action_accepted": true,
+      "write_block_zero_and_nonhex_accepted": true,
+      "access_bad_password_accepted": true,
+      "filter_nonhex_odd_prefix_accepted": true,
+      "rssi_minus19_accepted": false
+    }
+  },
+  "REST documentation": {
+    "file": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\FXR_rest_api.yaml",
+    "sha256": "a411145dfe47a8ce40c6479372ee38965ad85439296c8784171ff88a0d9d3609",
+    "tests": {
+      "inventory_settings": {
+        "valid": false,
+        "matching_branches": [
+          0,
+          1
+        ]
+      },
+      "portal_settings": {
+        "valid": false,
+        "matching_branches": [
+          0,
+          1
+        ]
+      },
+      "interval_missing_unit_accepted": true,
+      "interval_negative_accepted": true,
+      "trigger_missing_port_accepted": true,
+      "trigger_port_zero_accepted": true,
+      "empty_antennas_accepted": true,
+      "antenna_zero_accepted": true,
+      "reportFilter_empty_accepted": false,
+      "inventoryProtocol_empty_accepted": false,
+      "disabled_delay_nonzero_accepted": true,
+      "delay_256_accepted": true
+    },
+    "examples": [
+      {
+        "name": "access_operations",
+        "valid": true,
+        "errors": []
+      },
+      {
+        "name": "conveyor_baseline",
+        "valid": true,
+        "errors": []
+      },
+      {
+        "name": "custom_comprehensive",
+        "valid": true,
+        "errors": []
+      },
+      {
+        "name": "filter_by_prefix",
+        "valid": true,
+        "errors": []
+      },
+      {
+        "name": "inventory_report_interval",
+        "valid": false,
+        "errors": [
+          {
+            "path": "modeSpecificSettings",
+            "validator": "oneOf",
+            "message": "{'interval': {'unit': 'seconds', 'value': 60}} is valid under each of {'$ref': '#/components/schemas/portalsettings.v1'}, {'$ref': '#/components/schemas/inventorysettings.v1'}"
+          }
+        ]
+      },
+      {
+        "name": "portal_gpi_trigger",
+        "valid": false,
+        "errors": [
+          {
+            "path": "modeSpecificSettings",
+            "validator": "oneOf",
+            "message": "{'startTrigger': {'port': 1, 'signal': 'HIGH'}, 'stopInterval': 5} is valid under each of {'$ref': '#/components/schemas/portalsettings.v1'}, {'$ref': '#/components/schemas/inventorysettings.v1'}"
+          }
+        ]
+      },
+      {
+        "name": "radio_stop_duration",
+        "valid": true,
+        "errors": []
+      },
+      {
+        "name": "report_filter",
+        "valid": true,
+        "errors": []
+      },
+      {
+        "name": "simple_baseline",
+        "valid": true,
+        "errors": []
+      },
+      {
+        "name": "write_access_password",
+        "valid": true,
+        "errors": []
+      }
+    ],
+    "selected_nodes": [
+      {
+        "path": "#/components/schemas/inventorysettings.v1/properties/interval",
+        "schema": {
+          "type": "object",
+          "description": "The time interval (how often) to report each tag",
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "seconds",
+                "minutes",
+                "hours",
+                "days"
+              ]
+            },
+            "value": {
+              "type": "integer"
+            }
+          }
+        }
+      },
+      {
+        "path": "#/components/schemas/portalsettings.v1/properties/startTrigger",
+        "schema": {
+          "type": "object",
+          "description": "The GPI trigger to start reads on the portal",
+          "properties": {
+            "port": {
+              "type": "integer",
+              "description": "The GPI port to signal. If absent, port 1 is used."
+            },
+            "signal": {
+              "type": "string",
+              "enum": [
+                "HIGH",
+                "LOW"
+              ],
+              "description": "The signal value for the trigger. If absent, signal LOW is used"
+            }
+          }
+        }
+      },
+      {
+        "path": "#/components/schemas/portalsettings.v1/properties/startTrigger/properties/port",
+        "schema": {
+          "type": "integer",
+          "description": "The GPI port to signal. If absent, port 1 is used."
+        }
+      },
+      {
+        "path": "#/components/schemas/portalsettings.v1/properties/startTrigger/properties/signal",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "HIGH",
+            "LOW"
+          ],
+          "description": "The signal value for the trigger. If absent, signal LOW is used"
+        }
+      },
+      {
+        "path": "#/components/schemas/operatingMode.v1/properties/antennas",
+        "schema": {
+          "type": "array",
+          "description": "\n\n\n\n\n An array of integers representing the antenna ports to use to read tags.\n\n If absent, all antenna ports are used.\n\n On integrated-antenna models such as the FXR60, the internal ports reported by get_readerCapabilities are not identical: port 5 is the near-field antenna (short-range reads close to the reader) and port 6 is the far-field antenna (standard read range). Use antennas: [5] for close-range reads only, or antennas: [6] for standard-range reads.",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      {
+        "path": "#/components/schemas/operatingMode.v1/properties/filter",
+        "schema": {
+          "$ref": "#/components/schemas/tagidfilter.v1"
+        }
+      },
+      {
+        "path": "#/components/schemas/operatingMode.v1/properties/inventoryProtocol",
+        "schema": {
+          "$ref": "#/components/schemas/inventoryProtocol.v1"
+        }
+      },
+      {
+        "path": "#/components/schemas/operatingMode.v1/properties/transmitPower",
+        "schema": {
+          "oneOf": [
+            {
+              "type": "number",
+              "description": "Single value applies to all antennas"
+            },
+            {
+              "type": "array",
+              "description": "Each value applies to each antenna in the antennas array\nArray length must match antennas array length",
+              "items": {
+                "type": "number"
+              }
+            }
+          ],
+          "description": "\n\n\n\n\n Desired Transmit Power (in dbm).\n\n If absent, the value is set to 27 dbm.\n\n Cross-field constraint: when provided as an array, the array length must match the size of antennas."
+        }
+      },
+      {
+        "path": "#/components/schemas/gpi.v1/properties/port",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "enum": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "GPI Port Number"
+        }
+      },
+      {
+        "path": "#/components/schemas/gpi.v1/properties/signal",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "HIGH",
+            "LOW"
+          ],
+          "description": "Transition to this GPI will trigger event"
+        }
+      },
+      {
+        "path": "#/components/schemas/operatingMode.v1/properties/query",
+        "schema": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/query.v1"
+            },
+            {
+              "type": "array",
+              "description": "Each value applies to each antenna in the antennas array\nArray length must match antennas array length",
+              "items": {
+                "$ref": "#/components/schemas/query.v1"
+              }
+            }
+          ],
+          "description": "\n\n\n\n\n Gen2 query parameters. See Gen2 spec for details.\n\n If absent, \"sel\" is set to ALL, session is set to 1, target is set to A, and tag population set to 1.\n\n Cross-field constraints: cannot be configured at the same time as filter with prefix; when provided as an array, the array length must match the size of antennas."
+        }
+      },
+      {
+        "path": "#/components/schemas/select.v1/properties/membank",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "EPC",
+            "TID",
+            "USER",
+            "RES"
+          ],
+          "description": "Membank Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "#/components/schemas/select.v1/properties/pointer",
+        "schema": {
+          "type": "integer",
+          "description": "Pointer Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "#/components/schemas/select.v1/properties/length",
+        "schema": {
+          "type": "integer",
+          "description": "Length Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "#/components/schemas/select.v1/properties/mask",
+        "schema": {
+          "type": "string",
+          "description": "Mask Field (see EPC Gen2 Spec). The value must be a hex string (only values 0-9 and a-f) and must have an even number of characters. "
+        }
+      },
+      {
+        "path": "#/components/schemas/operatingMode.v1/properties/delayAfterSelects",
+        "schema": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65,
+          "description": "Duration in milliseconds to wait after issuing the final select before issuing a query. If absent, the minimum time will be used. "
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_read.v1/properties/config/properties/membank",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "EPC",
+            "TID",
+            "USER",
+            "RESERVED"
+          ],
+          "description": "Membank Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_read.v1/properties/config/properties/wordPointer",
+        "schema": {
+          "type": "integer",
+          "description": "WordPtr Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_read.v1/properties/config/properties/wordCount",
+        "schema": {
+          "type": "integer",
+          "description": "WordCount Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_write.v1/properties/config/properties/membank",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "EPC",
+            "TID",
+            "USER",
+            "RESERVED"
+          ],
+          "description": "Membank Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_write.v1/properties/config/properties/wordPointer",
+        "schema": {
+          "type": "integer",
+          "description": "WordPtr Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_write.v1/properties/config/properties/data",
+        "schema": {
+          "type": "string",
+          "description": "Data Field (see EPC Gen2 Spec) Hex string indicating the word(s) to be written. Unlike the Gen2 Spec, the length of the data field can be more than a single 16 bit word. However, the length of the string must be a multiple of 16 bit words"
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_write.v1/properties/config/properties/blockSize",
+        "schema": {
+          "type": "integer",
+          "description": "Block size - if set to non-zero value, the reader will use the BlockWrite command set write the data (and not the simple Write command). The value indicates the number of 16-bit words to use for each block"
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_access.v1/properties/config/properties/password",
+        "schema": {
+          "type": "string",
+          "description": "Password Field (see EPC Gen2 Spec)\nMust be a hex string with 8 hex characters. "
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_lock.v1/properties/config/properties/actions",
+        "schema": {
+          "type": "array",
+          "description": "Payload Field (see EPC Gen2 Spec)",
+          "items": {
+            "type": "string",
+            "enum": [
+              "PERMALOCK_USER_BANK",
+              "WRITE_LOCK_USER_BANK",
+              "WRITE_UNLOCK_USER_BANK",
+              "WRITE_LOCK_TID_BANK",
+              "WRITE_UNLOCK_TID_BANK",
+              "PERMALOCK_EPC_BANK",
+              "WRITE_LOCK_EPC_BANK",
+              "PERMALOCK_ACCESS_PASSWORD",
+              "READ_WRITE_LOCK_ACCESS_PASSWORD",
+              "READ_WRITE_UNLOCK_ACCESS_PASSWORD",
+              "PERMALOCK_KILL_PASSWORD",
+              "READ_WRITE_LOCK_KILL_PASSWORD",
+              "READ_WRITE_UNLOCK_KILL_PASSWORD"
+            ]
+          }
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_kill.v1/properties/config/properties/password",
+        "schema": {
+          "type": "string",
+          "description": "Password Field (see EPC Gen2 Spec)\nMust be a hex string with 8 hex characters. "
+        }
+      },
+      {
+        "path": "#/components/schemas/operatingMode.v1/properties/delayBetweenAntennaCycles",
+        "schema": {
+          "$ref": "#/components/schemas/delayBetweenAntennaCycles.v1"
+        }
+      },
+      {
+        "path": "#/components/schemas/operatingMode.v1/properties/reportFilter",
+        "schema": {
+          "description": "Controls when and how often a tag is reported.\n\nCross-field constraints:\n- Cannot be set while in INVENTORY mode.\n- Cannot be set at the same time as accesses.\n- Cannot be set at the same time as tagMetaData containing RESERVED/EPC/TID/USER unless addl_keys is configured.",
+          "$ref": "#/components/schemas/tagReportFilter.v1"
+        }
+      },
+      {
+        "path": "#/components/schemas/operatingMode.v1/properties/rssiFilter",
+        "schema": {
+          "$ref": "#/components/schemas/rssiFilter.v1"
+        }
+      },
+      {
+        "path": "#/components/schemas/SetModeRequest/allOf/1/properties/linkProfile",
+        "schema": {
+          "type": "number",
+          "description": "Link profile identifier."
+        }
+      }
+    ],
+    "inventory_description": "Reader settings for inventory mode. If absent, the reader reports each tag on each antenna once per second.",
+    "interval_schema": {
+      "type": "object",
+      "description": "The time interval (how often) to report each tag",
+      "properties": {
+        "unit": {
+          "type": "string",
+          "enum": [
+            "seconds",
+            "minutes",
+            "hours",
+            "days"
+          ]
+        },
+        "value": {
+          "type": "integer"
+        }
+      }
+    },
+    "trigger_schema": {
+      "type": "object",
+      "description": "The GPI trigger to start reads on the portal",
+      "properties": {
+        "port": {
+          "type": "integer",
+          "description": "The GPI port to signal. If absent, port 1 is used."
+        },
+        "signal": {
+          "type": "string",
+          "enum": [
+            "HIGH",
+            "LOW"
+          ],
+          "description": "The signal value for the trigger. If absent, signal LOW is used"
+        }
+      }
+    },
+    "top_properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "SIMPLE",
+          "INVENTORY",
+          "PORTAL",
+          "CONVEYOR",
+          "CUSTOM"
+        ],
+        "description": "The type of mode of operation ",
+        "default": "SIMPLE"
+      },
+      "modeSpecificSettings": {
+        "description": "One of inventorySettings or portalSettings, depending on the selected mode type.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/inventorysettings.v1"
+          },
+          {
+            "$ref": "#/components/schemas/portalsettings.v1"
+          }
+        ]
+      },
+      "environment": {
+        "type": "string",
+        "enum": [
+          "LOW_INTERFERENCE",
+          "HIGH_INTERFERENCE",
+          "VERY_HIGH_INTERFERENCE",
+          "AUTO_DETECT",
+          "DEMO"
+        ],
+        "description": "\n\n\n\n\n  The type of environment in which the reader operates. Along with the regulatory configuration of the reader, the environment parameter will set the default link profile parameters (i.e., Miller mode, BLF, Tari, etc.) and the receiver dynamic range (interference immunity).\n\n  LOW_INTERFERENCE:  The reader is operating in an environment when the likelihood of interference is very low or only occurs for very brief periods of time (defined as a single interrogator environment in the Gen2 and ISO standards).\n\n  HIGH_INTERFERENCE: The reader is operating in the presence of other readers (defined as a multi-interrogator or dense interrogator environment in the Gen2 and ISO standards).\n\n  VERY_HIGH_INTERFERENCE: The reader is operating in an environment where the number of readers is greater than the number of available channels, or when interfering readers are in very close proximity to each other.\n\n  AUTO_DETECT: This will cause the reader to try and assess the environment and adjust accordingly. \n\n  DEMO: Should be used when demonstrating the maximum performance (fastest read rate) of a reader. This assumes no other readers in the environment.\n\n  If absent, the environment is set to HIGH_INTERFERENCE",
+        "default": "HIGH_INTERFERENCE"
+      },
+      "antennas": {
+        "type": "array",
+        "description": "\n\n\n\n\n An array of integers representing the antenna ports to use to read tags.\n\n If absent, all antenna ports are used.\n\n On integrated-antenna models such as the FXR60, the internal ports reported by get_readerCapabilities are not identical: port 5 is the near-field antenna (short-range reads close to the reader) and port 6 is the far-field antenna (standard read range). Use antennas: [5] for close-range reads only, or antennas: [6] for standard-range reads.",
+        "items": {
+          "type": "integer"
+        }
+      },
+      "filter": {
+        "$ref": "#/components/schemas/tagidfilter.v1"
+      },
+      "inventoryProtocol": {
+        "$ref": "#/components/schemas/inventoryProtocol.v1"
+      },
+      "transmitPower": {
+        "oneOf": [
+          {
+            "type": "number",
+            "description": "Single value applies to all antennas"
+          },
+          {
+            "type": "array",
+            "description": "Each value applies to each antenna in the antennas array\nArray length must match antennas array length",
+            "items": {
+              "type": "number"
+            }
+          }
+        ],
+        "description": "\n\n\n\n\n Desired Transmit Power (in dbm).\n\n If absent, the value is set to 27 dbm.\n\n Cross-field constraint: when provided as an array, the array length must match the size of antennas."
+      },
+      "antennaStopCondition": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/antennaStopCondition.v1"
+          },
+          {
+            "type": "array",
+            "description": "Each value applies to each antenna in the antennas array\nArray length must match antennas array length",
+            "items": {
+              "$ref": "#/components/schemas/antennaStopCondition.v1"
+            }
+          }
+        ],
+        "description": "\n\n\n\n\n Stop Condition for antennas. \n\n If absent, the antenna stop condition is set to run a single inventory round for no longer than 1/N seconds. Where N is the number of enabled antennas."
+      },
+      "query": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/query.v1"
+          },
+          {
+            "type": "array",
+            "description": "Each value applies to each antenna in the antennas array\nArray length must match antennas array length",
+            "items": {
+              "$ref": "#/components/schemas/query.v1"
+            }
+          }
+        ],
+        "description": "\n\n\n\n\n Gen2 query parameters. See Gen2 spec for details.\n\n If absent, \"sel\" is set to ALL, session is set to 1, target is set to A, and tag population set to 1.\n\n Cross-field constraints: cannot be configured at the same time as filter with prefix; when provided as an array, the array length must match the size of antennas."
+      },
+      "selects": {
+        "description": "\n\n\n\n\n Gen2 select parameters. See Gen2 spec for details.\n\n If absent, no select will be issued. Cannot be set when filter with prefix type is also set. \n\n If there is an array of select objects, all of the selects in the array will be applied to all antennas.\n \n If there is an array of array of select objects, each array of select objects will apply to each antenna. The array of arrays must have the same number of entries as the antennas array.",
+        "oneOf": [
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/select.v1"
+            }
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/select.v1"
+              }
+            }
+          }
+        ]
+      },
+      "delayAfterSelects": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65,
+        "description": "Duration in milliseconds to wait after issuing the final select before issuing a query. If absent, the minimum time will be used. "
+      },
+      "accesses": {
+        "description": "\n\n\n\n\n Gen2 access parameters. See Gen2 spec for details.\n\n If absent, no access will be issued. \n\n Cross-field constraints:\n - Cannot be set in INVENTORY mode.\n - Cannot be set at the same time as reportFilter.\n - Cannot be set at the same time as tagMetaData containing RESERVED/EPC/TID/USER.\n\n If there is an array of access objects, all of the accesss in the array will be applied to all antennas.\n \n If there is an array of array of access objects, each array of access objects will apply to each antenna. The array of arrays must have the same number of entries as the antennas array.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/access_cmds.v1"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/access_cmds.v1"
+            }
+          }
+        ]
+      },
+      "delayBetweenAntennaCycles": {
+        "$ref": "#/components/schemas/delayBetweenAntennaCycles.v1"
+      },
+      "tagMetaData": {
+        "$ref": "#/components/schemas/tagMetaData.v1"
+      },
+      "radioStartConditions": {
+        "description": "Controls when, after a start command is issued, the radio starts trying to inventory tags.\nThis is distinct from antennaStopCondition.\nCross-field constraint: cannot be set in PORTAL mode.\n",
+        "$ref": "#/components/schemas/radioStartConditions.v1"
+      },
+      "radioStopConditions": {
+        "description": "Controls when an ongoing radio operation completes.\nThis is distinct from antennaStopCondition.\nCross-field constraint: cannot be set in PORTAL mode.\n",
+        "$ref": "#/components/schemas/radioStopConditions.v1"
+      },
+      "reportFilter": {
+        "description": "Controls when and how often a tag is reported.\n\nCross-field constraints:\n- Cannot be set while in INVENTORY mode.\n- Cannot be set at the same time as accesses.\n- Cannot be set at the same time as tagMetaData containing RESERVED/EPC/TID/USER unless addl_keys is configured.",
+        "$ref": "#/components/schemas/tagReportFilter.v1"
+      },
+      "rssiFilter": {
+        "$ref": "#/components/schemas/rssiFilter.v1"
+      },
+      "component": {
+        "type": "string",
+        "description": "Legacy wrapper field retained for backward compatibility."
+      },
+      "linkProfile": {
+        "type": "number",
+        "description": "Link profile identifier."
+      },
+      "payload": {
+        "type": "string",
+        "description": "Legacy wrapper field retained for backward compatibility."
+      }
+    },
+    "response_keys": [
+      "200"
+    ]
+  },
+  "MQTT documentation": {
+    "file": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\openapi_md.json",
+    "sha256": "98142758b6bb5e86e48af38509e66cbc916863ce29d8e92f8598a5e93db7ddfb",
+    "tests": {
+      "inventory_settings": {
+        "valid": false,
+        "matching_branches": [
+          0,
+          1
+        ]
+      },
+      "portal_settings": {
+        "valid": false,
+        "matching_branches": [
+          0,
+          1
+        ]
+      },
+      "interval_missing_unit_accepted": true,
+      "interval_negative_accepted": true,
+      "trigger_missing_port_accepted": true,
+      "trigger_port_zero_accepted": true,
+      "empty_antennas_accepted": true,
+      "antenna_zero_accepted": true,
+      "reportFilter_empty_accepted": false,
+      "inventoryProtocol_empty_accepted": false,
+      "disabled_delay_nonzero_accepted": true,
+      "delay_256_accepted": true
+    },
+    "examples": [
+      {
+        "name": "access_operations",
+        "valid": true,
+        "errors": []
+      },
+      {
+        "name": "conveyor_baseline",
+        "valid": true,
+        "errors": []
+      },
+      {
+        "name": "custom_comprehensive",
+        "valid": true,
+        "errors": []
+      },
+      {
+        "name": "filter_by_prefix",
+        "valid": true,
+        "errors": []
+      },
+      {
+        "name": "inventory_report_interval",
+        "valid": false,
+        "errors": [
+          {
+            "path": "payload/modeSpecificSettings",
+            "validator": "oneOf",
+            "message": "{'interval': {'unit': 'seconds', 'value': 60}} is valid under each of {'title': 'portalSettings', 'type': 'object', 'description': 'Reader settings for portal mode.', 'properties': {'startTrigger': {'type': 'object', 'description': 'The GPI trigger to start reads on the portal', 'properties': {'port': {'type': 'integer', 'description': 'The GPI port to signal. If absent, port 1 is used.'}, 'signal': {'type': 'string', 'enum': ['HIGH', 'LOW'], 'description': 'The signal value for the trigger. If "
+          }
+        ]
+      },
+      {
+        "name": "portal_gpi_trigger",
+        "valid": false,
+        "errors": [
+          {
+            "path": "payload/modeSpecificSettings",
+            "validator": "oneOf",
+            "message": "{'startTrigger': {'port': 1, 'signal': 'HIGH'}, 'stopInterval': 5} is valid under each of {'title': 'portalSettings', 'type': 'object', 'description': 'Reader settings for portal mode.', 'properties': {'startTrigger': {'type': 'object', 'description': 'The GPI trigger to start reads on the portal', 'properties': {'port': {'type': 'integer', 'description': 'The GPI port to signal. If absent, port 1 is used.'}, 'signal': {'type': 'string', 'enum': ['HIGH', 'LOW'], 'description': 'The signal value "
+          }
+        ]
+      },
+      {
+        "name": "radio_stop_duration",
+        "valid": true,
+        "errors": []
+      },
+      {
+        "name": "report_filter",
+        "valid": true,
+        "errors": []
+      },
+      {
+        "name": "simple_baseline",
+        "valid": true,
+        "errors": []
+      },
+      {
+        "name": "write_access_password",
+        "valid": true,
+        "errors": []
+      }
+    ],
+    "selected_nodes": [
+      {
+        "path": "payload/allOf/0/properties/modeSpecificSettings/oneOf/0/properties/interval",
+        "schema": {
+          "type": "object",
+          "description": "The time interval (how often) to report each tag",
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "seconds",
+                "minutes",
+                "hours",
+                "days"
+              ]
+            },
+            "value": {
+              "type": "integer"
+            }
+          }
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/modeSpecificSettings/oneOf/1/properties/startTrigger",
+        "schema": {
+          "type": "object",
+          "description": "The GPI trigger to start reads on the portal",
+          "properties": {
+            "port": {
+              "type": "integer",
+              "description": "The GPI port to signal. If absent, port 1 is used."
+            },
+            "signal": {
+              "type": "string",
+              "enum": [
+                "HIGH",
+                "LOW"
+              ],
+              "description": "The signal value for the trigger. If absent, signal LOW is used"
+            }
+          }
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/modeSpecificSettings/oneOf/1/properties/startTrigger/properties/port",
+        "schema": {
+          "type": "integer",
+          "description": "The GPI port to signal. If absent, port 1 is used."
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/modeSpecificSettings/oneOf/1/properties/startTrigger/properties/signal",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "HIGH",
+            "LOW"
+          ],
+          "description": "The signal value for the trigger. If absent, signal LOW is used"
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/antennas",
+        "schema": {
+          "type": "array",
+          "description": "\n\n\n\n\n An array of integers representing the antenna ports to use to read tags.\n\n If absent, all antenna ports are used.\n\n On integrated-antenna models such as the FXR60, the internal ports reported by get_readerCapabilities are not identical: port 5 is the near-field antenna (short-range reads close to the reader) and port 6 is the far-field antenna (standard read range). Use antennas: [5] for close-range reads only, or antennas: [6] for standard-range reads.",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/filter",
+        "schema": {
+          "title": "tagIdFilter",
+          "type": "object",
+          "description": "Represents filter on the tag id.\n\nIf absent, no filter is used.\n\nCross-field constraint: When match is set to prefix, query cannot be configured at the same time.",
+          "properties": {
+            "value": {
+              "type": "string",
+              "example": "[a-zA-Z0-9]{2,}",
+              "description": "The value to match.\n\n\nFor prefix and suffix filters. Only hex digits are allowed and there must be an even number of hex digits.\n\nWhen prefix filter is used, selects cannot be used. \n\nFor regex filter, C++ STL regex values should be used."
+            },
+            "match": {
+              "type": "string",
+              "description": "The segment or method of the id to match.",
+              "enum": [
+                "prefix",
+                "suffix",
+                "regex"
+              ],
+              "example": "regex"
+            },
+            "operation": {
+              "type": "string",
+              "default": "include",
+              "enum": [
+                "include",
+                "exclude"
+              ],
+              "example": "include",
+              "description": "The filter operation (include/exclude)."
+            }
+          },
+          "required": [
+            "value",
+            "match",
+            "operation"
+          ]
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/inventoryProtocol",
+        "schema": {
+          "title": "inventoryProtocol",
+          "type": "object",
+          "description": "Inventory protocol settings for tag interrogation.",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "description": "Inventory protocol mode.",
+              "enum": [
+                "GEN2X",
+                "GEN2",
+                "HYBRID"
+              ]
+            }
+          },
+          "required": [
+            "mode"
+          ]
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/transmitPower",
+        "schema": {
+          "oneOf": [
+            {
+              "type": "number",
+              "description": "Single value applies to all antennas"
+            },
+            {
+              "type": "array",
+              "description": "Each value applies to each antenna in the antennas array\nArray length must match antennas array length",
+              "items": {
+                "type": "number"
+              }
+            }
+          ],
+          "description": "\n\n\n\n\n Desired Transmit Power (in dbm).\n\n If absent, the value is set to 27 dbm.\n\n Cross-field constraint: when provided as an array, the array length must match the size of antennas."
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/antennaStopCondition/oneOf/0/properties/value/oneOf/1/properties/port",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "enum": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "GPI Port Number"
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/antennaStopCondition/oneOf/0/properties/value/oneOf/1/properties/signal",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "HIGH",
+            "LOW"
+          ],
+          "description": "Transition to this GPI will trigger event"
+        }
+      },
+      {
+        "path": "#/components/schemas/gpi.v1/properties/port",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "enum": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "GPI Port Number"
+        }
+      },
+      {
+        "path": "#/components/schemas/gpi.v1/properties/signal",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "HIGH",
+            "LOW"
+          ],
+          "description": "Transition to this GPI will trigger event"
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/query",
+        "schema": {
+          "oneOf": [
+            {
+              "title": "query",
+              "type": "object",
+              "properties": {
+                "tagPopulation": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Expected number of tags "
+                },
+                "sel": {
+                  "type": "string",
+                  "enum": [
+                    "ALL",
+                    "SL",
+                    "NOT_SL"
+                  ],
+                  "description": "Sel field (see EPC Gen2 Spec)"
+                },
+                "session": {
+                  "type": "string",
+                  "description": "Session Field (see EPC Gen2 Spec)",
+                  "enum": [
+                    "S0",
+                    "S1",
+                    "S2",
+                    "S3"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "description": "Target Field (see EPC Gen2 Spec)",
+                  "enum": [
+                    "A",
+                    "B",
+                    "AB"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "array",
+              "description": "Each value applies to each antenna in the antennas array\nArray length must match antennas array length",
+              "items": {
+                "$ref": "#/components/schemas/query.v1"
+              }
+            }
+          ],
+          "description": "\n\n\n\n\n Gen2 query parameters. See Gen2 spec for details.\n\n If absent, \"sel\" is set to ALL, session is set to 1, target is set to A, and tag population set to 1.\n\n Cross-field constraints: cannot be configured at the same time as filter with prefix; when provided as an array, the array length must match the size of antennas."
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/selects/oneOf/0/items/properties/membank",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "EPC",
+            "TID",
+            "USER",
+            "RES"
+          ],
+          "description": "Membank Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/selects/oneOf/0/items/properties/pointer",
+        "schema": {
+          "type": "integer",
+          "description": "Pointer Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/selects/oneOf/0/items/properties/length",
+        "schema": {
+          "type": "integer",
+          "description": "Length Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/selects/oneOf/0/items/properties/mask",
+        "schema": {
+          "type": "string",
+          "description": "Mask Field (see EPC Gen2 Spec). The value must be a hex string (only values 0-9 and a-f) and must have an even number of characters. "
+        }
+      },
+      {
+        "path": "#/components/schemas/select.v1/properties/membank",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "EPC",
+            "TID",
+            "USER",
+            "RES"
+          ],
+          "description": "Membank Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "#/components/schemas/select.v1/properties/pointer",
+        "schema": {
+          "type": "integer",
+          "description": "Pointer Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "#/components/schemas/select.v1/properties/length",
+        "schema": {
+          "type": "integer",
+          "description": "Length Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "#/components/schemas/select.v1/properties/mask",
+        "schema": {
+          "type": "string",
+          "description": "Mask Field (see EPC Gen2 Spec). The value must be a hex string (only values 0-9 and a-f) and must have an even number of characters. "
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/delayAfterSelects",
+        "schema": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65,
+          "description": "Duration in milliseconds to wait after issuing the final select before issuing a query. If absent, the minimum time will be used. "
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/accesses/oneOf/0/items/anyOf/0/properties/config/properties/membank",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "EPC",
+            "TID",
+            "USER",
+            "RESERVED"
+          ],
+          "description": "Membank Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/accesses/oneOf/0/items/anyOf/0/properties/config/properties/wordPointer",
+        "schema": {
+          "type": "integer",
+          "description": "WordPtr Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/accesses/oneOf/0/items/anyOf/0/properties/config/properties/wordCount",
+        "schema": {
+          "type": "integer",
+          "description": "WordCount Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/accesses/oneOf/0/items/anyOf/1/properties/config/properties/membank",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "EPC",
+            "TID",
+            "USER",
+            "RESERVED"
+          ],
+          "description": "Membank Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/accesses/oneOf/0/items/anyOf/1/properties/config/properties/wordPointer",
+        "schema": {
+          "type": "integer",
+          "description": "WordPtr Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/accesses/oneOf/0/items/anyOf/1/properties/config/properties/data",
+        "schema": {
+          "type": "string",
+          "description": "Data Field (see EPC Gen2 Spec) Hex string indicating the word(s) to be written. Unlike the Gen2 Spec, the length of the data field can be more than a single 16 bit word. However, the length of the string must be a multiple of 16 bit words",
+          "example": "11112222"
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/accesses/oneOf/0/items/anyOf/1/properties/config/properties/blockSize",
+        "schema": {
+          "type": "integer",
+          "description": "Block size - if set to non-zero value, the reader will use the BlockWrite command set write the data (and not the simple Write command). The value indicates the number of 16-bit words to use for each block"
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/accesses/oneOf/0/items/anyOf/2/properties/config/properties/password",
+        "schema": {
+          "type": "string",
+          "description": "Password Field (see EPC Gen2 Spec)\nMust be a hex string with 8 hex characters. "
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/accesses/oneOf/0/items/anyOf/3/properties/config/properties/actions",
+        "schema": {
+          "type": "array",
+          "description": "Payload Field (see EPC Gen2 Spec)",
+          "items": {
+            "type": "string",
+            "enum": [
+              "PERMALOCK_USER_BANK",
+              "WRITE_LOCK_USER_BANK",
+              "WRITE_UNLOCK_USER_BANK",
+              "WRITE_LOCK_TID_BANK",
+              "WRITE_UNLOCK_TID_BANK",
+              "PERMALOCK_EPC_BANK",
+              "WRITE_LOCK_EPC_BANK",
+              "PERMALOCK_ACCESS_PASSWORD",
+              "READ_WRITE_LOCK_ACCESS_PASSWORD",
+              "READ_WRITE_UNLOCK_ACCESS_PASSWORD",
+              "PERMALOCK_KILL_PASSWORD",
+              "READ_WRITE_LOCK_KILL_PASSWORD",
+              "READ_WRITE_UNLOCK_KILL_PASSWORD"
+            ]
+          }
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/accesses/oneOf/0/items/anyOf/4/properties/config/properties/password",
+        "schema": {
+          "type": "string",
+          "description": "Password Field (see EPC Gen2 Spec)\nMust be a hex string with 8 hex characters. "
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_read.v1/properties/config/properties/membank",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "EPC",
+            "TID",
+            "USER",
+            "RESERVED"
+          ],
+          "description": "Membank Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_read.v1/properties/config/properties/wordPointer",
+        "schema": {
+          "type": "integer",
+          "description": "WordPtr Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_read.v1/properties/config/properties/wordCount",
+        "schema": {
+          "type": "integer",
+          "description": "WordPtr Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_write.v1/properties/config/properties/membank",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "EPC",
+            "TID",
+            "USER",
+            "RESERVED"
+          ],
+          "description": "Membank Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_write.v1/properties/config/properties/wordPointer",
+        "schema": {
+          "type": "integer",
+          "description": "WordPtr Field (see EPC Gen2 Spec)"
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_write.v1/properties/config/properties/data",
+        "schema": {
+          "type": "string",
+          "description": "Data Field (see EPC Gen2 Spec) Hex string indicating the word(s) to be written. Unlike the Gen2 Spec, the length of the data field can be more than a single 16 bit word. However, the length of the string must be a multiple of 16 bit words",
+          "example": "11112222"
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_write.v1/properties/config/properties/blockSize",
+        "schema": {
+          "type": "integer",
+          "description": "Block size - if set to non-zero value, the reader will use the BlockWrite command set write the data (and not the simple Write command). The value indicates the number of 16-bit words to use for each block"
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_access.v1/properties/config/properties/password",
+        "schema": {
+          "type": "string",
+          "description": "Password Field (see EPC Gen2 Spec)\nMust be a hex string with 8 hex characters. "
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_lock.v1/properties/config/properties/actions",
+        "schema": {
+          "type": "array",
+          "description": "Payload Field (see EPC Gen2 Spec)",
+          "items": {
+            "type": "string",
+            "enum": [
+              "PERMALOCK_USER_BANK",
+              "WRITE_LOCK_USER_BANK",
+              "WRITE_UNLOCK_USER_BANK",
+              "WRITE_LOCK_TID_BANK",
+              "WRITE_UNLOCK_TID_BANK",
+              "PERMALOCK_EPC_BANK",
+              "WRITE_LOCK_EPC_BANK",
+              "PERMALOCK_ACCESS_PASSWORD",
+              "READ_WRITE_LOCK_ACCESS_PASSWORD",
+              "READ_WRITE_UNLOCK_ACCESS_PASSWORD",
+              "PERMALOCK_KILL_PASSWORD",
+              "READ_WRITE_LOCK_KILL_PASSWORD",
+              "READ_WRITE_UNLOCK_KILL_PASSWORD"
+            ]
+          }
+        }
+      },
+      {
+        "path": "#/components/schemas/access_cmd_kill.v1/properties/config/properties/password",
+        "schema": {
+          "type": "string",
+          "description": "Password Field (see EPC Gen2 Spec)\nMust be a hex string with 8 hex characters. "
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/delayBetweenAntennaCycles",
+        "schema": {
+          "title": "delayBetweenAntennaCycles",
+          "type": "object",
+          "description": "This introduces a delay between antenna cycles if no tags are read or if no unique tags are read. This allows the reader to share the spectrum if there are no tags to be read. \n\nIf absent, \non the ATR7000 and the FX9600, delayBetweenAntennas cycles is set to wait for 75 mS if no unique tags are read during a antenna cycle.  \non the FX7500, delayBetweenAntennas cycles is set to wait for 75 mS if no tags are read during a antenna cycle. ",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "DISABLED",
+                "NO_TAGS",
+                "NO_UNIQUE_TAGS"
+              ],
+              "description": "Condition under which to delay between antenna cycles"
+            },
+            "duration": {
+              "type": "integer",
+              "description": "Delay between antenna cycles in milliseconds. Will only wait if the type condition (no tags or no unique tags) is met. If the type is DISABLED, duration must be set to 0. If the type is not DISABLED, the value must be set to a non-zero value."
+            }
+          },
+          "required": [
+            "type",
+            "duration"
+          ]
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/reportFilter",
+        "schema": {
+          "title": "reportFilter",
+          "type": "object",
+          "description": "Controls when and how often a tag is reported.\n\nCross-field constraints:\n- Cannot be set while in INVENTORY mode.\n- Cannot be set at the same time as accesses.\n- Cannot be set at the same time as tagMetaData containing RESERVED/EPC/TID/USER unless addl_keys is configured.",
+          "properties": {
+            "duration": {
+              "type": "integer",
+              "description": "Duration (in seconds) to wait to report a tag again once it has already been reported\nIt should be noted that the way the filter works is that as long as the tag is being read by the reader, it will not report unless the time since the previous report of this tag on this antenna meets the type and duration. \nDuration is a uint32 value and the max value is bound by the data type. ",
+              "format": "int32",
+              "minimum": 0
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "RADIO_WIDE",
+                "PER_ANTENNA"
+              ],
+              "description": "Configures the timeout (in seconds) by antenna or for entire radio \n"
+            },
+            "addl_keys": {
+              "type": "array",
+              "description": "Filters tag reports based on additional configured keys.\n\nSupported value: TID.\n\nCross-field constraints:\n- addl_keys can only contain TID when tagMetaData also contains TID, PC and CRC.\n- When type is PER_ANTENNA and addl_keys contains TID, tagMetaData must also include ANTENNA.",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "TID"
+                ]
+              }
+            }
+          },
+          "required": [
+            "duration",
+            "type"
+          ]
+        }
+      },
+      {
+        "path": "payload/allOf/0/properties/rssiFilter",
+        "schema": {
+          "title": "rssiFilter",
+          "type": "object",
+          "description": "Tag with RSSI below threshold will not be inventoried by the radio\n\nIf absent, rssi filter is not used.\n\nNote: Currently ONLY supported by the FX9600.",
+          "properties": {
+            "threshold": {
+              "type": "integer",
+              "description": "Threshold (in dbm) below which the radio will ignore a tag response",
+              "format": "int32",
+              "minimum": -128,
+              "maximum": -20
+            }
+          }
+        }
+      },
+      {
+        "path": "payload/allOf/1/properties/linkProfile",
+        "schema": {
+          "type": "number",
+          "description": "Link profile identifier.",
+          "example": 3
+        }
+      }
+    ],
+    "inventory_description": "Reader settings for inventory mode. If absent, the reader reports each tag on each antenna once per second.",
+    "interval_schema": {
+      "type": "object",
+      "description": "The time interval (how often) to report each tag",
+      "properties": {
+        "unit": {
+          "type": "string",
+          "enum": [
+            "seconds",
+            "minutes",
+            "hours",
+            "days"
+          ]
+        },
+        "value": {
+          "type": "integer"
+        }
+      }
+    },
+    "trigger_schema": {
+      "type": "object",
+      "description": "The GPI trigger to start reads on the portal",
+      "properties": {
+        "port": {
+          "type": "integer",
+          "description": "The GPI port to signal. If absent, port 1 is used."
+        },
+        "signal": {
+          "type": "string",
+          "enum": [
+            "HIGH",
+            "LOW"
+          ],
+          "description": "The signal value for the trigger. If absent, signal LOW is used"
+        }
+      }
+    },
+    "top_properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "SIMPLE",
+          "INVENTORY",
+          "PORTAL",
+          "CONVEYOR",
+          "CUSTOM"
+        ],
+        "description": "The type of mode of operation ",
+        "default": "SIMPLE"
+      },
+      "modeSpecificSettings": {
+        "description": "One of inventorySettings or portalSettings, depending on the selected mode type.",
+        "oneOf": [
+          {
+            "title": "inventorySettings",
+            "type": "object",
+            "description": "Reader settings for inventory mode. If absent, the reader reports each tag on each antenna once per second.",
+            "properties": {
+              "interval": {
+                "type": "object",
+                "description": "The time interval (how often) to report each tag",
+                "properties": {
+                  "unit": {
+                    "type": "string",
+                    "enum": [
+                      "seconds",
+                      "minutes",
+                      "hours",
+                      "days"
+                    ]
+                  },
+                  "value": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "title": "portalSettings",
+            "type": "object",
+            "description": "Reader settings for portal mode.",
+            "properties": {
+              "startTrigger": {
+                "type": "object",
+                "description": "The GPI trigger to start reads on the portal",
+                "properties": {
+                  "port": {
+                    "type": "integer",
+                    "description": "The GPI port to signal. If absent, port 1 is used."
+                  },
+                  "signal": {
+                    "type": "string",
+                    "enum": [
+                      "HIGH",
+                      "LOW"
+                    ],
+                    "description": "The signal value for the trigger. If absent, signal LOW is used"
+                  }
+                }
+              },
+              "stopInterval": {
+                "type": "integer",
+                "description": "The interval at which to stop reads after the last unique tag is read (seconds). If absent, the reader will stop after not reading a unique tag in 3 seconds"
+              }
+            },
+            "examples": [
+              {
+                "startTrigger": {
+                  "port": 0,
+                  "signal": "HIGH"
+                },
+                "stopInterval": 0
+              }
+            ]
+          }
+        ]
+      },
+      "environment": {
+        "type": "string",
+        "enum": [
+          "LOW_INTERFERENCE",
+          "HIGH_INTERFERENCE",
+          "VERY_HIGH_INTERFERENCE",
+          "AUTO_DETECT",
+          "DEMO"
+        ],
+        "description": "\n\n\n\n\n  The type of environment in which the reader operates. Along with the regulatory configuration of the reader, the environment parameter will set the default link profile parameters (i.e., Miller mode, BLF, Tari, etc.) and the receiver dynamic range (interference immunity).\n\n  LOW_INTERFERENCE:  The reader is operating in an environment when the likelihood of interference is very low or only occurs for very brief periods of time (defined as a single interrogator environment in the Gen2 and ISO standards).\n\n  HIGH_INTERFERENCE: The reader is operating in the presence of other readers (defined as a multi-interrogator or dense interrogator environment in the Gen2 and ISO standards).\n\n  VERY_HIGH_INTERFERENCE: The reader is operating in an environment where the number of readers is greater than the number of available channels, or when interfering readers are in very close proximity to each other.\n\n  AUTO_DETECT: This will cause the reader to try and assess the environment and adjust accordingly. \n\n  DEMO: Should be used when demonstrating the maximum performance (fastest read rate) of a reader. This assumes no other readers in the environment.\n\n  If absent, the environment is set to HIGH_INTERFERENCE",
+        "default": "HIGH_INTERFERENCE"
+      },
+      "antennas": {
+        "type": "array",
+        "description": "\n\n\n\n\n An array of integers representing the antenna ports to use to read tags.\n\n If absent, all antenna ports are used.\n\n On integrated-antenna models such as the FXR60, the internal ports reported by get_readerCapabilities are not identical: port 5 is the near-field antenna (short-range reads close to the reader) and port 6 is the far-field antenna (standard read range). Use antennas: [5] for close-range reads only, or antennas: [6] for standard-range reads.",
+        "items": {
+          "type": "integer"
+        }
+      },
+      "filter": {
+        "title": "tagIdFilter",
+        "type": "object",
+        "description": "Represents filter on the tag id.\n\nIf absent, no filter is used.\n\nCross-field constraint: When match is set to prefix, query cannot be configured at the same time.",
+        "properties": {
+          "value": {
+            "type": "string",
+            "example": "[a-zA-Z0-9]{2,}",
+            "description": "The value to match.\n\n\nFor prefix and suffix filters. Only hex digits are allowed and there must be an even number of hex digits.\n\nWhen prefix filter is used, selects cannot be used. \n\nFor regex filter, C++ STL regex values should be used."
+          },
+          "match": {
+            "type": "string",
+            "description": "The segment or method of the id to match.",
+            "enum": [
+              "prefix",
+              "suffix",
+              "regex"
+            ],
+            "example": "regex"
+          },
+          "operation": {
+            "type": "string",
+            "default": "include",
+            "enum": [
+              "include",
+              "exclude"
+            ],
+            "example": "include",
+            "description": "The filter operation (include/exclude)."
+          }
+        },
+        "required": [
+          "value",
+          "match",
+          "operation"
+        ]
+      },
+      "inventoryProtocol": {
+        "title": "inventoryProtocol",
+        "type": "object",
+        "description": "Inventory protocol settings for tag interrogation.",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "description": "Inventory protocol mode.",
+            "enum": [
+              "GEN2X",
+              "GEN2",
+              "HYBRID"
+            ]
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "transmitPower": {
+        "oneOf": [
+          {
+            "type": "number",
+            "description": "Single value applies to all antennas"
+          },
+          {
+            "type": "array",
+            "description": "Each value applies to each antenna in the antennas array\nArray length must match antennas array length",
+            "items": {
+              "type": "number"
+            }
+          }
+        ],
+        "description": "\n\n\n\n\n Desired Transmit Power (in dbm).\n\n If absent, the value is set to 27 dbm.\n\n Cross-field constraint: when provided as an array, the array length must match the size of antennas."
+      },
+      "antennaStopCondition": {
+        "oneOf": [
+          {
+            "title": "antennaStopCondition",
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "DURATION",
+                  "INVENTORY_COUNT",
+                  "GPI",
+                  "SINGLE_INVENTORY_LIMITED_DURATION"
+                ],
+                "description": "Type of Stop Condition"
+              },
+              "value": {
+                "oneOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "title": "gpi",
+                    "type": "object",
+                    "properties": {
+                      "port": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 4,
+                        "enum": [
+                          1,
+                          2,
+                          3,
+                          4
+                        ],
+                        "description": "GPI Port Number"
+                      },
+                      "signal": {
+                        "type": "string",
+                        "enum": [
+                          "HIGH",
+                          "LOW"
+                        ],
+                        "description": "Transition to this GPI will trigger event"
+                      },
+                      "debounceTime": {
+                        "type": "integer",
+                        "description": "Time (in milliseconds) until GPI must remain at signal level to trigger event",
+                        "default": 0
+                      }
+                    },
+                    "required": [
+                      "port",
+                      "signal"
+                    ]
+                  }
+                ],
+                "description": "Value dependent on type"
+              }
+            },
+            "required": [
+              "type",
+              "value"
+            ]
+          },
+          {
+            "type": "array",
+            "description": "Each value applies to each antenna in the antennas array\nArray length must match antennas array length",
+            "items": {
+              "$ref": "#/components/schemas/antennaStopCondition.v1"
+            }
+          }
+        ],
+        "description": "\n\n\n\n\n Stop Condition for antennas. \n\n If absent, the antenna stop condition is set to run a single inventory round for no longer than 1/N seconds. Where N is the number of enabled antennas."
+      },
+      "query": {
+        "oneOf": [
+          {
+            "title": "query",
+            "type": "object",
+            "properties": {
+              "tagPopulation": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Expected number of tags "
+              },
+              "sel": {
+                "type": "string",
+                "enum": [
+                  "ALL",
+                  "SL",
+                  "NOT_SL"
+                ],
+                "description": "Sel field (see EPC Gen2 Spec)"
+              },
+              "session": {
+                "type": "string",
+                "description": "Session Field (see EPC Gen2 Spec)",
+                "enum": [
+                  "S0",
+                  "S1",
+                  "S2",
+                  "S3"
+                ]
+              },
+              "target": {
+                "type": "string",
+                "description": "Target Field (see EPC Gen2 Spec)",
+                "enum": [
+                  "A",
+                  "B",
+                  "AB"
+                ]
+              }
+            }
+          },
+          {
+            "type": "array",
+            "description": "Each value applies to each antenna in the antennas array\nArray length must match antennas array length",
+            "items": {
+              "$ref": "#/components/schemas/query.v1"
+            }
+          }
+        ],
+        "description": "\n\n\n\n\n Gen2 query parameters. See Gen2 spec for details.\n\n If absent, \"sel\" is set to ALL, session is set to 1, target is set to A, and tag population set to 1.\n\n Cross-field constraints: cannot be configured at the same time as filter with prefix; when provided as an array, the array length must match the size of antennas."
+      },
+      "selects": {
+        "description": "\n\n\n\n\n Gen2 select parameters. See Gen2 spec for details.\n\n If absent, no select will be issued. Cannot be set when filter with prefix type is also set. \n\n If there is an array of select objects, all of the selects in the array will be applied to all antennas.\n \n If there is an array of array of select objects, each array of select objects will apply to each antenna. The array of arrays must have the same number of entries as the antennas array.",
+        "oneOf": [
+          {
+            "items": {
+              "title": "select",
+              "type": "object",
+              "properties": {
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "SL",
+                    "S0",
+                    "S1",
+                    "S2",
+                    "S3"
+                  ],
+                  "description": "Target Field (see EPC Gen2 Spec)"
+                },
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "ASSERTSL_DEASSERTSL",
+                    "ASSERTSL_NOTHING",
+                    "NOTHING_DEASSERTSL",
+                    "NEGATESL_NOTHING",
+                    "DEASSERTSL_ASSERTSL",
+                    "DEASSERTSL_NOTHING",
+                    "NOTHING_ASSERTSL",
+                    "NOTHING_NEGATESL",
+                    "INVA_INVB",
+                    "INVA_NOTHING",
+                    "NOTHING_INVB",
+                    "FLIPAB_NOTHING",
+                    "INVB_INVA",
+                    "INVB_NOTHING",
+                    "NOTHING_INVA",
+                    "NOTHING_FLIPAB"
+                  ],
+                  "description": "Action Field (see EPC Gen2 Spec)"
+                },
+                "membank": {
+                  "type": "string",
+                  "enum": [
+                    "EPC",
+                    "TID",
+                    "USER",
+                    "RES"
+                  ],
+                  "description": "Membank Field (see EPC Gen2 Spec)"
+                },
+                "pointer": {
+                  "type": "integer",
+                  "description": "Pointer Field (see EPC Gen2 Spec)"
+                },
+                "length": {
+                  "type": "integer",
+                  "description": "Length Field (see EPC Gen2 Spec)"
+                },
+                "mask": {
+                  "type": "string",
+                  "description": "Mask Field (see EPC Gen2 Spec). The value must be a hex string (only values 0-9 and a-f) and must have an even number of characters. "
+                },
+                "truncate": {
+                  "type": "integer",
+                  "default": 0,
+                  "description": "Truncate Field (see EPC Gen2 Spec) If absent, truncation is disabled. If non-zero, the value indicates the number of bits to expect in the tag response."
+                }
+              },
+              "required": [
+                "target",
+                "action",
+                "membank",
+                "pointer",
+                "length",
+                "mask"
+              ]
+            }
+          },
+          {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/select.v1"
+              }
+            }
+          }
+        ],
+        "type": "array"
+      },
+      "delayAfterSelects": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65,
+        "description": "Duration in milliseconds to wait after issuing the final select before issuing a query. If absent, the minimum time will be used. "
+      },
+      "accesses": {
+        "description": "\n\n\n\n\n Gen2 access parameters. See Gen2 spec for details.\n\n If absent, no access will be issued. \n\n Cross-field constraints:\n - Cannot be set in INVENTORY mode.\n - Cannot be set at the same time as reportFilter.\n - Cannot be set at the same time as tagMetaData containing RESERVED/EPC/TID/USER.\n\n If there is an array of access objects, all of the accesss in the array will be applied to all antennas.\n \n If there is an array of array of access objects, each array of access objects will apply to each antenna. The array of arrays must have the same number of entries as the antennas array.",
+        "oneOf": [
+          {
+            "title": "access_cmds",
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "title": "read",
+                  "type": "object",
+                  "properties": {
+                    "config": {
+                      "type": "object",
+                      "properties": {
+                        "membank": {
+                          "type": "string",
+                          "enum": [
+                            "EPC",
+                            "TID",
+                            "USER",
+                            "RESERVED"
+                          ],
+                          "description": "Membank Field (see EPC Gen2 Spec)"
+                        },
+                        "wordPointer": {
+                          "type": "integer",
+                          "description": "WordPtr Field (see EPC Gen2 Spec)"
+                        },
+                        "wordCount": {
+                          "type": "integer",
+                          "description": "WordCount Field (see EPC Gen2 Spec)"
+                        }
+                      },
+                      "required": [
+                        "membank",
+                        "wordPointer",
+                        "wordCount"
+                      ]
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "READ"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                },
+                {
+                  "title": "write",
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "WRITE"
+                      ]
+                    },
+                    "config": {
+                      "type": "object",
+                      "required": [
+                        "membank",
+                        "wordPointer",
+                        "data"
+                      ],
+                      "properties": {
+                        "membank": {
+                          "type": "string",
+                          "enum": [
+                            "EPC",
+                            "TID",
+                            "USER",
+                            "RESERVED"
+                          ],
+                          "description": "Membank Field (see EPC Gen2 Spec)"
+                        },
+                        "wordPointer": {
+                          "type": "integer",
+                          "description": "WordPtr Field (see EPC Gen2 Spec)"
+                        },
+                        "data": {
+                          "type": "string",
+                          "description": "Data Field (see EPC Gen2 Spec) Hex string indicating the word(s) to be written. Unlike the Gen2 Spec, the length of the data field can be more than a single 16 bit word. However, the length of the string must be a multiple of 16 bit words",
+                          "example": "11112222"
+                        },
+                        "blockSize": {
+                          "type": "integer",
+                          "description": "Block size - if set to non-zero value, the reader will use the BlockWrite command set write the data (and not the simple Write command). The value indicates the number of 16-bit words to use for each block"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "config"
+                  ]
+                },
+                {
+                  "title": "access",
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "ACCESS"
+                      ]
+                    },
+                    "config": {
+                      "type": "object",
+                      "properties": {
+                        "password": {
+                          "type": "string",
+                          "description": "Password Field (see EPC Gen2 Spec)\nMust be a hex string with 8 hex characters. "
+                        }
+                      },
+                      "required": [
+                        "password"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "title": "lock",
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "LOCK"
+                      ]
+                    },
+                    "config": {
+                      "type": "object",
+                      "required": [
+                        "actions"
+                      ],
+                      "properties": {
+                        "actions": {
+                          "type": "array",
+                          "description": "Payload Field (see EPC Gen2 Spec)",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "PERMALOCK_USER_BANK",
+                              "WRITE_LOCK_USER_BANK",
+                              "WRITE_UNLOCK_USER_BANK",
+                              "WRITE_LOCK_TID_BANK",
+                              "WRITE_UNLOCK_TID_BANK",
+                              "PERMALOCK_EPC_BANK",
+                              "WRITE_LOCK_EPC_BANK",
+                              "PERMALOCK_ACCESS_PASSWORD",
+                              "READ_WRITE_LOCK_ACCESS_PASSWORD",
+                              "READ_WRITE_UNLOCK_ACCESS_PASSWORD",
+                              "PERMALOCK_KILL_PASSWORD",
+                              "READ_WRITE_LOCK_KILL_PASSWORD",
+                              "READ_WRITE_UNLOCK_KILL_PASSWORD"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "config"
+                  ]
+                },
+                {
+                  "title": "kill",
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "KILL"
+                      ]
+                    },
+                    "config": {
+                      "type": "object",
+                      "required": [
+                        "password"
+                      ],
+                      "properties": {
+                        "password": {
+                          "type": "string",
+                          "description": "Password Field (see EPC Gen2 Spec)\nMust be a hex string with 8 hex characters. "
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "config"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/access_cmds.v1"
+            }
+          }
+        ]
+      },
+      "delayBetweenAntennaCycles": {
+        "title": "delayBetweenAntennaCycles",
+        "type": "object",
+        "description": "This introduces a delay between antenna cycles if no tags are read or if no unique tags are read. This allows the reader to share the spectrum if there are no tags to be read. \n\nIf absent, \non the ATR7000 and the FX9600, delayBetweenAntennas cycles is set to wait for 75 mS if no unique tags are read during a antenna cycle.  \non the FX7500, delayBetweenAntennas cycles is set to wait for 75 mS if no tags are read during a antenna cycle. ",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "DISABLED",
+              "NO_TAGS",
+              "NO_UNIQUE_TAGS"
+            ],
+            "description": "Condition under which to delay between antenna cycles"
+          },
+          "duration": {
+            "type": "integer",
+            "description": "Delay between antenna cycles in milliseconds. Will only wait if the type condition (no tags or no unique tags) is met. If the type is DISABLED, duration must be set to 0. If the type is not DISABLED, the value must be set to a non-zero value."
+          }
+        },
+        "required": [
+          "type",
+          "duration"
+        ]
+      },
+      "tagMetaData": {
+        "$ref": "#/components/schemas/tagMetaData.v1"
+      },
+      "radioStartConditions": {
+        "title": "radioStartConditions",
+        "type": "object",
+        "description": "Controls when, after a start command is issued, the radio starts trying to inventory tags.\nThis is distinct from antennaStopCondition.\nCross-field constraint: cannot be set in PORTAL mode.\n",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "GPI",
+              "GPI_WITH_RESTART"
+            ]
+          },
+          "gpis": {
+            "type": "array",
+            "description": "List of GPI pins used to trigger radio start",
+            "items": {
+              "$ref": "#/components/schemas/gpi.v1"
+            }
+          }
+        }
+      },
+      "radioStopConditions": {
+        "title": "radioStopConditions",
+        "type": "object",
+        "description": "Controls when an ongoing radio operation completes.\nThis is distinct from antennaStopCondition.\nCross-field constraint: cannot be set in PORTAL mode.\n",
+        "properties": {
+          "duration": {
+            "type": "integer",
+            "description": "Time to run until radio stops (in seconds)",
+            "format": "int32"
+          },
+          "antennaCycles": {
+            "type": "integer",
+            "description": "The number of cycles through all enabled antennas before stopping the radio",
+            "format": "int32"
+          },
+          "tagCount": {
+            "type": "integer",
+            "description": "The number of tags to inventory until the radio stops. Cannot be set at the same time as durationAfterNoMoreUniqueTags",
+            "format": "int32"
+          },
+          "durationAfterNoMoreUniqueTags": {
+            "type": "integer",
+            "description": "Duration (in seconds) after not inventorying any more unique tags to stop the radio. Cannot be set at the same time as tagCount",
+            "format": "int32"
+          },
+          "gpis": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/gpi.v1"
+            }
+          }
+        }
+      },
+      "reportFilter": {
+        "title": "reportFilter",
+        "type": "object",
+        "description": "Controls when and how often a tag is reported.\n\nCross-field constraints:\n- Cannot be set while in INVENTORY mode.\n- Cannot be set at the same time as accesses.\n- Cannot be set at the same time as tagMetaData containing RESERVED/EPC/TID/USER unless addl_keys is configured.",
+        "properties": {
+          "duration": {
+            "type": "integer",
+            "description": "Duration (in seconds) to wait to report a tag again once it has already been reported\nIt should be noted that the way the filter works is that as long as the tag is being read by the reader, it will not report unless the time since the previous report of this tag on this antenna meets the type and duration. \nDuration is a uint32 value and the max value is bound by the data type. ",
+            "format": "int32",
+            "minimum": 0
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "RADIO_WIDE",
+              "PER_ANTENNA"
+            ],
+            "description": "Configures the timeout (in seconds) by antenna or for entire radio \n"
+          },
+          "addl_keys": {
+            "type": "array",
+            "description": "Filters tag reports based on additional configured keys.\n\nSupported value: TID.\n\nCross-field constraints:\n- addl_keys can only contain TID when tagMetaData also contains TID, PC and CRC.\n- When type is PER_ANTENNA and addl_keys contains TID, tagMetaData must also include ANTENNA.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "TID"
+              ]
+            }
+          }
+        },
+        "required": [
+          "duration",
+          "type"
+        ]
+      },
+      "rssiFilter": {
+        "title": "rssiFilter",
+        "type": "object",
+        "description": "Tag with RSSI below threshold will not be inventoried by the radio\n\nIf absent, rssi filter is not used.\n\nNote: Currently ONLY supported by the FX9600.",
+        "properties": {
+          "threshold": {
+            "type": "integer",
+            "description": "Threshold (in dbm) below which the radio will ignore a tag response",
+            "format": "int32",
+            "minimum": -128,
+            "maximum": -20
+          }
+        }
+      },
+      "component": {
+        "type": "string",
+        "description": "Legacy wrapper field retained for backward compatibility.",
+        "example": "RC"
+      },
+      "linkProfile": {
+        "type": "number",
+        "description": "Link profile identifier.",
+        "example": 3
+      },
+      "payload": {
+        "type": "string",
+        "description": "Legacy wrapper field retained for backward compatibility.",
+        "example": "status"
+      }
+    },
+    "response_keys": [
+      "default"
+    ]
+  }
+}

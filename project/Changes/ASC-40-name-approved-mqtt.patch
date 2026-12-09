@@ -1,0 +1,20 @@
+--- Approved Schemas/openapi_md.json (before ASC-40 name fix)
++++ Approved Schemas/openapi_md.json (ASC-40 name fix)
+@@ -25450,11 +25450,15 @@
+                                             "appname": {
+                                                 "type": "string",
+                                                 "description": "Required for MQTT API. Not needed for local REST (use path parameter instead).",
+-                                                "example": "mylogger"
++                                                "example": "mylogger",
++                                                "minLength": 1
+                                             }
+                                         },
+                                         "title": "set_stopUserapp",
+-                                        "description": "stop userapp"
++                                        "description": "stop userapp",
++                                        "required": [
++                                            "appname"
++                                        ]
+                                     }
+                                 },
+                                 "required": [

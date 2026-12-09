@@ -1,0 +1,186 @@
+{
+  "approval_date": "2026-12-09",
+  "findings": {
+    "ASC-41": {
+      "path": "/autostart_user_app",
+      "test_count": 19,
+      "tests": [
+        {
+          "test": "Boolean autostart True",
+          "expected_valid": true,
+          "actual_valid": true
+        },
+        {
+          "test": "Boolean autostart False",
+          "expected_valid": true,
+          "actual_valid": true
+        },
+        {
+          "test": "Missing autostart rejected",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "test": "Non-boolean autostart 'true'",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "test": "Non-boolean autostart 'false'",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "test": "Non-boolean autostart 0",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "test": "Non-boolean autostart 1",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "test": "Non-boolean autostart None",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "test": "Non-boolean autostart []",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "test": "Missing appname rejected",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "test": "Invalid appname ''",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "test": "Invalid appname None",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "test": "Invalid appname 123",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "test": "Invalid appname []",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "test": "Invalid appname True",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "test": "Required MQTT payload retained",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "test": "Unknown outer field rejected",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "test": "Existing example autostart_false",
+          "expected_valid": true,
+          "actual_valid": true
+        },
+        {
+          "test": "Existing example autostart_true",
+          "expected_valid": true,
+          "actual_valid": true
+        }
+      ],
+      "examples_checked": 2,
+      "status": "Completed in MQTT documentation",
+      "rest_status": "Awaiting existing DEV-G2-03 body-omission clarification"
+    },
+    "ASC-42": {
+      "path": "/uninstall-user-app",
+      "test_count": 12,
+      "tests": [
+        {
+          "test": "Nonempty appname mylogger",
+          "expected_valid": true,
+          "actual_valid": true
+        },
+        {
+          "test": "Nonempty appname a",
+          "expected_valid": true,
+          "actual_valid": true
+        },
+        {
+          "test": "Nonempty appname example-app",
+          "expected_valid": true,
+          "actual_valid": true
+        },
+        {
+          "test": "Missing appname rejected",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "test": "Invalid appname ''",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "test": "Invalid appname None",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "test": "Invalid appname 123",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "test": "Invalid appname []",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "test": "Invalid appname True",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "test": "Required MQTT payload retained",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "test": "Unknown outer field rejected",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "test": "Existing example uninstall_app",
+          "expected_valid": true,
+          "actual_valid": true
+        }
+      ],
+      "examples_checked": 1,
+      "status": "Completed in MQTT documentation",
+      "rest_status": "Required REST URL appname already correct"
+    }
+  },
+  "test_count": 31,
+  "schema_path": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\openapi_md.json",
+  "input_sha256": "b579711dfeddf3643a3275d837fefbd2b1ec020ceae5b325bf0779d010658781",
+  "output_sha256": "98142758b6bb5e86e48af38509e66cbc916863ce29d8e92f8598a5e93db7ddfb",
+  "backup": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\History\\openapi_md.before-ASC-41-42-2026-12-09.json",
+  "scope": "Only payload.required and appname.minLength in the two approved MQTT operations. Existing autostart boolean definition preserved exactly.",
+  "preservation": "All other operations, previous approved corrections, responses, REST and developer files unchanged.",
+  "runtime_testing": "No reader execution. JSON Schema tests only."
+}

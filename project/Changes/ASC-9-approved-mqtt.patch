@@ -1,0 +1,55 @@
+--- Documentation Team Updates/openapi_md.json
++++ Approved Schemas/openapi_md.json
+@@ -16725,9 +16725,6 @@
+                                     },
+                                     "command_id": {
+                                         "type": "string",
+-                                        "enum": [
+-                                            "sdgf"
+-                                        ],
+                                         "description": "A unique ID that will be echoed back in the command response by the reader.",
+                                         "example": "sdgf"
+                                     },
+@@ -16741,9 +16738,17 @@
+                                                 "description": "Country/region name for which to retrieve supported standards. Valid values can be retrieved from GET /cloud/supportedRegionList."
+                                             }
+                                         },
+-                                        "title": ""
+-                                    }
+-                                }
++                                        "title": "",
++                                        "required": [
++                                            "region"
++                                        ]
++                                    }
++                                },
++                                "required": [
++                                    "command",
++                                    "command_id",
++                                    "payload"
++                                ]
+                             },
+                             "examples": {
+                                 "argentina": {
+@@ -16845,7 +16850,10 @@
+                                                                 }
+                                                             }
+                                                         }
+-                                                    }
++                                                    },
++                                                    "required": [
++                                                        "SupportedStandards"
++                                                    ]
+                                                 },
+                                                 {
+                                                     "title": "failure",
+@@ -16880,7 +16888,8 @@
+                                     "required": [
+                                         "command",
+                                         "command_id",
+-                                        "response"
++                                        "response",
++                                        "payload"
+                                     ]
+                                 },
+                                 "examples": {

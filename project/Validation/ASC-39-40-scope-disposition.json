@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-09",
+  "findings": [
+    "ASC-39",
+    "ASC-40"
+  ],
+  "completed": "Required nonempty MQTT appname. REST required URL name already correct.",
+  "excluded": "Unused arguments and directionality restrictions not pursued in agreed project scope.",
+  "firmwareSupportDetermined": false
+}

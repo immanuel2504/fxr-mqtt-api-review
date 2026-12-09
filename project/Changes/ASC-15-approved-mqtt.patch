@@ -1,0 +1,30 @@
+--- Approved Schemas/openapi_md.json (before ASC-15)
++++ Approved Schemas/openapi_md.json (ASC-15 approved)
+@@ -16585,9 +16585,6 @@
+                                     },
+                                     "command_id": {
+                                         "type": "string",
+-                                        "enum": [
+-                                            "gvjh"
+-                                        ],
+                                         "description": "A unique ID that will be echoed back in the command response by the reader.",
+                                         "example": "gvjh"
+                                     },
+@@ -16634,15 +16631,12 @@
+                                         "command_id": {
+                                             "type": "string",
+                                             "example": "gvjh",
+-                                            "description": "A unique ID that will be echoed back in the command response by the reader.",
+-                                            "enum": [
+-                                                "1a234"
+-                                            ]
++                                            "description": "A unique ID that will be echoed back in the command response by the reader."
+                                         },
+                                         "response": {
+                                             "type": "string",
+                                             "enum": [
+-                                                "success ",
++                                                "success",
+                                                 "failure"
+                                             ],
+                                             "example": "success"

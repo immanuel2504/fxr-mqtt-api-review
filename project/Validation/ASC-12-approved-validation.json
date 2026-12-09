@@ -1,0 +1,146 @@
+{
+  "finding": "ASC-12",
+  "approval_date": "2026-12-09",
+  "status": "Completed and validated in MQTT documentation. REST body/userapp requirements remain awaiting developer clarification.",
+  "schema_path": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\openapi_md.json",
+  "scope": "Only MQTT /set_req_usr_app payload required/command schemas, related operation description, and two request examples.",
+  "test_count": 25,
+  "tests": [
+    {
+      "test": "Text command",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Message object",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Application-defined object",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Object with application-defined value types",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Empty string command",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Empty object command",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Invalid command type 123",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Invalid command type None",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Invalid command type []",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Invalid command type False",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload command rejected",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload userapp rejected",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Non-string userapp rejected",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "ASC-14 payload presence retained",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "ASC-50 extra outer field rejected",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Outer API command selector retained",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Supplied request example pass_through",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Supplied request example reqToUserapp_command",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Supplied request example reqToUserapp_reload",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Supplied request example string_command",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Supplied request example object_command",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "ASC-9 valid request retained",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "ASC-9 missing region still rejected",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "ASC-15 caller-selected region ID retained",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "ASC-15 successful reply retained",
+      "expected_valid": true,
+      "actual_valid": true
+    }
+  ],
+  "examples_checked": 5,
+  "new_examples": [
+    "string_command",
+    "object_command"
+  ],
+  "input_sha256": "6deeedebc26638d00d9beaa46e92ec9e3b51192bb2c84519a3f204f0fbd3bffc",
+  "output_sha256": "1ffd0560d125e23572b2b5ba2a770989d71ec42a43f08308ea5a6441229bb0cc",
+  "backup": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\History\\openapi_md.before-ASC-12-2026-12-09.json",
+  "rest_dependency": "DEV-G2-01: clarify mandatory REST body, required userapp versus URL appname, and precedence. No REST changes applied.",
+  "preservation": "ASC-9, ASC-14, ASC-15 and ASC-50 retained. Other Group 2 findings and ASC-13 remain unapproved. Response schemas, REST, developer source and original inputs unchanged.",
+  "runtime_testing": "No reader execution. Example commands are illustrative and their application-specific meaning is defined by the target app."
+}

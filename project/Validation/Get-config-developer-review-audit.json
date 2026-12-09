@@ -1,0 +1,784 @@
+{
+  "Developer": {
+    "file": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Developer Updates\\openAPISpec 16.yaml",
+    "sha256": "51916258a365f4f2885230b31736df1b8ac157f028e1b6ab63037a9b9d5160be",
+    "gpio": {
+      "description": "GPIO and LED trigger mapping configuration. Returns the configured object when set, or an empty object when no configuration has been applied.",
+      "anyOf": [
+        {
+          "type": "object",
+          "description": "Returned as an empty object when GPIO-LED config has not been set.",
+          "additionalProperties": false
+        },
+        {
+          "$ref": "#/components/schemas/GPIOLEDConfig.v1"
+        }
+      ]
+    },
+    "errors_ntp": {
+      "type": "boolean",
+      "description": "Enable NTP synchronization error reporting."
+    },
+    "warnings_ntp": {
+      "description": "NTP synchronization warning configuration; a boolean toggles warnings, while an object configures offset warnings.",
+      "oneOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "threshold": {
+              "type": "integer",
+              "description": "NTP offset threshold."
+            },
+            "reportIntervalInSec": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 86400,
+              "description": "Minimum interval in seconds between NTP warning reports."
+            }
+          },
+          "required": [
+            "threshold"
+          ]
+        }
+      ]
+    },
+    "errors_userApp": {
+      "type": "object",
+      "description": "User application error threshold reporting configuration.",
+      "properties": {
+        "reportIntervalInSec": {
+          "type": "number",
+          "description": "Minimum interval in seconds between user app error reports."
+        },
+        "threshold": {
+          "type": "number",
+          "description": "Resource usage percentage (0-100) above which a user app error is reported."
+        }
+      }
+    },
+    "warnings_userApp": {
+      "type": "object",
+      "description": "User application warning threshold reporting configuration.",
+      "properties": {
+        "reportIntervalInSec": {
+          "type": "number",
+          "description": "Minimum interval in seconds between user app warning reports."
+        },
+        "threshold": {
+          "type": "number",
+          "description": "Resource usage percentage (0-100) above which a user app warning is reported."
+        }
+      }
+    },
+    "heartbeat_interval": {
+      "type": "number",
+      "description": "Heartbeat publish interval in seconds. Set to 0 to disable heartbeat."
+    },
+    "response_keys": [
+      "200"
+    ],
+    "tests": {
+      "gpio_error_text_accepted": false,
+      "gpio_empty_object_accepted": true,
+      "errors_ntp_object_accepted": false,
+      "warnings_ntp_object_accepted": true
+    },
+    "GPIOLEDConfig.v1": {
+      "title": "GPIO-LED configuration",
+      "type": "object",
+      "description": "GPIO-LED module configuration\n\nConfigure GPO and LED behaviour based on Events generated\n\nSupported Events:\n1. GPI_1_L: event raised when GPI 1 changed from HIGH to LOW\n2. GPI_1_H: event raised when GPI 1 changed from LOW to HIGH\n3. GPI_2_L: event raised when GPI 2 changed from HIGH to LOW\n4. GPI_2_H: event raised when GPI 2 changed from LOW to HIGH\n5. CLOUD_DISCONNECT: event raised when reader is disconnected from cloud\n6. CLOUD_CONNECT: event raised when reader is connected to cloud\n7. TAG_READ: event raised when a tag is read\n8. RADIO_START: event raised when inventory operation started using START API\n9. RADIO_STOP: event raised when inventory operation stopped using STOP API",
+      "properties": {
+        "GPIDebounce": {
+          "type": "object",
+          "description": "GPI debounce time in milliseconds, keyed by port number.",
+          "propertyNames": {
+            "enum": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 500,
+            "default": 10
+          }
+        },
+        "GPODefaults": {
+          "type": "object",
+          "description": "GPO default configurations",
+          "properties": {
+            "1": {
+              "type": "string",
+              "enum": [
+                "HIGH",
+                "LOW"
+              ],
+              "description": "set default state for GPO pin 1"
+            },
+            "2": {
+              "type": "string",
+              "enum": [
+                "LOW",
+                "HIGH"
+              ],
+              "description": "set default state for GPO pin 2"
+            },
+            "3": {
+              "type": "string",
+              "enum": [
+                "HIGH",
+                "LOW"
+              ],
+              "description": "set default state for GPO pin 3"
+            },
+            "4": {
+              "type": "string",
+              "enum": [
+                "HIGH",
+                "LOW"
+              ],
+              "description": "set default state for GPO pin 4"
+            }
+          }
+        },
+        "LEDDefaults": {
+          "type": "object",
+          "description": "Startup default configuration for LED 3.",
+          "properties": {
+            "3": {
+              "type": "string",
+              "enum": [
+                "OFF",
+                "RED",
+                "GREEN",
+                "AMBER"
+              ],
+              "description": "set default color for LED 3"
+            }
+          }
+        },
+        "GPI_1_H": {
+          "$ref": "#/components/schemas/gpoledAction.v1"
+        },
+        "GPI_1_L": {
+          "$ref": "#/components/schemas/gpoledAction.v1"
+        },
+        "GPI_2_H": {
+          "$ref": "#/components/schemas/gpoledAction.v1"
+        },
+        "GPI_2_L": {
+          "$ref": "#/components/schemas/gpoledAction.v1"
+        },
+        "CLOUD_DISCONNECT": {
+          "$ref": "#/components/schemas/gpoledAction.v1"
+        },
+        "CLOUD_CONNECT": {
+          "$ref": "#/components/schemas/gpoledAction.v1"
+        },
+        "TAG_READ": {
+          "$ref": "#/components/schemas/gpoledAction.v1"
+        },
+        "RADIO_START": {
+          "$ref": "#/components/schemas/gpoledAction.v1"
+        },
+        "RADIO_STOP": {
+          "$ref": "#/components/schemas/gpoledAction.v1"
+        }
+      }
+    },
+    "ledAction.v1": {
+      "title": "LED Action",
+      "type": "object",
+      "description": "Configuration to define operations on single LED.\n\nLED Action will be skipped if conditions provided is not satisfied.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Action type",
+          "enum": [
+            "LED"
+          ]
+        },
+        "led": {
+          "type": "integer",
+          "description": "Supported event-action LED IDs are device-specific: FX supports LED 3 only; FXR supports LED 3 and LED 8 when stack LED support is enabled (FXR60 premium).",
+          "enum": [
+            3,
+            8
+          ]
+        },
+        "color": {
+          "type": "string",
+          "description": "Desired LED color. FX supports OFF, RED, GREEN, and AMBER. FXR accepts BLUE only with LED 8, when stack LED support is enabled.",
+          "enum": "-'OFF' - RED - AMBER - GREEN - BLUE"
+        },
+        "postActionColor": {
+          "description": "Color after the action expires; false means OFF. FX and FXR supports OFF, RED, GREEN, and AMBER. FXR accepts BLUE for LED 8.",
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "OFF",
+                "RED",
+                "AMBER",
+                "GREEN",
+                "BLUE"
+              ]
+            },
+            {
+              "const": false
+            }
+          ]
+        },
+        "blink": {
+          "$ref": "#/components/schemas/actionBlink.v1"
+        },
+        "conditions": {
+          "$ref": "#/components/schemas/actionConditions.v1"
+        }
+      },
+      "required": [
+        "type",
+        "led",
+        "color"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "color"
+            ],
+            "properties": {
+              "color": {
+                "const": "BLUE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "led": {
+                "const": 8
+              }
+            }
+          }
+        }
+      ]
+    },
+    "conditionsArray.v1": {
+      "type": "array",
+      "title": "Conditions Array",
+      "description": "Predefined conditions\n\nIS_CLOUD_CONNECTED  : Condition will be true after a CLOUD_CONNECT event.\n\n~IS_CLOUD_CONNECTED : Condition will be true until a CLOUD_CONNECT event or after a CLOUD_DISCONNECT event.\n\nIS_RADIO_ONGOING    : Condition will be true after a RADIO_START or TAG_READ event until a RADIO_STOP event.\n\n~IS_RADIO_ONGOING   : Condition will be true until a RADIO_START or TAG_READ event or after a RADIO_STOP event.\n\nIS_TAG_READ_ONGOING  : Condition will be true after a TAG_READ event until a RADIO_STOP event.\n\n~IS_TAG_READ_ONGOING : Condition will be true until a TAG_READ event or after a RADIO_STOP event.\n\nGPI_1_HIGH           : Condition will be true when the stored GPI 1 state is HIGH.\n\nGPI_1_LOW            : Condition will be true when the stored GPI 1 state is LOW.\n\nGPI_2_HIGH           : Condition will be true when the stored GPI 2 state is HIGH.\n\nGPI_2_LOW            : Condition will be true when the stored GPI 2 state is LOW.\n\nGPI_3_HIGH           : Condition will be true when the stored GPI 3 state is HIGH (FX only).\n\nGPI_3_LOW            : Condition will be true when the stored GPI 3 state is LOW (FX only).\n\nGPI_4_HIGH           : Condition will be true when the stored GPI 4 state is HIGH (FX only).\n\nGPI_4_LOW            : Condition will be true when the stored GPI 4 state is LOW (FX only).\n\nGPI condition states initially default to LOW and are updated through configured EventToConditions mappings, not by reading the current input state.",
+      "minItems": 0,
+      "items": {
+        "type": "string",
+        "enum": [
+          "IS_CLOUD_CONNECTED",
+          "~IS_CLOUD_CONNECTED",
+          "IS_RADIO_ONGOING",
+          "~IS_RADIO_ONGOING",
+          "IS_TAG_READ_ONGOING",
+          "~IS_TAG_READ_ONGOING",
+          "GPI_1_HIGH",
+          "GPI_1_LOW",
+          "GPI_2_HIGH",
+          "GPI_2_LOW",
+          "GPI_3_HIGH",
+          "GPI_3_LOW",
+          "GPI_4_HIGH",
+          "GPI_4_LOW"
+        ]
+      },
+      "x-internal": true
+    },
+    "error.v1": {
+      "title": "error",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "description": "The error code",
+          "example": 123
+        },
+        "message": {
+          "type": "string",
+          "description": "A brief description of the error",
+          "example": "internal system error."
+        },
+        "parameters": {
+          "type": "array",
+          "description": "A list of error parameters, if applicable",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "description": "Represents an API error."
+    },
+    "invalid_led_color_enum": "\"-'OFF' - RED - AMBER - GREEN - BLUE\" is not of type 'array'",
+    "get_batching": {
+      "description": "Global batching configuration for data events. Returned as an array (one entry per data endpoint connection) or a single object applied to all connections.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "Single batching config applied to all data endpoints.",
+          "properties": {
+            "maxPayloadSizePerReport": {
+              "type": "number",
+              "description": "Maximum payload size per batch report in bytes (0 - 256000). -1 to disable."
+            },
+            "reportingInterval": {
+              "type": "number",
+              "description": "Batch reporting interval in milliseconds (0 - 86400000). -1 to disable."
+            }
+          }
+        },
+        {
+          "type": "array",
+          "description": "Per-endpoint batching config (one entry per data endpoint connection).",
+          "items": {
+            "type": "object",
+            "properties": {
+              "maxPayloadSizePerReport": {
+                "type": "number",
+                "description": "Maximum payload size per batch report in bytes (0 - 256000). -1 to disable."
+              },
+              "reportingInterval": {
+                "type": "number",
+                "description": "Batch reporting interval in milliseconds (0 - 86400000). -1 to disable."
+              }
+            }
+          }
+        }
+      ]
+    },
+    "set_management_reference": {
+      "$ref": "#/components/schemas/eventsConfig.v1"
+    },
+    "radio_control_selectors": {
+      "type": "array",
+      "description": "Radio control telemetry fields to include in the heartbeat. Example values: ANTENNAS, RADIO_ACTIVITY, RADIO_CONNECTION, CPU, RAM, UPTIME, NUM_ERRORS, NUM_WARNINGS, NUM_TAG_READS, NUM_TAG_READS_PER_ANTENNA, NUM_DATA_MESSAGES_TXED, NUM_RADIO_PACKETS_RXED.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "request": [],
+    "examples": {}
+  },
+  "REST documentation": {
+    "file": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\FXR_rest_api.yaml",
+    "sha256": "a411145dfe47a8ce40c6479372ee38965ad85439296c8784171ff88a0d9d3609",
+    "gpio": {
+      "description": "GPIO and LED trigger mapping configuration. Returns the configured object when set, or an empty object when no configuration has been applied.",
+      "anyOf": [
+        {
+          "type": "object",
+          "description": "Returned as an empty object when GPIO-LED config has not been set.",
+          "additionalProperties": false
+        },
+        {
+          "$ref": "#/components/schemas/GPIOLEDConfig.v1"
+        }
+      ]
+    },
+    "errors_ntp": {
+      "type": "boolean",
+      "description": "Enable NTP synchronization error reporting."
+    },
+    "warnings_ntp": {
+      "type": "boolean",
+      "description": "Enable NTP synchronization warning reporting."
+    },
+    "errors_userApp": {
+      "type": "object",
+      "description": "User application error threshold reporting configuration.",
+      "properties": {
+        "reportIntervalInSec": {
+          "type": "number",
+          "description": "Minimum interval in seconds between user app error reports."
+        },
+        "threshold": {
+          "type": "number",
+          "description": "Resource usage percentage (0-100) above which a user app error is reported."
+        }
+      }
+    },
+    "warnings_userApp": {
+      "type": "object",
+      "description": "User application warning threshold reporting configuration.",
+      "properties": {
+        "reportIntervalInSec": {
+          "type": "number",
+          "description": "Minimum interval in seconds between user app warning reports."
+        },
+        "threshold": {
+          "type": "number",
+          "description": "Resource usage percentage (0-100) above which a user app warning is reported."
+        }
+      }
+    },
+    "heartbeat_interval": {
+      "type": "number",
+      "description": "Heartbeat publish interval in seconds. Set to 0 to disable heartbeat."
+    },
+    "response_keys": [
+      "200"
+    ],
+    "tests": {
+      "gpio_error_text_accepted": false,
+      "gpio_empty_object_accepted": true,
+      "errors_ntp_object_accepted": false,
+      "warnings_ntp_object_accepted": false
+    }
+  },
+  "MQTT documentation": {
+    "file": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\openapi_md.json",
+    "sha256": "98142758b6bb5e86e48af38509e66cbc916863ce29d8e92f8598a5e93db7ddfb",
+    "gpio": {
+      "description": "GPIO and LED trigger mapping configuration. Returns the configured object when set, or an empty object when no configuration has been applied.",
+      "anyOf": [
+        {
+          "type": "object",
+          "description": "Returned as an empty object when GPIO-LED config has not been set.",
+          "additionalProperties": false
+        },
+        {
+          "title": "GPIO-LED configuration",
+          "type": "object",
+          "description": "GPIO-LED module configuration\n\nConfigure GPO and LED behaviour based on Events generated\n\nSupported Events:\n1. GPI_1_L: event raised when GPI 1 changed from HIGH to LOW\n2. GPI_1_H: event raised when GPI 1 changed from LOW to HIGH\n3. GPI_2_L: event raised when GPI 2 changed from HIGH to LOW\n4. GPI_2_H: event raised when GPI 2 changed from LOW to HIGH\n5. CLOUD_DISCONNECT: event raised when reader is disconnected from cloud\n6. CLOUD_CONNECT: event raised when reader is connected to cloud\n7. TAG_READ: event raised when a tag is read\n8. RADIO_START: event raised when inventory operation started using START API\n9. RADIO_STOP: event raised when inventory operation stopped using STOP API",
+          "properties": {
+            "GPODefaults": {
+              "type": "object",
+              "description": "GPO default configurations",
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "enum": [
+                    "HIGH",
+                    "LOW"
+                  ],
+                  "description": "set default state for GPO pin 1"
+                },
+                "2": {
+                  "type": "string",
+                  "enum": [
+                    "LOW",
+                    "HIGH"
+                  ],
+                  "description": "set default state for GPO pin 2"
+                },
+                "3": {
+                  "type": "string",
+                  "enum": [
+                    "HIGH",
+                    "LOW"
+                  ],
+                  "description": "set default state for GPO pin 3"
+                },
+                "4": {
+                  "type": "string",
+                  "enum": [
+                    "HIGH",
+                    "LOW"
+                  ],
+                  "description": "set default state for GPO pin 4"
+                }
+              }
+            },
+            "LEDDefaults": {
+              "type": "object",
+              "description": "LED default configurations",
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "enum": [
+                    "GREEN",
+                    "RED",
+                    "AMBER"
+                  ],
+                  "description": "set default color for LED 2"
+                },
+                "2": {
+                  "type": "string",
+                  "enum": [
+                    "GREEN",
+                    "RED",
+                    "AMBER"
+                  ],
+                  "description": "set default color for LED 3"
+                },
+                "3": {
+                  "type": "string",
+                  "enum": [
+                    "RED",
+                    "GREEN",
+                    "AMBER"
+                  ],
+                  "description": "set default color for LED 4"
+                }
+              }
+            },
+            "GPI_1_H": {
+              "title": "GPO-LED Action",
+              "type": "array",
+              "description": "Array of GPO or LED actions. Actions will be performed sequentially.",
+              "x-internal": true,
+              "items": {
+                "anyOf": [
+                  {
+                    "title": "GPO Action",
+                    "type": "object",
+                    "description": "Configuration to define operations on single GPO.\n\nGPO Action will be skipped if conditions provided is not satisfied.",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "GPO"
+                        ],
+                        "description": "Action type"
+                      },
+                      "pin": {
+                        "type": "number",
+                        "example": 1,
+                        "description": "GPO pin number",
+                        "enum": [
+                          1,
+                          2,
+                          3,
+                          4
+                        ]
+                      },
+                      "state": {
+                        "type": "string",
+                        "enum": [
+                          "HIGH",
+                          "LOW"
+                        ],
+                        "description": "Desired GPO pin state"
+                      },
+                      "postActionState": {
+                        "type": "string",
+                        "enum": [
+                          "HIGH",
+                          "LOW"
+                        ],
+                        "description": "Desired GPO pin state after action execution completed"
+                      },
+                      "blink": {
+                        "title": "Action Blink Configuration",
+                        "type": "object",
+                        "description": "action blink configuration for GPO or LED",
+                        "properties": {
+                          "ON": {
+                            "type": "number",
+                            "minimum": 0,
+                            "description": "SET GPO or LED to desired state for ON (milliseconds) duration"
+                          },
+                          "OFF": {
+                            "type": "number",
+                            "minimum": 0,
+                            "description": "Toggle GPO or LED for OFF(milliseconds) duration"
+                          },
+                          "DURATION": {
+                            "type": "number",
+                            "minimum": 0,
+                            "description": "Total duration in milliseconds to perform blink. 0 will blink GPO or LED forever"
+                          }
+                        },
+                        "required": [
+                          "ON",
+                          "OFF",
+                          "DURATION"
+                        ],
+                        "x-internal": true
+                      },
+                      "conditions": {
+                        "oneOf": [
+                          {
+                            "type": "array",
+                            "title": "Conditions Array",
+                            "description": "Predefined conditions\n\nIS_CLOUD_CONNECTED  : Condition will be true when reader is successfully connected to Cloud.\n\n~IS_CLOUD_CONNECTED : Condition will be true when reader lost Cloud connectivity.\n\nIS_RADIO_ONGOING    : Condition will be true when the reader is currently performing or has started an inventory operation.\n\n~IS_RADIO_ONGOING   : Condition will be true when the reader is not performing inventory or has stopped an inventory operation.",
+                            "uniqueItems": true,
+                            "minItems": 0,
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "IS_CLOUD_CONNECTED",
+                                "~IS_CLOUD_CONNECTED",
+                                "IS_RADIO_ONGOING",
+                                "~IS_RADIO_ONGOING"
+                              ]
+                            },
+                            "x-internal": true
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "operator": {
+                                "type": "string",
+                                "enum": [
+                                  "and",
+                                  "or"
+                                ],
+                                "description": "Operator to be used for conditions validation"
+                              },
+                              "operands": {
+                                "$ref": "#/components/schemas/conditionsArray.v1"
+                              }
+                            }
+                          }
+                        ],
+                        "title": "Action Conditions",
+                        "description": "Predefined conditions to trigger GPO or LED actions\n\nDefault \"and\" operator is used when array of conditions is provided.\n\noperator \"and\": Action is performed only when all the conditions provided is true.\noperator \"or\": Action is performed only when one of the conditions provided is true.",
+                        "x-internal": true
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "pin",
+                      "state"
+                    ]
+                  },
+                  {
+                    "title": "LED Action",
+                    "type": "object",
+                    "description": "Configuration to define operations on single LED.\n\nLED Action will be skipped if conditions provided is not satisfied.",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "description": "Action type",
+                        "enum": [
+                          "LED"
+                        ]
+                      },
+                      "led": {
+                        "type": "number",
+                        "description": "LED number",
+                        "enum": [
+                          1,
+                          2,
+                          3
+                        ]
+                      },
+                      "color": {
+                        "type": "string",
+                        "description": "Desired LED color",
+                        "enum": [
+                          "RED",
+                          "AMBER",
+                          "GREEN"
+                        ]
+                      },
+                      "postActionColor": {
+                        "type": "string",
+                        "description": "Desired LED color after action expired",
+                        "enum": [
+                          "GREEN",
+                          "RED",
+                          "AMBER",
+                          false
+                        ]
+                      },
+                      "blink": {
+                        "$ref": "#/components/schemas/actionBlink.v1"
+                      },
+                      "conditions": {
+                        "$ref": "#/components/schemas/actionConditions.v1"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "led",
+                      "color"
+                    ]
+                  }
+                ]
+              }
+            },
+            "GPI_1_L": {
+              "$ref": "#/components/schemas/gpoledAction.v1"
+            },
+            "GPI_2_H": {
+              "$ref": "#/components/schemas/gpoledAction.v1"
+            },
+            "GPI_2_L": {
+              "$ref": "#/components/schemas/gpoledAction.v1"
+            },
+            "CLOUD_DISCONNECT": {
+              "$ref": "#/components/schemas/gpoledAction.v1"
+            },
+            "CLOUD_CONNECT": {
+              "$ref": "#/components/schemas/gpoledAction.v1"
+            },
+            "TAG_READ": {
+              "$ref": "#/components/schemas/gpoledAction.v1"
+            },
+            "RADIO_START": {
+              "$ref": "#/components/schemas/gpoledAction.v1"
+            },
+            "RADIO_STOP": {
+              "$ref": "#/components/schemas/gpoledAction.v1"
+            }
+          }
+        }
+      ]
+    },
+    "errors_ntp": {
+      "type": "boolean",
+      "description": "Enable NTP synchronization error reporting."
+    },
+    "warnings_ntp": {
+      "type": "boolean",
+      "description": "Enable NTP synchronization warning reporting."
+    },
+    "errors_userApp": {
+      "type": "object",
+      "description": "User application error threshold reporting configuration.",
+      "properties": {
+        "reportIntervalInSec": {
+          "type": "number",
+          "description": "Minimum interval in seconds between user app error reports."
+        },
+        "threshold": {
+          "type": "number",
+          "description": "Resource usage percentage (0-100) above which a user app error is reported."
+        }
+      }
+    },
+    "warnings_userApp": {
+      "type": "object",
+      "description": "User application warning threshold reporting configuration.",
+      "properties": {
+        "reportIntervalInSec": {
+          "type": "number",
+          "description": "Minimum interval in seconds between user app warning reports."
+        },
+        "threshold": {
+          "type": "number",
+          "description": "Resource usage percentage (0-100) above which a user app warning is reported."
+        }
+      }
+    },
+    "heartbeat_interval": {
+      "type": "number",
+      "description": "Heartbeat publish interval in seconds. Set to 0 to disable heartbeat."
+    },
+    "response_keys": [
+      "default"
+    ],
+    "tests": {
+      "gpio_error_text_accepted": false,
+      "gpio_empty_object_accepted": true,
+      "errors_ntp_object_accepted": false,
+      "warnings_ntp_object_accepted": false
+    }
+  }
+}

@@ -1,0 +1,439 @@
+{
+  "file": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Developer Updates\\openAPISpec 16.yaml",
+  "sha256": "51916258a365f4f2885230b31736df1b8ac157f028e1b6ab63037a9b9d5160be",
+  "connection_types": {
+    "type": "string",
+    "enum": [
+      "mqtt",
+      "httpPost",
+      "tcpip-server",
+      "WEBSOCKET",
+      "keyboard-emulation",
+      "mqtt-AZURE",
+      "mqtt-AWS"
+    ],
+    "description": "Type of Channel. FXR does not support keyboard-emulation.",
+    "example": "mqtt"
+  },
+  "connection_required": [],
+  "options_alternatives": {
+    "anyOf": [
+      {
+        "$ref": "#/components/schemas/mqttEndpointConfig.v1"
+      },
+      {
+        "$ref": "#/components/schemas/httpPostConfig.v1"
+      },
+      {
+        "$ref": "#/components/schemas/tcpipEndpointConfig.v1"
+      },
+      {
+        "$ref": "#/components/schemas/websocketConfig.v1"
+      },
+      {
+        "$ref": "#/components/schemas/keyboardEmulationConfig.v1"
+      },
+      {
+        "$ref": "#/components/schemas/azureEndpointConfig.v1"
+      },
+      {
+        "$ref": "#/components/schemas/awsEndpointConfig.v1"
+      }
+    ],
+    "description": "Options for the chosen type"
+  },
+  "providers": {
+    "mqtt": {
+      "schema": "mqttEndpointConfig.v1",
+      "required": [
+        "endpoint",
+        "enableSecurity",
+        "additional",
+        "publishTopic"
+      ],
+      "additional_required": [
+        "keepAlive",
+        "cleanSession",
+        "debug",
+        "reconnectDelay",
+        "reconnectDelayMax",
+        "clientId",
+        "qos"
+      ],
+      "additional_fields": {
+        "keepAlive": {
+          "type": "integer",
+          "description": "The duration (in seconds) to buffer messages when the connection to MQTT is lost"
+        },
+        "reconnectDelay": {
+          "type": "integer",
+          "description": "The period to attempt reconnection when MQTT connection is lost (in seconds)"
+        },
+        "reconnectDelayMax": {
+          "type": "integer",
+          "description": "Maximum amount of time (in seconds) to attempt to reconnect after MQTT connection is lost (0 indicates continuing to try \"forever\")"
+        },
+        "qos": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Sets the Quality of Service for the MQTT Connection"
+        },
+        "cleanSession": {
+          "type": "boolean",
+          "description": "Enables or Disables cleaning session of connection to MQTT"
+        },
+        "debug": {
+          "type": "boolean",
+          "description": "Enables or Disables logging of MQTT Debug messages"
+        }
+      },
+      "enableSecurity": {
+        "type": "boolean",
+        "description": "Enable or Disable Security for MQTT connection"
+      },
+      "endpoint_fields": {
+        "port": null,
+        "protocol": null,
+        "hostName": null,
+        "hostname": null
+      }
+    },
+    "AWS": {
+      "schema": "awsEndpointConfig.v1",
+      "required": [
+        "endpoint"
+      ],
+      "additional_required": [],
+      "additional_fields": {
+        "keepAlive": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Keep alive duration"
+        },
+        "reconnectDelay": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Reconnect Delay in seconds"
+        },
+        "reconnectDelayMax": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Maximum reconnection delay in seconds"
+        },
+        "qos": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2
+          ],
+          "description": "QOS level"
+        },
+        "cleanSession": {
+          "type": "boolean",
+          "description": "Enable or Disable clean session"
+        },
+        "debug": {
+          "type": "boolean",
+          "description": "Enable or Disable debug mode"
+        }
+      },
+      "enableSecurity": {
+        "type": "boolean",
+        "description": "Enable or Disable security"
+      },
+      "endpoint_fields": {
+        "port": {
+          "type": "integer",
+          "description": "Connection port"
+        },
+        "protocol": {
+          "type": "string",
+          "description": "Connection protocol"
+        },
+        "hostName": null,
+        "hostname": {
+          "type": "string",
+          "description": "Server hostname"
+        }
+      }
+    },
+    "Azure": {
+      "schema": "azureEndpointConfig.v1",
+      "required": [
+        "endpoint"
+      ],
+      "additional_required": [],
+      "additional_fields": {
+        "keepAlive": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Keep alive duration"
+        },
+        "reconnectDelay": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Reconnect Delay in seconds"
+        },
+        "reconnectDelayMax": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Maximum reconnection delay in seconds"
+        },
+        "qos": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2
+          ],
+          "description": "QOS level"
+        },
+        "cleanSession": {
+          "type": "boolean",
+          "description": "Enable or Disable clean session"
+        },
+        "debug": {
+          "type": "boolean",
+          "description": "Enable or Disable debug mode"
+        }
+      },
+      "enableSecurity": {
+        "type": "boolean",
+        "description": "Enable or Disable security"
+      },
+      "endpoint_fields": {
+        "port": {
+          "type": "integer",
+          "description": "Connection port"
+        },
+        "protocol": {
+          "type": "string",
+          "description": "Connection protocol"
+        },
+        "hostName": null,
+        "hostname": {
+          "type": "string",
+          "description": "Server hostname"
+        }
+      }
+    }
+  },
+  "azure_example": {
+    "value": {
+      "READER-GATEWAY": {
+        "endpointConfig": {
+          "data": {
+            "event": {
+              "connections": [
+                {
+                  "additionalOptions": {
+                    "batching": null,
+                    "retention": {
+                      "maxEventRetentionTimeInMin": 500,
+                      "maxNumEvents": 150000,
+                      "throttle": 100
+                    }
+                  },
+                  "description": "MQTT_TEST",
+                  "name": "MQTT_TEST",
+                  "options": {
+                    "additional": {
+                      "cleanSession": true,
+                      "clientId": "EV1",
+                      "debug": false,
+                      "keepAlive": 60,
+                      "qos": 0,
+                      "reconnectDelay": 1,
+                      "reconnectDelayMax": 5
+                    },
+                    "enableSecurity": true,
+                    "endpoint": {
+                      "hostName": "10.117.229.9",
+                      "port": 1883,
+                      "protocol": "tcp"
+                    },
+                    "publishTopic": [
+                      "tagevents_r2c_longrun"
+                    ],
+                    "security": {
+                      "CACertificateFileLocation": "/home/root/broker.emqx.io-ca.crt",
+                      "installedCertificateName": "Server",
+                      "installedCertificateType": "server",
+                      "keyAlgorithm": "RS256",
+                      "keyFormat": "PEM",
+                      "verifyHostName": false,
+                      "verifyPeer": false
+                    },
+                    "subscribeTopic": []
+                  },
+                  "type": "mqtt"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "matching_example_names": [
+    "set_config_data_azure_mqtt"
+  ],
+  "problem8_tests": {
+    "pasted_fragment_current_valid": true,
+    "fragment_valid_after_AWS_Azure_qos_correction": false,
+    "matching_alternatives_after_qos_correction": [],
+    "missing_both_type_options_valid": true,
+    "type_without_options_valid": true,
+    "fragment_valid_after_Azure_only_qos_correction": true,
+    "matching_alternatives_after_Azure_only_correction": [
+      "#/components/schemas/awsEndpointConfig.v1"
+    ]
+  },
+  "MQTT documentation": {
+    "port_definitions_sample": [
+      {
+        "path": "/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/options/properties/endpoint/properties/port",
+        "schema": {
+          "type": "number",
+          "description": "TCP port number of the MQTT broker or cloud endpoint.",
+          "example": 1883
+        }
+      }
+    ]
+  },
+  "REST documentation": {
+    "port_definitions_sample": [
+      {
+        "path": "/schemas/portalsettings.v1/properties/startTrigger/properties/port",
+        "schema": {
+          "type": "integer",
+          "description": "The GPI port to signal. If absent, port 1 is used."
+        }
+      },
+      {
+        "path": "/schemas/gpi.v1/properties/port",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "enum": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "description": "GPI Port Number"
+        }
+      },
+      {
+        "path": "/schemas/SetGpoRequest/properties/port",
+        "schema": {
+          "type": "number",
+          "description": "GPO port number (1\u20134).",
+          "minimum": 1,
+          "maximum": 4
+        }
+      },
+      {
+        "path": "/schemas/GetConfigResponse/properties/READER-GATEWAY/properties/endpointConfig/properties/control/properties/commandResponse/properties/connections/items/properties/options/properties/endpoint/properties/port",
+        "schema": {
+          "type": "number",
+          "description": "TCP port number of the MQTT broker or cloud endpoint."
+        }
+      },
+      {
+        "path": "/schemas/GetConfigResponse/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/options/properties/endpoint/properties/port",
+        "schema": {
+          "type": "number",
+          "description": "TCP port number of the MQTT broker or cloud endpoint."
+        }
+      },
+      {
+        "path": "/schemas/GetConfigResponse/properties/READER-GATEWAY/properties/endpointConfig/properties/management/properties/commandResponse/properties/connections/items/properties/options/properties/endpoint/properties/port",
+        "schema": {
+          "type": "number",
+          "description": "TCP port number of the MQTT broker or cloud endpoint."
+        }
+      },
+      {
+        "path": "/schemas/GetConfigResponse/properties/READER-GATEWAY/properties/endpointConfig/properties/management/properties/event/properties/connections/items/properties/options/properties/endpoint/properties/port",
+        "schema": {
+          "type": "number",
+          "description": "TCP port number of the MQTT broker or cloud endpoint."
+        }
+      },
+      {
+        "path": "/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/options/properties/endpoint/properties/port",
+        "schema": {
+          "type": "number",
+          "description": "TCP port number of the MQTT broker or cloud endpoint."
+        }
+      },
+      {
+        "path": "/schemas/SetImportcloudconfigRequest/properties/endpointConfig/properties/control/properties/commandResponse/properties/connections/items/properties/options/properties/endpoint/properties/port",
+        "schema": {
+          "type": "number",
+          "description": "TCP port number of the MQTT broker or cloud endpoint."
+        }
+      },
+      {
+        "path": "/schemas/SetImportcloudconfigRequest/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/options/properties/endpoint/properties/port",
+        "schema": {
+          "type": "number",
+          "description": "TCP port number of the MQTT broker or cloud endpoint."
+        }
+      },
+      {
+        "path": "/schemas/SetImportcloudconfigRequest/properties/endpointConfig/properties/management/properties/commandResponse/properties/connections/items/properties/options/properties/endpoint/properties/port",
+        "schema": {
+          "type": "number",
+          "description": "TCP port number of the MQTT broker or cloud endpoint."
+        }
+      },
+      {
+        "path": "/schemas/SetImportcloudconfigRequest/properties/endpointConfig/properties/management/properties/event/properties/connections/items/properties/options/properties/endpoint/properties/port",
+        "schema": {
+          "type": "number",
+          "description": "TCP port number of the MQTT broker or cloud endpoint."
+        }
+      }
+    ]
+  },
+  "problem8_full_example_test": {
+    "openapi": "3.1.0",
+    "standard_port": {
+      "type": "integer",
+      "description": "Port Number of the MQTT Connection",
+      "example": 8883
+    },
+    "corrected_demonstration": {
+      "type": "mqtt-AZURE",
+      "options": {
+        "endpoint": {
+          "hostName": "broker.example.com",
+          "port": 1883,
+          "protocol": "tcp"
+        },
+        "additional": {
+          "keepAlive": 60,
+          "cleanSession": true,
+          "debug": false,
+          "reconnectDelay": 1,
+          "reconnectDelayMax": 5,
+          "clientId": "EV1",
+          "qos": 2
+        },
+        "enableSecurity": false,
+        "publishTopic": [
+          "events"
+        ]
+      }
+    },
+    "accepted_after_both_qos_fixes": true,
+    "matching_options_branches": [
+      "#/components/schemas/mqttEndpointConfig.v1"
+    ]
+  }
+}

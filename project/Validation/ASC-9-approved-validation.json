@@ -1,0 +1,411 @@
+{
+  "finding": "ASC-9",
+  "approval_date": "2026-12-09",
+  "approval": "User approved ASC-9 documentation correction and completion tracking.",
+  "status": "Completed in REST and MQTT documentation. Developer source correction remains pending.",
+  "source_evidence": "Original source-review report ASC-9, page 23. No reader runtime test.",
+  "tests": [
+    {
+      "test": "Valid region and caller-selected MQTT ID",
+      "schema": "mqtt",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Missing command rejected",
+      "schema": "mqtt",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing command_id rejected",
+      "schema": "mqtt",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "schema": "mqtt",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing region rejected",
+      "schema": "mqtt",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Invalid payload None",
+      "schema": "mqtt",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Invalid payload []",
+      "schema": "mqtt",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Invalid payload 123",
+      "schema": "mqtt",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Non-string region rejected",
+      "schema": "mqtt",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Numeric command ID rejected",
+      "schema": "mqtt",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Success contains SupportedStandards",
+      "schema": "mqtt",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Success missing SupportedStandards rejected",
+      "schema": "mqtt",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Success missing payload rejected",
+      "schema": "mqtt",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Non-array standards rejected",
+      "schema": "mqtt",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Existing code-1 failure remains valid",
+      "schema": "mqtt",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "REST region supplied",
+      "schema": "rest",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "REST region missing",
+      "schema": "rest",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "REST success key supplied",
+      "schema": "rest",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "REST success key missing",
+      "schema": "rest",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "REST standards must be an array",
+      "schema": "rest",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "mqtt request example argentina",
+      "schema": "mqtt",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "mqtt request example united_states_canada",
+      "schema": "mqtt",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "mqtt response example united_states_canada",
+      "schema": "mqtt",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "rest response example",
+      "schema": "rest",
+      "expected_valid": true,
+      "actual_valid": true
+    }
+  ],
+  "test_count": 24,
+  "affected_examples_checked": 4,
+  "changes": {
+    "rest": [
+      {
+        "pointer": "/paths/~1cloud~1supportedStandardList/get/parameters",
+        "before": [
+          {
+            "name": "region",
+            "in": "query",
+            "description": "Country/region name for which to retrieve supported standards. Valid values can be retrieved from GET /cloud/supportedRegionList.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "after": [
+          {
+            "name": "region",
+            "in": "query",
+            "description": "Country/region name for which to retrieve supported standards. Valid values can be retrieved from GET /cloud/supportedRegionList.",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ]
+      },
+      {
+        "pointer": "/components/schemas/GetSupportedstandardlistResponse/required",
+        "before": null,
+        "after": [
+          "SupportedStandards"
+        ]
+      }
+    ],
+    "mqtt": [
+      {
+        "pointer": "/paths/~1get_supportedStandardList/post/requestBody/content/application~1json/schema/required",
+        "before": null,
+        "after": [
+          "command",
+          "command_id",
+          "payload"
+        ]
+      },
+      {
+        "pointer": "/paths/~1get_supportedStandardList/post/requestBody/content/application~1json/schema/properties/payload/required",
+        "before": null,
+        "after": [
+          "region"
+        ]
+      },
+      {
+        "pointer": "/paths/~1get_supportedStandardList/post/requestBody/content/application~1json/schema/properties/command_id/enum",
+        "before": [
+          "sdgf"
+        ],
+        "after": null
+      },
+      {
+        "pointer": "/paths/~1get_supportedStandardList/post/responses/default/content/application~1json/schema/required",
+        "before": [
+          "command",
+          "command_id",
+          "response"
+        ],
+        "after": [
+          "command",
+          "command_id",
+          "response",
+          "payload"
+        ]
+      },
+      {
+        "pointer": "/paths/~1get_supportedStandardList/post/responses/default/content/application~1json/schema/properties/payload/oneOf",
+        "before": [
+          {
+            "type": "object",
+            "properties": {
+              "SupportedStandards": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "StandardName": {
+                      "type": "string",
+                      "description": "Regulatory standard identifier for the region."
+                    },
+                    "channeldata": {
+                      "type": "array",
+                      "description": "List of center frequencies (in kHz) for the standard's channels.",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "isChannelSelectable": {
+                      "type": "string",
+                      "description": "Whether individual channels can be selected. String-encoded boolean.",
+                      "enum": [
+                        "true",
+                        "false"
+                      ]
+                    },
+                    "isHoppingConfigurable": {
+                      "type": "string",
+                      "description": "Whether frequency hopping is configurable. String-encoded boolean.",
+                      "enum": [
+                        "true",
+                        "false"
+                      ]
+                    },
+                    "isLBTConfigurable": {
+                      "type": "string",
+                      "description": "Whether Listen-Before-Talk (LBT) is configurable. String-encoded boolean.",
+                      "enum": [
+                        "true",
+                        "false"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "title": "failure",
+            "type": "object",
+            "description": "description of the error",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "description": "The error code",
+                "example": 1,
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  6,
+                  7
+                ]
+              },
+              "message": {
+                "type": "string",
+                "description": "A brief description of the error"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        ],
+        "after": [
+          {
+            "type": "object",
+            "properties": {
+              "SupportedStandards": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "StandardName": {
+                      "type": "string",
+                      "description": "Regulatory standard identifier for the region."
+                    },
+                    "channeldata": {
+                      "type": "array",
+                      "description": "List of center frequencies (in kHz) for the standard's channels.",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "isChannelSelectable": {
+                      "type": "string",
+                      "description": "Whether individual channels can be selected. String-encoded boolean.",
+                      "enum": [
+                        "true",
+                        "false"
+                      ]
+                    },
+                    "isHoppingConfigurable": {
+                      "type": "string",
+                      "description": "Whether frequency hopping is configurable. String-encoded boolean.",
+                      "enum": [
+                        "true",
+                        "false"
+                      ]
+                    },
+                    "isLBTConfigurable": {
+                      "type": "string",
+                      "description": "Whether Listen-Before-Talk (LBT) is configurable. String-encoded boolean.",
+                      "enum": [
+                        "true",
+                        "false"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "required": [
+              "SupportedStandards"
+            ]
+          },
+          {
+            "title": "failure",
+            "type": "object",
+            "description": "description of the error",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "description": "The error code",
+                "example": 1,
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  6,
+                  7
+                ]
+              },
+              "message": {
+                "type": "string",
+                "description": "A brief description of the error"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "inputs": {
+    "rest": {
+      "path": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Documentation Team Updates\\FXR_rest_api.yaml",
+      "sha256": "2b5f584da22f8ba61d66a89423e25b8498ddf246a32ce5c3762d6d6105cec0ab"
+    },
+    "mqtt": {
+      "path": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Documentation Team Updates\\openapi_md.json",
+      "sha256": "76c30a1f081df33818088bbdb90f6965df75c63f6696d80dba4a231be749a542"
+    }
+  },
+  "approved_outputs": {
+    "rest": {
+      "path": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\FXR_rest_api.yaml",
+      "sha256": "a411145dfe47a8ce40c6479372ee38965ad85439296c8784171ff88a0d9d3609"
+    },
+    "mqtt": {
+      "path": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\openapi_md.json",
+      "sha256": "966b3d41db4e99b5eb53efc4f1dce541f468dfafbc9bfa2ecf09ac0dd8120946"
+    }
+  },
+  "protected_files_unchanged": true,
+  "unapproved_findings": "ASC-13, ASC-14, ASC-15, ASC-50 remain unapproved. Their draft changes were not promoted."
+}

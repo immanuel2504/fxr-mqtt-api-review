@@ -1,0 +1,36 @@
+[
+  {
+    "id": "DEV-G2-01",
+    "finding": "ASC-12",
+    "status": "Draft - awaiting approval",
+    "source": "openAPISpec 16.yaml and FXR_rest_api.yaml",
+    "location": "PUT /cloud/apps/{appname}/pass-through",
+    "existing_issue": "Developer schema requires command and userapp in a supplied body. REST documentation declares no body fields required and says the URL replaces userapp. Both allow the entire HTTP body to be omitted.",
+    "requested_update": "Confirm the REST body contract. Then reconcile the developer source and REST documentation. The developer command string/object definition is already correct.",
+    "clarification": "Is command mandatory in the REST body? Is userapp mandatory or supplied from the appname URL parameter? Which value wins if URL appname and body userapp differ? Is an omitted body rejected?",
+    "message": "Please clarify ASC-12 for PUT /cloud/apps/{appname}/pass-through. The developer body schema requires command and userapp, while the REST documentation says command/userapp are optional because appname is in the URL. Both OpenAPI operations leave the whole request body optional. Please confirm whether command and the body are mandatory, whether userapp can be omitted when the path identifies the app, and how mismatched URL/body app names are handled. Please update the source specification accordingly. For MQTT, the source-review evidence requires userapp and command, with command accepting a string or object."
+  },
+  {
+    "id": "DEV-G2-02",
+    "finding": "ASC-39, ASC-40",
+    "status": "Not pursued - outside scope",
+    "source": "openAPISpec 16.yaml",
+    "location": "PUT /cloud/apps/{appname}/start and /stop",
+    "existing_issue": "The REST source correctly requires the URL appname, but does not declare cmdline_args or explain the directionality-app restriction reported for MQTT handlers.",
+    "requested_update": "Confirm support before source/documentation changes. Name-only MQTT start validation is completed. Other behavior remains pending.",
+    "clarification": "Confirm actual current-firmware support for cmdline_args in MQTT and REST. The user reports no such startup option. Do not assume support. Also confirm directionality restrictions and applicable models/releases before documenting them.",
+    "message": "Please clarify DEV-G2-02 for ASC-39 and ASC-40. The source-review report mentions cmdline_args and a directionality guard, but the user reports no such startup option in the current system. Please confirm whether cmdline_args is supported in current MQTT and local REST firmware, its exact behavior and applicable models/releases, and whether directionality is restricted. We have corrected only the nonempty MQTT start appname requirement. No optional-argument field, reserved-name rule or REST change has been added.",
+    "disposition": "User agreed to name-only validation fixes. Unused arguments/restrictions excluded from current project scope without determining firmware support."
+  },
+  {
+    "id": "DEV-G2-03",
+    "finding": "ASC-41",
+    "status": "Draft - awaiting approval",
+    "source": "openAPISpec 16.yaml",
+    "location": "PUT /cloud/apps/{appname}/autostart requestBody",
+    "existing_issue": "The autostart property is required inside a supplied body, but the entire HTTP request body is optional in the developer and REST documentation specifications.",
+    "requested_update": "Confirm body-omission behavior. If the body is mandatory, mark requestBody.required: true in the source and documentation. Otherwise document the actual omission behavior.",
+    "clarification": "Can the REST autostart operation be called without a body? If so, what happens? The MQTT handler requires a boolean autostart and a nonempty payload appname.",
+    "message": "Please clarify ASC-41 for PUT /cloud/apps/{appname}/autostart. The source and REST documentation require the autostart boolean only when a body is supplied, because requestBody.required is omitted. Is an omitted body rejected or does it have defined behavior? If it is rejected, please mark the body required in the developer REST source. The URL appname is already required and should not be copied into REST body.required solely to mirror MQTT."
+  }
+]

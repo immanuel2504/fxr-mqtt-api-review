@@ -1,0 +1,884 @@
+{
+  "finding": "ASC-14",
+  "approval_date": "2026-12-09",
+  "approval": "User approved ASC-14 after reviewing the required-payload explanation.",
+  "status": "Completed and validated in approved MQTT documentation. REST and developer REST are not applicable.",
+  "schema_path": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\openapi_md.json",
+  "input_sha256": "966b3d41db4e99b5eb53efc4f1dce541f468dfafbc9bfa2ecf09ac0dd8120946",
+  "output_sha256": "06ffd1d038b64e67883b5e6edbc2608cb520b6a752d249a3f5ecacc45f4bd8b2",
+  "schema_changes": [
+    "/set_mode",
+    "/set_appled",
+    "/set_gpo",
+    "/get_supportedRegionList",
+    "/get_rc_log",
+    "/get_CACertificates"
+  ],
+  "description_changes": [
+    "/get_impinjGen2X",
+    "/get_status",
+    "/get_config",
+    "/get_readerCapabilities",
+    "/get_cableLossCompensation",
+    "/get_hostname"
+  ],
+  "all_command_envelopes_checked": 75,
+  "tests": [
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_mode",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/set_mode",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Valid complete request",
+      "path": "/set_mode",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Non-object payload rejected: None",
+      "path": "/set_mode",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Non-object payload rejected: []",
+      "path": "/set_mode",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Non-object payload rejected: ''",
+      "path": "/set_mode",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing command rejected",
+      "path": "/set_mode",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing command_id rejected",
+      "path": "/set_mode",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/start",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/stop",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_preSelection",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/set_preSelection",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_impinjGen2X",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/set_impinjGen2X",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_version",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_status",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_config",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/set_config",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/set_passthru",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/set_importCloudConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_readerCapabilities",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_cableLossCompensation",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/set_cableLossCompensation",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/reboot",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/set_password",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_hostname",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/set_hostname",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_appled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/set_appled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Valid complete request",
+      "path": "/set_appled",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Non-object payload rejected: None",
+      "path": "/set_appled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Non-object payload rejected: []",
+      "path": "/set_appled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Non-object payload rejected: ''",
+      "path": "/set_appled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing command rejected",
+      "path": "/set_appled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing command_id rejected",
+      "path": "/set_appled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_displayConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/set_displayConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_inputOutputDevices",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_stackled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/set_stackled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_gpostatus",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/set_gpo",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Valid complete request",
+      "path": "/set_gpo",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Non-object payload rejected: None",
+      "path": "/set_gpo",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Non-object payload rejected: []",
+      "path": "/set_gpo",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Non-object payload rejected: ''",
+      "path": "/set_gpo",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing command rejected",
+      "path": "/set_gpo",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing command_id rejected",
+      "path": "/set_gpo",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_gpi_status",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_region",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/set_region",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_supportedRegionList",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Valid complete request",
+      "path": "/get_supportedRegionList",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Non-object payload rejected: None",
+      "path": "/get_supportedRegionList",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Non-object payload rejected: []",
+      "path": "/get_supportedRegionList",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Non-object payload rejected: ''",
+      "path": "/get_supportedRegionList",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing command rejected",
+      "path": "/get_supportedRegionList",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing command_id rejected",
+      "path": "/get_supportedRegionList",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_supportedStandardList",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/set_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_logs_syslog",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/del_syslogs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_rc_log",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Valid complete request",
+      "path": "/get_rc_log",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Non-object payload rejected: None",
+      "path": "/get_rc_log",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Non-object payload rejected: []",
+      "path": "/get_rc_log",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Non-object payload rejected: ''",
+      "path": "/get_rc_log",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing command rejected",
+      "path": "/get_rc_log",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing command_id rejected",
+      "path": "/get_rc_log",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_rg_warn_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_rg_error_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_radio_pkt_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/del_radio_pkt_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_timeZone",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/set_timeZone",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_ntpServer",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/set_ntpServer",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_certs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/del_certs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/set_update_cert",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/refresh-cert",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_CACertificates",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Valid complete request",
+      "path": "/get_CACertificates",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Non-object payload rejected: None",
+      "path": "/get_CACertificates",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Non-object payload rejected: []",
+      "path": "/get_CACertificates",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Non-object payload rejected: ''",
+      "path": "/get_CACertificates",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing command rejected",
+      "path": "/get_CACertificates",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing command_id rejected",
+      "path": "/get_CACertificates",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/set_installCACertificate",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/del_CACertificate",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_network",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/set_network",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_availableWifiNetworks",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_networkInterfaces",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_readPoints",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_gpsCoordinates",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_eSimConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/set_eSimConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/set_os",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/revertback",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/install_user_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/start_user_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/stop_user_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/autostart_user_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_user_apps",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/set_dataToRG",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/set_req_usr_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/uninstall-user-app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/get_bleConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Missing payload rejected",
+      "path": "/set_bleConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Parameterless command with empty object",
+      "path": "/get_impinjGen2X",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Parameterless command with empty object",
+      "path": "/get_status",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Parameterless command with empty object",
+      "path": "/get_config",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Parameterless command with empty object",
+      "path": "/get_readerCapabilities",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Parameterless command with empty object",
+      "path": "/get_cableLossCompensation",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Parameterless command with empty object",
+      "path": "/get_hostname",
+      "expected_valid": true,
+      "actual_valid": true
+    }
+  ],
+  "test_count": 117,
+  "examples": [
+    {
+      "path": "/get_CACertificates",
+      "example": "get_ca_certificates",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_cableLossCompensation",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_config",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_hostname",
+      "example": "get_hostname",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_impinjGen2X",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_rc_log",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_readerCapabilities",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_status",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_supportedRegionList",
+      "example": "get_configuration",
+      "before_valid": false,
+      "after_valid": false
+    },
+    {
+      "path": "/set_appled",
+      "example": "amber_flash_60s",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_appled",
+      "example": "green_solid_10s",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_appled",
+      "example": "off",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_appled",
+      "example": "red_flash_indefinite",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_gpo",
+      "example": "port3_high",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_mode",
+      "example": "access_operations",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_mode",
+      "example": "conveyor_baseline",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_mode",
+      "example": "custom_comprehensive",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_mode",
+      "example": "filter_by_prefix",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_mode",
+      "example": "inventory_report_interval",
+      "before_valid": false,
+      "after_valid": false
+    },
+    {
+      "path": "/set_mode",
+      "example": "portal_gpi_trigger",
+      "before_valid": false,
+      "after_valid": false
+    },
+    {
+      "path": "/set_mode",
+      "example": "radio_stop_duration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_mode",
+      "example": "report_filter",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_mode",
+      "example": "simple_baseline",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_mode",
+      "example": "write_access_password",
+      "before_valid": true,
+      "after_valid": true
+    }
+  ],
+  "examples_checked": 24,
+  "example_failures_before": 3,
+  "example_failures_after": 3,
+  "new_example_failures": 0,
+  "preservation": "ASC-9 retained. ASC-13, ASC-15 and ASC-50 are unapproved and unchanged. REST, developer specification, original inputs and draft candidates unchanged.",
+  "runtime_testing": "No reader or broker execution. Schema and documentation validation only.",
+  "backup": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\History\\openapi_md.before-ASC-14-2026-12-09.json"
+}

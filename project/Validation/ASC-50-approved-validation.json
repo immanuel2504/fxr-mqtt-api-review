@@ -1,0 +1,3499 @@
+{
+  "finding": "ASC-50",
+  "approval_date": "2026-12-09",
+  "status": "Completed and validated in MQTT documentation. REST and developer REST are not applicable.",
+  "schema_path": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\openapi_md.json",
+  "scope": "75 outer additionalProperties flags and the envelope-validation overview. Payload definitions and all response schemas unchanged.",
+  "envelopes_changed": 75,
+  "test_count": 460,
+  "tests": [
+    {
+      "test": "Isolated valid envelope /get_mode",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_mode",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_mode",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_mode",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_mode",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_mode",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /set_mode",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /set_mode",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /set_mode",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /set_mode",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /set_mode",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /set_mode",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /start",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /start",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /start",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /start",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /start",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /start",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /stop",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /stop",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /stop",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /stop",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /stop",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /stop",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_preSelection",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_preSelection",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_preSelection",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_preSelection",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_preSelection",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_preSelection",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /set_preSelection",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /set_preSelection",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /set_preSelection",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /set_preSelection",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /set_preSelection",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /set_preSelection",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_impinjGen2X",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_impinjGen2X",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_impinjGen2X",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_impinjGen2X",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_impinjGen2X",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_impinjGen2X",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /set_impinjGen2X",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /set_impinjGen2X",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /set_impinjGen2X",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /set_impinjGen2X",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /set_impinjGen2X",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /set_impinjGen2X",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_version",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_version",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_version",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_version",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_version",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_version",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_status",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_status",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_status",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_status",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_status",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_status",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_config",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_config",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_config",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_config",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_config",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_config",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /set_config",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /set_config",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /set_config",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /set_config",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /set_config",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /set_config",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /set_passthru",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /set_passthru",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /set_passthru",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /set_passthru",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /set_passthru",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /set_passthru",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /set_importCloudConfig",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /set_importCloudConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /set_importCloudConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /set_importCloudConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /set_importCloudConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /set_importCloudConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_readerCapabilities",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_readerCapabilities",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_readerCapabilities",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_readerCapabilities",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_readerCapabilities",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_readerCapabilities",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_cableLossCompensation",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_cableLossCompensation",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_cableLossCompensation",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_cableLossCompensation",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_cableLossCompensation",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_cableLossCompensation",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /set_cableLossCompensation",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /set_cableLossCompensation",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /set_cableLossCompensation",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /set_cableLossCompensation",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /set_cableLossCompensation",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /set_cableLossCompensation",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /reboot",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /reboot",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /reboot",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /reboot",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /reboot",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /reboot",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /set_password",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /set_password",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /set_password",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /set_password",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /set_password",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /set_password",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_hostname",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_hostname",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_hostname",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_hostname",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_hostname",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_hostname",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /set_hostname",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /set_hostname",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /set_hostname",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /set_hostname",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /set_hostname",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /set_hostname",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_appled",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_appled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_appled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_appled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_appled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_appled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /set_appled",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /set_appled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /set_appled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /set_appled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /set_appled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /set_appled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_displayConfig",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_displayConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_displayConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_displayConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_displayConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_displayConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /set_displayConfig",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /set_displayConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /set_displayConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /set_displayConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /set_displayConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /set_displayConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_inputOutputDevices",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_inputOutputDevices",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_inputOutputDevices",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_inputOutputDevices",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_inputOutputDevices",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_inputOutputDevices",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_stackled",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_stackled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_stackled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_stackled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_stackled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_stackled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /set_stackled",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /set_stackled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /set_stackled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /set_stackled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /set_stackled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /set_stackled",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_gpostatus",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_gpostatus",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_gpostatus",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_gpostatus",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_gpostatus",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_gpostatus",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /set_gpo",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /set_gpo",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /set_gpo",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /set_gpo",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /set_gpo",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /set_gpo",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_gpi_status",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_gpi_status",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_gpi_status",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_gpi_status",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_gpi_status",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_gpi_status",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_region",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_region",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_region",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_region",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_region",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_region",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /set_region",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /set_region",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /set_region",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /set_region",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /set_region",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /set_region",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_supportedRegionList",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_supportedRegionList",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_supportedRegionList",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_supportedRegionList",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_supportedRegionList",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_supportedRegionList",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_supportedStandardList",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_supportedStandardList",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_supportedStandardList",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_supportedStandardList",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_supportedStandardList",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_supportedStandardList",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_logs",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /set_logs",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /set_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /set_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /set_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /set_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /set_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_logs_syslog",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_logs_syslog",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_logs_syslog",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_logs_syslog",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_logs_syslog",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_logs_syslog",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /del_syslogs",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /del_syslogs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /del_syslogs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /del_syslogs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /del_syslogs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /del_syslogs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_rc_log",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_rc_log",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_rc_log",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_rc_log",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_rc_log",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_rc_log",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_rg_warn_logs",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_rg_warn_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_rg_warn_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_rg_warn_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_rg_warn_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_rg_warn_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_rg_error_logs",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_rg_error_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_rg_error_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_rg_error_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_rg_error_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_rg_error_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_radio_pkt_logs",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_radio_pkt_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_radio_pkt_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_radio_pkt_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_radio_pkt_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_radio_pkt_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /del_radio_pkt_logs",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /del_radio_pkt_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /del_radio_pkt_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /del_radio_pkt_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /del_radio_pkt_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /del_radio_pkt_logs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_timeZone",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_timeZone",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_timeZone",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_timeZone",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_timeZone",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_timeZone",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /set_timeZone",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /set_timeZone",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /set_timeZone",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /set_timeZone",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /set_timeZone",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /set_timeZone",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_ntpServer",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_ntpServer",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_ntpServer",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_ntpServer",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_ntpServer",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_ntpServer",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /set_ntpServer",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /set_ntpServer",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /set_ntpServer",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /set_ntpServer",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /set_ntpServer",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /set_ntpServer",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_certs",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_certs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_certs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_certs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_certs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_certs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /del_certs",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /del_certs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /del_certs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /del_certs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /del_certs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /del_certs",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /set_update_cert",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /set_update_cert",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /set_update_cert",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /set_update_cert",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /set_update_cert",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /set_update_cert",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /refresh-cert",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /refresh-cert",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /refresh-cert",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /refresh-cert",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /refresh-cert",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /refresh-cert",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_CACertificates",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_CACertificates",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_CACertificates",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_CACertificates",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_CACertificates",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_CACertificates",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /set_installCACertificate",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /set_installCACertificate",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /set_installCACertificate",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /set_installCACertificate",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /set_installCACertificate",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /set_installCACertificate",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /del_CACertificate",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /del_CACertificate",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /del_CACertificate",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /del_CACertificate",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /del_CACertificate",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /del_CACertificate",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_network",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_network",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_network",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_network",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_network",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_network",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /set_network",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /set_network",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /set_network",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /set_network",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /set_network",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /set_network",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_availableWifiNetworks",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_availableWifiNetworks",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_availableWifiNetworks",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_availableWifiNetworks",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_availableWifiNetworks",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_availableWifiNetworks",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_networkInterfaces",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_networkInterfaces",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_networkInterfaces",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_networkInterfaces",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_networkInterfaces",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_networkInterfaces",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_readPoints",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_readPoints",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_readPoints",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_readPoints",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_readPoints",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_readPoints",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_gpsCoordinates",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_gpsCoordinates",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_gpsCoordinates",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_gpsCoordinates",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_gpsCoordinates",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_gpsCoordinates",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_eSimConfig",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_eSimConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_eSimConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_eSimConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_eSimConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_eSimConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /set_eSimConfig",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /set_eSimConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /set_eSimConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /set_eSimConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /set_eSimConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /set_eSimConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /set_os",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /set_os",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /set_os",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /set_os",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /set_os",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /set_os",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /revertback",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /revertback",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /revertback",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /revertback",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /revertback",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /revertback",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /install_user_app",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /install_user_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /install_user_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /install_user_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /install_user_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /install_user_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /start_user_app",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /start_user_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /start_user_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /start_user_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /start_user_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /start_user_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /stop_user_app",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /stop_user_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /stop_user_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /stop_user_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /stop_user_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /stop_user_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /autostart_user_app",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /autostart_user_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /autostart_user_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /autostart_user_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /autostart_user_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /autostart_user_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_user_apps",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_user_apps",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_user_apps",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_user_apps",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_user_apps",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_user_apps",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /set_dataToRG",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /set_dataToRG",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /set_dataToRG",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /set_dataToRG",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /set_dataToRG",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /set_dataToRG",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /set_req_usr_app",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /set_req_usr_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /set_req_usr_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /set_req_usr_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /set_req_usr_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /set_req_usr_app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /uninstall-user-app",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /uninstall-user-app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /uninstall-user-app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /uninstall-user-app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /uninstall-user-app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /uninstall-user-app",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /get_bleConfig",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /get_bleConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /get_bleConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /get_bleConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /get_bleConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /get_bleConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated valid envelope /set_bleConfig",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Isolated unknown outer trace_id rejected /set_bleConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated unknown outer timestamp rejected /set_bleConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command rejected /set_bleConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type command_id rejected /set_bleConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Isolated wrong type payload rejected /set_bleConfig",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Complete valid request /get_status",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Complete request extra outer field rejected /get_status",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Complete valid request /set_mode",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Complete request extra outer field rejected /set_mode",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Complete valid request /set_gpo",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Complete request extra outer field rejected /set_gpo",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Complete valid request /get_supportedStandardList",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Complete request extra outer field rejected /get_supportedStandardList",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Complete valid request /get_supportedRegionList",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Complete request extra outer field rejected /get_supportedRegionList",
+      "expected_valid": false,
+      "actual_valid": false
+    }
+  ],
+  "test_method": "450 isolated outer-envelope tests and 10 complete requests with real payload schemas. Actual request examples checked separately.",
+  "examples_checked": 196,
+  "example_failures_before": 11,
+  "example_failures_after": 11,
+  "new_example_failures": 0,
+  "examples": [
+    {
+      "path": "/get_mode",
+      "example": "verbose_false",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_mode",
+      "example": "verbose_true",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_mode",
+      "example": "access_operations",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_mode",
+      "example": "conveyor_baseline",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_mode",
+      "example": "custom_comprehensive",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_mode",
+      "example": "filter_by_prefix",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_mode",
+      "example": "inventory_report_interval",
+      "before_valid": false,
+      "after_valid": false
+    },
+    {
+      "path": "/set_mode",
+      "example": "portal_gpi_trigger",
+      "before_valid": false,
+      "after_valid": false
+    },
+    {
+      "path": "/set_mode",
+      "example": "radio_stop_duration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_mode",
+      "example": "report_filter",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_mode",
+      "example": "simple_baseline",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_mode",
+      "example": "write_access_password",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/start",
+      "example": "start_BLE_and_RFID",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/start",
+      "example": "start_BLE_only",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/start",
+      "example": "start_Inventory with AutoStart",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/start",
+      "example": "start_Inventory with ImpinjGen2X",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/start",
+      "example": "start_Inventory",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/start",
+      "example": "start_RFID_only",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/start",
+      "example": "start_targeted_mixed",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/stop",
+      "example": "stop_BLE_and_RFID",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/stop",
+      "example": "stop_BLE_only",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/stop",
+      "example": "stop_RFID",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/stop",
+      "example": "stop_RFID_explicit",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/stop",
+      "example": "stop_targeted_mixed",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_preSelection",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_preSelection",
+      "example": "enable_preselection",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_impinjGen2X",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_impinjGen2X",
+      "example": "advanced_quiet_tags",
+      "before_valid": false,
+      "after_valid": false
+    },
+    {
+      "path": "/set_impinjGen2X",
+      "example": "advanced_unquiet_tags",
+      "before_valid": false,
+      "after_valid": false
+    },
+    {
+      "path": "/set_impinjGen2X",
+      "example": "disable_fastID",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_impinjGen2X",
+      "example": "disable_protect_read",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_impinjGen2X",
+      "example": "disable_tagFocus",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_impinjGen2X",
+      "example": "enable_fastID",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_impinjGen2X",
+      "example": "enable_protect_read",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_impinjGen2X",
+      "example": "enable_tagFocus",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_impinjGen2X",
+      "example": "protect_tag",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_impinjGen2X",
+      "example": "quiet_tags",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_impinjGen2X",
+      "example": "unprotect_tag",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_impinjGen2X",
+      "example": "unquiet_tags",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_version",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_status",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_config",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_config",
+      "example": "aws_data_endpoint",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_config",
+      "example": "azure_data_endpoint",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_config",
+      "example": "clear_data_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_config",
+      "example": "cloud_event_gpio_led",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_config",
+      "example": "combined_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_config",
+      "example": "conditional_gpio_led",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_config",
+      "example": "gpi_event_gpio_led",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_config",
+      "example": "gpio_led_defaults",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_config",
+      "example": "http_post_data_endpoint",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_config",
+      "example": "mqtt_data_endpoint",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_config",
+      "example": "mqtt_data_endpoint_with_batching",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_config",
+      "example": "rfid_xml_profile",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_config",
+      "example": "tag_and_radio_event_gpio_led",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_config",
+      "example": "tcpip_server_data_endpoint",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_config",
+      "example": "websocket_data_endpoint",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_passthru",
+      "example": "mode",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_passthru",
+      "example": "status",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_importCloudConfig",
+      "example": "aws_iot_all_channels_certificate_files",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_importCloudConfig",
+      "example": "aws_iot_all_channels_installed_certificate",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_importCloudConfig",
+      "example": "azure_iot_all_channels",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_importCloudConfig",
+      "example": "clear_data_connections",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_importCloudConfig",
+      "example": "http_post_data_endpoint",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_importCloudConfig",
+      "example": "mqtt_all_channels",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_importCloudConfig",
+      "example": "mqtt_management_command_response",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_importCloudConfig",
+      "example": "mqtt_management_events",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_importCloudConfig",
+      "example": "mqtt_mtls_all_channels_certificate_files",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_importCloudConfig",
+      "example": "mqtt_mtls_all_channels_installed_certificate",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_importCloudConfig",
+      "example": "tcpip_server_data_endpoint",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_importCloudConfig",
+      "example": "websocket_data_endpoint",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_readerCapabilities",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_cableLossCompensation",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_cableLossCompensation",
+      "example": "set_cable_loss",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/reboot",
+      "example": "reboot",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_password",
+      "example": "set_password",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_password",
+      "example": "set_password_rfidadm",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_hostname",
+      "example": "get_hostname",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_hostname",
+      "example": "hostName",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_appled",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_appled",
+      "example": "amber_flash_60s",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_appled",
+      "example": "green_solid_10s",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_appled",
+      "example": "off",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_appled",
+      "example": "red_flash_indefinite",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_displayConfig",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_displayConfig",
+      "example": "flipped_orientation",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_displayConfig",
+      "example": "landscape_japanese",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_displayConfig",
+      "example": "portrait_german",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_inputOutputDevices",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_stackled",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_stackled",
+      "example": "amber_med_flash",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_stackled",
+      "example": "green_solid",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_stackled",
+      "example": "red_high_flash",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_gpostatus",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_gpo",
+      "example": "port3_high",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_gpi_status",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_region",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_region",
+      "example": "canada_fcc_15",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_region",
+      "example": "us_fcc_15",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_region",
+      "example": "us_fcc_a",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_region",
+      "example": "us_fcc_c",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_supportedRegionList",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_supportedStandardList",
+      "example": "argentina",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_supportedStandardList",
+      "example": "united_states_canada",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_logs",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_logs",
+      "example": "radio_packet_log_on",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_logs",
+      "example": "rg_debug_packet_on",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_logs_syslog",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/del_syslogs",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_rc_log",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_rg_warn_logs",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_rg_error_logs",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_radio_pkt_logs",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/del_radio_pkt_logs",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_timeZone",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_timeZone",
+      "example": "kolkata",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_timeZone",
+      "example": "pacific",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_timeZone",
+      "example": "utc",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_ntpServer",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_ntpServer",
+      "example": "legacy_primary_and_backup",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_ntpServer",
+      "example": "legacy_primary_only",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_ntpServer",
+      "example": "primary_and_backup",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_ntpServer",
+      "example": "primary_only",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_certs",
+      "example": "get_certificates",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/del_certs",
+      "example": "delete_client_certificate",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_update_cert",
+      "example": "https_basic_authentication",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_update_cert",
+      "example": "https_mtls",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_update_cert",
+      "example": "https_with_headers",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_update_cert",
+      "example": "sftp_certificate_download",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/refresh-cert",
+      "example": "refresh_client_by_type",
+      "before_valid": false,
+      "after_valid": false
+    },
+    {
+      "path": "/refresh-cert",
+      "example": "refresh_client_certificate",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/refresh-cert",
+      "example": "refresh_server_by_type",
+      "before_valid": false,
+      "after_valid": false
+    },
+    {
+      "path": "/refresh-cert",
+      "example": "refresh_server_certificate",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_CACertificates",
+      "example": "get_ca_certificates",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_installCACertificate",
+      "example": "install_ca_certificate",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_installCACertificate",
+      "example": "install_named_ca_certificate",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/del_CACertificate",
+      "example": "delete_ca_certificate",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_network",
+      "example": "all_interfaces",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_network",
+      "example": "interface_bnep0",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_network",
+      "example": "interface_eth0",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_network",
+      "example": "Network_bluetooth",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_network",
+      "example": "Network_ethernet_dhcp",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_network",
+      "example": "Network_ethernet_dhcp_8021x_peap_mschapv2",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_network",
+      "example": "Network_ethernet_dhcp_8021x_tls",
+      "before_valid": false,
+      "after_valid": false
+    },
+    {
+      "path": "/set_network",
+      "example": "Network_ethernet_dhcp_8021x_ttls_mschapv2",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_network",
+      "example": "Network_ethernet_static",
+      "before_valid": false,
+      "after_valid": false
+    },
+    {
+      "path": "/set_network",
+      "example": "Network_ethernet_static_8021x_tls",
+      "before_valid": false,
+      "after_valid": false
+    },
+    {
+      "path": "/set_network",
+      "example": "Network_hotspot",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_network",
+      "example": "Network_wan",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_network",
+      "example": "Network_wan_esim",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_network",
+      "example": "Network_wifi_dhcp",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_network",
+      "example": "Network_wifi_security_wpa2_personal",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_network",
+      "example": "Network_wifi_security_wpa3_personal",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_network",
+      "example": "Network_wifi_static",
+      "before_valid": false,
+      "after_valid": false
+    },
+    {
+      "path": "/set_network",
+      "example": "Network_wifi_wpa2_enterprise_peap_tls",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_network",
+      "example": "Network_wifi_wpa2_enterprise_tls",
+      "before_valid": false,
+      "after_valid": false
+    },
+    {
+      "path": "/set_network",
+      "example": "Network_wifi_wpa2_enterprise_ttls_tls",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_network",
+      "example": "Network_wifi_wpa3_enterprise_peap_mschapv2",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_network",
+      "example": "Network_wifi_wpa3_enterprise_ttls_mschapv2",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_availableWifiNetworks",
+      "example": "get_wifi_networks",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_networkInterfaces",
+      "example": "get_network_interfaces",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_readPoints",
+      "example": "get_read_points",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_gpsCoordinates",
+      "example": "get_gps_coordinates",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_eSimConfig",
+      "example": "get_esim_config",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_eSimConfig",
+      "example": "add_profile",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_eSimConfig",
+      "example": "delete_profile",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_eSimConfig",
+      "example": "disable_profile",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_eSimConfig",
+      "example": "enable_profile",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_eSimConfig",
+      "example": "eSimConfig_add",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_eSimConfig",
+      "example": "eSimConfig_delete",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_eSimConfig",
+      "example": "eSimConfig_disable",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_eSimConfig",
+      "example": "eSimConfig_enable",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_os",
+      "example": "https_basic_authentication",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_os",
+      "example": "https_no_authentication",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/revertback",
+      "example": "revert_to_previous_os",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/install_user_app",
+      "example": "app-install-basic",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/install_user_app",
+      "example": "app-install-bearer",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/install_user_app",
+      "example": "app-install-mtls",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/install_user_app",
+      "example": "app-install-none",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/install_user_app",
+      "example": "sftp_basic",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/start_user_app",
+      "example": "start_app",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/stop_user_app",
+      "example": "stop_app",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/autostart_user_app",
+      "example": "autostart_false",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/autostart_user_app",
+      "example": "autostart_true",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_user_apps",
+      "example": "get_installed_apps",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_dataToRG",
+      "example": "send_data_to_reader_gateway",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_req_usr_app",
+      "example": "pass_through",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_req_usr_app",
+      "example": "reqToUserapp_command",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_req_usr_app",
+      "example": "reqToUserapp_reload",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/uninstall-user-app",
+      "example": "uninstall_app",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/get_bleConfig",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_bleConfig",
+      "example": "disable_ble",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_bleConfig",
+      "example": "enable_all_protocols",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_bleConfig",
+      "example": "enable_ble",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_bleConfig",
+      "example": "enable_ble_with_interval",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "path": "/set_bleConfig",
+      "example": "enable_ble_with_rssi_filter",
+      "before_valid": true,
+      "after_valid": true
+    }
+  ],
+  "input_sha256": "c160e9b67277d4bc75e940cae440befc65ad52c3dffa77855f066b7f436d3d16",
+  "output_sha256": "6deeedebc26638d00d9beaa46e92ec9e3b51192bb2c84519a3f204f0fbd3bffc",
+  "backup": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\History\\openapi_md.before-ASC-50-2026-12-09.json",
+  "preservation": "ASC-9, ASC-14 and ASC-15 retained. ASC-13 remains unapproved and unchanged. REST, developer source, original inputs and draft candidates unchanged.",
+  "runtime_testing": "No reader runtime test. JSON Schema and source-review evidence only."
+}

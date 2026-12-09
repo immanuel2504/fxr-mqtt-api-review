@@ -1,0 +1,102 @@
+{
+  "developer_rest": {
+    "file": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Developer Updates\\openAPISpec 16.yaml",
+    "sha256": "51916258a365f4f2885230b31736df1b8ac157f028e1b6ab63037a9b9d5160be",
+    "findings": [
+      {
+        "pointer": "/components/schemas/operatingMode.v1/properties/modeSpecificSettings",
+        "inventory_default_description": "Reader settings for inventory mode. If absent, the reader will report each tag on each antenna once per minute.",
+        "interval_required": [],
+        "interval_value": {
+          "type": "integer"
+        },
+        "trigger_required": [],
+        "port": {
+          "type": "integer",
+          "description": "The GPI port to signal. If absent, port 1 is used."
+        },
+        "signal": {
+          "type": "string",
+          "enum": [
+            "HIGH",
+            "LOW"
+          ],
+          "description": "The signal value for the trigger. If absent, signal LOW is used"
+        },
+        "portal_examples": [
+          {
+            "startTrigger": {
+              "port": 0,
+              "signal": "HIGH"
+            },
+            "stopInterval": 0
+          }
+        ],
+        "union_tests": [
+          {
+            "case": "inventory interval",
+            "matching_branches": [
+              0,
+              1
+            ],
+            "union_valid": false
+          },
+          {
+            "case": "portal trigger",
+            "matching_branches": [
+              0,
+              1
+            ],
+            "union_valid": false
+          }
+        ]
+      }
+    ]
+  },
+  "rest_documentation": {
+    "file": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\FXR_rest_api.yaml",
+    "sha256": "a411145dfe47a8ce40c6479372ee38965ad85439296c8784171ff88a0d9d3609",
+    "findings": [
+      {
+        "pointer": "/components/schemas/operatingMode.v1/properties/modeSpecificSettings",
+        "inventory_default_description": "Reader settings for inventory mode. If absent, the reader reports each tag on each antenna once per second.",
+        "interval_required": [],
+        "interval_value": {
+          "type": "integer"
+        },
+        "trigger_required": [],
+        "port": {
+          "type": "integer",
+          "description": "The GPI port to signal. If absent, port 1 is used."
+        },
+        "signal": {
+          "type": "string",
+          "enum": [
+            "HIGH",
+            "LOW"
+          ],
+          "description": "The signal value for the trigger. If absent, signal LOW is used"
+        },
+        "portal_examples": null,
+        "union_tests": [
+          {
+            "case": "inventory interval",
+            "matching_branches": [
+              0,
+              1
+            ],
+            "union_valid": false
+          },
+          {
+            "case": "portal trigger",
+            "matching_branches": [
+              0,
+              1
+            ],
+            "union_valid": false
+          }
+        ]
+      }
+    ]
+  }
+}

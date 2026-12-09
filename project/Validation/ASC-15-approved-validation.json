@@ -1,0 +1,170 @@
+{
+  "finding": "ASC-15",
+  "approval_date": "2026-12-09",
+  "status": "Completed and validated in MQTT documentation. REST and developer REST are not applicable.",
+  "scope": "Only region-list request/reply ID enums and success discriminator enum changed. Existing examples retained.",
+  "changed_fields": [
+    "get_supportedRegionList request command_id.enum removed",
+    "get_supportedRegionList response command_id.enum removed",
+    "get_supportedRegionList response.response.enum corrected to success/failure"
+  ],
+  "test_count": 29,
+  "tests": [
+    {
+      "test": "Caller-selected request ID 'request-101'",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Echoed response ID 'request-101'",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Caller-selected request ID 'gvjh'",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Echoed response ID 'gvjh'",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Caller-selected request ID '1a234'",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Echoed response ID '1a234'",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Caller-selected request ID '123'",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Echoed response ID '123'",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Caller-selected request ID ''",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Echoed response ID ''",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Caller-selected request ID 'review-550e8400-e29b'",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Echoed response ID 'review-550e8400-e29b'",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Non-string request ID 123",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Non-string response ID 123",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Non-string request ID None",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Non-string response ID None",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Non-string request ID []",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Non-string response ID []",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Invalid response literal 'success '",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Invalid response literal 'Success'",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Invalid response literal ' success'",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Invalid response literal 1",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Failure literal remains allowed",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Success literal allowed",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "ASC-14 missing payload still rejected",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "ASC-9 caller-selected standard-list ID retained",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "ASC-9 required region retained",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Supplied request example get_configuration",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Supplied response example united_states_canada",
+      "expected_valid": true,
+      "actual_valid": true
+    }
+  ],
+  "examples_checked": 2,
+  "examples": [
+    "request/get_configuration",
+    "response/united_states_canada"
+  ],
+  "input_sha256": "06ffd1d038b64e67883b5e6edbc2608cb520b6a752d249a3f5ecacc45f4bd8b2",
+  "output_sha256": "c160e9b67277d4bc75e940cae440befc65ad52c3dffa77855f066b7f436d3d16",
+  "schema_path": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\openapi_md.json",
+  "backup": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\History\\openapi_md.before-ASC-15-2026-12-09.json",
+  "preservation": "ASC-9 and ASC-14 retained. ASC-13 and ASC-50 are unapproved and unchanged. REST, developer source and original inputs unchanged.",
+  "runtime_testing": "No reader runtime test. Schema validation and source-review evidence only."
+}

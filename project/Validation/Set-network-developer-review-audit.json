@@ -1,0 +1,1072 @@
+{
+  "Developer": {
+    "file": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Developer Updates\\openAPISpec 16.yaml",
+    "sha256": "51916258a365f4f2885230b31736df1b8ac157f028e1b6ab63037a9b9d5160be",
+    "tests_accepted": {
+      "eth0_missing_enable": true,
+      "mlan0_missing_enable": true,
+      "eth0_disabled": true,
+      "ipv4_missing_dhcp": true,
+      "ipv6_missing_dhcp": true,
+      "static_ipv4_missing_fields": true,
+      "static_ipv6_missing_fields": true,
+      "two_interfaces": false,
+      "no_interface": false,
+      "wan_no_sim_object": true,
+      "wan_mismatched_sim": true,
+      "wan_unknown_sim_key": true,
+      "hotspot_space_in_ssid": true,
+      "hotspot_short_password": true,
+      "wifi_long_essid": true,
+      "ethernet_tls_no_certificate": true,
+      "bluetooth_nondigit_passkey": true
+    },
+    "examples": [
+      {
+        "name": "fx_set_network_dhcp",
+        "valid": true,
+        "errors": [],
+        "samples": []
+      },
+      {
+        "name": "fx_set_network_static",
+        "valid": true,
+        "errors": [],
+        "samples": []
+      },
+      {
+        "name": "fxr_set_Network_ethernet_dhcp",
+        "valid": true,
+        "errors": [],
+        "samples": []
+      },
+      {
+        "name": "fxr_set_Network_ethernet_static",
+        "valid": true,
+        "errors": [],
+        "samples": [
+          {
+            "path": "/eth0/IPV6/prefix",
+            "value": "64"
+          }
+        ]
+      },
+      {
+        "name": "fxr_set_Network_ethernet_static_8021x_tls",
+        "valid": true,
+        "errors": [],
+        "samples": [
+          {
+            "path": "/eth0/IPV6/prefix",
+            "value": "64"
+          }
+        ]
+      },
+      {
+        "name": "fxr_set_Network_ethernet_dhcp_8021x_ttls_mschapv2",
+        "valid": true,
+        "errors": [],
+        "samples": [
+          {
+            "path": "/eth0/security/802_1XEAP/innerAuthentication",
+            "value": "MSCHAPV2"
+          }
+        ]
+      },
+      {
+        "name": "fxr_set_Network_wifi_static_wpa2_personal",
+        "valid": true,
+        "errors": [],
+        "samples": []
+      },
+      {
+        "name": "fxr_set_Network_wifi_wpa3_enterprise_peap_mschapv2",
+        "valid": true,
+        "errors": [],
+        "samples": [
+          {
+            "path": "/mlan0/accesspoint/security/WPA3Enterprise/innerAuthentication",
+            "value": "MSCHAPV2"
+          }
+        ]
+      },
+      {
+        "name": "fxr_set_Network_bluetooth",
+        "valid": true,
+        "errors": [],
+        "samples": [
+          {
+            "path": "/bnep0/dhcpEndAddress",
+            "value": "192.168.0.10"
+          },
+          {
+            "path": "/bnep0/dhcpStartAddress",
+            "value": "192.168.0.2"
+          },
+          {
+            "path": "/bnep0/passKey",
+            "value": "1233"
+          }
+        ]
+      },
+      {
+        "name": "fxr_set_Network_wan",
+        "valid": true,
+        "errors": [],
+        "samples": []
+      },
+      {
+        "name": "fxr_set_Network_hotspot",
+        "valid": true,
+        "errors": [],
+        "samples": [
+          {
+            "path": "/uap0/countryCode",
+            "value": "US"
+          }
+        ]
+      }
+    ],
+    "request_description": "MQTT API :- `set_network`\nUpdates the reader's network configuration settings.\n\n### Device-Specific Behavior\n\n#### 1. FX Readers\n* **Flat Schema:** Accepts a flat, root-level network configuration object (not keyed by interface name).\n* **DHCP & Static Rules:** The `dhcp` field is always required. If `dhcp` is `false`, the static fields (`ipAddress`, `subnetMask`, `gatewayAddress`, and `dnsAddress`) are strictly **required**.\n\n#### 2. FXR Readers\n* **Interface-Keyed Schema:** Configuration must be nested under a specific interface key (`eth0`, `mlan0`, `bnep0`, `wan0`, or `uap0`).\n* **Mutual Exclusion:** Exactly one interface key may be provided per request.\n* **EAP & Enterprise Authentication Options:**\n  * **TLS-based methods (`TLS`, `TTLS/TLS`, `PEAP/TLS`):** Require `certificate`.\n  * **Credential-based methods (`TTLS/MSCHAPV2`, `PEAP/MSCHAPV2`):** Require both `username` and `password`.\n  * *Security Warning:* The MSCHAPv2 protocol is not FIPS 140-3 compliant.",
+    "response_keys": [
+      "200"
+    ],
+    "components": {
+      "SetNetworkRequestFX": {
+        "title": "FX Device Network Settings",
+        "description": "Flat update schema for FX series readers. When DHCP is false, the static IP, subnet mask, gateway, and DNS keys are required.",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "dhcp"
+        ],
+        "properties": {
+          "dhcp": {
+            "type": "boolean",
+            "description": "Enable/Disable DHCP routing."
+          },
+          "dnsAddress": {
+            "type": "string",
+            "description": "Static IP address of DNS server.",
+            "example": "10.233.1.200"
+          },
+          "subnetMask": {
+            "type": "string",
+            "description": "Static network subnet mask.",
+            "example": "255.255.255.0"
+          },
+          "gatewayAddress": {
+            "type": "string",
+            "description": "Static network gateway routing address.",
+            "example": "10.233.46.2"
+          },
+          "ipAddress": {
+            "type": "string",
+            "description": "Static IPv4 address to allocate to the reader.",
+            "example": "10.233.46.47"
+          },
+          "macAddress": {
+            "type": "string",
+            "description": "Override MAC address for the primary network interface."
+          },
+          "hostName": {
+            "type": "string",
+            "description": "Network hostname for device localization.",
+            "example": "FX9600C5F1AB"
+          }
+        },
+        "if": {
+          "properties": {
+            "dhcp": {
+              "const": false
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "dnsAddress",
+            "subnetMask",
+            "gatewayAddress",
+            "ipAddress"
+          ]
+        }
+      },
+      "SetNetworkRequestFXR": {
+        "title": "FXR Device Network Settings",
+        "description": "Interface-keyed update schema for FXR series readers. Exactly one interface key can be processed per API write operation.",
+        "type": "object",
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "eth0"
+            ]
+          },
+          {
+            "required": [
+              "mlan0"
+            ]
+          },
+          {
+            "required": [
+              "bnep0"
+            ]
+          },
+          {
+            "required": [
+              "wan0"
+            ]
+          },
+          {
+            "required": [
+              "uap0"
+            ]
+          }
+        ],
+        "properties": {
+          "eth0": {
+            "$ref": "#/components/schemas/FXR_WriteEth0"
+          },
+          "mlan0": {
+            "$ref": "#/components/schemas/FXR_WriteMlan0"
+          },
+          "bnep0": {
+            "$ref": "#/components/schemas/FXR_WriteBnep0"
+          },
+          "wan0": {
+            "$ref": "#/components/schemas/FXR_WriteWan0"
+          },
+          "uap0": {
+            "$ref": "#/components/schemas/FXR_WriteUap0"
+          }
+        }
+      },
+      "FXR_WriteIPV4": {
+        "type": "object",
+        "description": "Use dhcp:true to default, or supply static fields if dhcp:false.",
+        "properties": {
+          "dhcp": {
+            "type": "boolean",
+            "example": true
+          },
+          "ipAddress": {
+            "type": "string",
+            "example": "10.233.46.47"
+          },
+          "gatewayAddress": {
+            "type": "string",
+            "example": "10.233.46.2"
+          },
+          "subnetMask": {
+            "type": "string",
+            "example": "255.255.255.0"
+          },
+          "dnsAddress": {
+            "type": "string",
+            "example": "10.233.1.200"
+          },
+          "domainName": {
+            "type": "string",
+            "example": "zlab.com"
+          }
+        }
+      },
+      "FXR_WriteIPV6": {
+        "type": "object",
+        "description": "Use dhcp:true to default, or supply static fields if dhcp:false.",
+        "properties": {
+          "dhcp": {
+            "type": "boolean",
+            "example": true
+          },
+          "ipAddress": {
+            "type": "string",
+            "example": "2001:db8:1:0:8731:2eb1:cd28:f0cd"
+          },
+          "gatewayAddress": {
+            "type": "string",
+            "example": "fe80::1643:8376:b32:4a16"
+          },
+          "prefix": {
+            "type": "string",
+            "example": "64"
+          },
+          "dnsAddress": {
+            "type": "string",
+            "example": "2001:4860:4860::9999"
+          },
+          "domainName": {
+            "type": "string",
+            "example": "zlab.com"
+          }
+        }
+      },
+      "FXR_WriteEth0": {
+        "type": "object",
+        "description": "Configuration schema for FXR Ethernet interface.",
+        "properties": {
+          "IPV4": {
+            "$ref": "#/components/schemas/FXR_WriteIPV4"
+          },
+          "IPV6": {
+            "$ref": "#/components/schemas/FXR_WriteIPV6"
+          },
+          "security": {
+            "type": "object",
+            "description": "Omitting the security block disables Ethernet 802.1X security.",
+            "properties": {
+              "802_1XEAP": {
+                "$ref": "#/components/schemas/FXR_Write8021xEap"
+              }
+            }
+          },
+          "enable": {
+            "type": "boolean",
+            "example": true
+          }
+        }
+      },
+      "FXR_WriteMlan0": {
+        "type": "object",
+        "description": "Configuration schema for FXR WiFi station interface.",
+        "properties": {
+          "IPV4": {
+            "$ref": "#/components/schemas/FXR_WriteIPV4"
+          },
+          "IPV6": {
+            "$ref": "#/components/schemas/FXR_WriteIPV6"
+          },
+          "enable": {
+            "type": "boolean",
+            "example": true
+          },
+          "accesspoint": {
+            "type": "object",
+            "required": [
+              "essid",
+              "connect"
+            ],
+            "properties": {
+              "essid": {
+                "type": "string",
+                "example": "MyWiFiNetwork"
+              },
+              "connect": {
+                "type": "boolean",
+                "description": "Connect to access point immediately."
+              },
+              "autoConn": {
+                "type": "boolean",
+                "description": "Auto-connect on startup."
+              },
+              "security": {
+                "type": "object",
+                "properties": {
+                  "WPA2Personal": {
+                    "type": "object",
+                    "required": [
+                      "password"
+                    ],
+                    "properties": {
+                      "password": {
+                        "type": "string",
+                        "example": "MyP@ssword"
+                      }
+                    }
+                  },
+                  "WPA3Personal": {
+                    "type": "object",
+                    "required": [
+                      "password"
+                    ],
+                    "properties": {
+                      "password": {
+                        "type": "string",
+                        "example": "MyP@ssword"
+                      }
+                    }
+                  },
+                  "WPA2Enterprise": {
+                    "$ref": "#/components/schemas/FXR_Write8021xEap"
+                  },
+                  "WPA3Enterprise": {
+                    "$ref": "#/components/schemas/FXR_Write8021xEap"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "FXR_WriteBnep0": {
+        "type": "object",
+        "description": "Configuration schema for FXR Bluetooth interface.",
+        "required": [
+          "dhcpStartAddress",
+          "dhcpEndAddress",
+          "discoverable",
+          "pairable",
+          "passKey",
+          "usePassKey",
+          "enable"
+        ],
+        "properties": {
+          "dhcpStartAddress": {
+            "type": "string",
+            "example": "192.168.0.2"
+          },
+          "dhcpEndAddress": {
+            "type": "string",
+            "example": "192.168.0.10"
+          },
+          "discoverable": {
+            "type": "boolean"
+          },
+          "pairable": {
+            "type": "boolean"
+          },
+          "passKey": {
+            "type": "string",
+            "example": "1234"
+          },
+          "usePassKey": {
+            "type": "boolean"
+          },
+          "enable": {
+            "type": "boolean"
+          }
+        }
+      },
+      "FXR_WriteWan0": {
+        "type": "object",
+        "description": "Configuration schema for FXR Cellular interface.",
+        "required": [
+          "activeSim",
+          "enable"
+        ],
+        "properties": {
+          "activeSim": {
+            "type": "string",
+            "enum": [
+              "psim",
+              "esim"
+            ],
+            "example": "psim"
+          },
+          "psim": {
+            "$ref": "#/components/schemas/FXR_WriteSimConfig"
+          },
+          "esim": {
+            "$ref": "#/components/schemas/FXR_WriteSimConfig"
+          },
+          "enable": {
+            "type": "boolean"
+          }
+        }
+      },
+      "FXR_WriteUap0": {
+        "type": "object",
+        "description": "Configuration schema for FXR Hotspot Access Point interface.",
+        "required": [
+          "ssid",
+          "ssidPassword",
+          "isHidden",
+          "securityType",
+          "enable"
+        ],
+        "properties": {
+          "ssid": {
+            "type": "string",
+            "example": "FXR90Hotspot"
+          },
+          "ssidPassword": {
+            "type": "string",
+            "example": "MyP@ssword"
+          },
+          "isHidden": {
+            "type": "boolean"
+          },
+          "securityType": {
+            "type": "string",
+            "enum": [
+              "WPA2Personal",
+              "WPA3Personal"
+            ],
+            "example": "WPA3Personal"
+          },
+          "countryCode": {
+            "type": "string",
+            "description": "Regulatory 2-letter ISO country code.",
+            "example": "US"
+          },
+          "enable": {
+            "type": "boolean"
+          }
+        }
+      },
+      "FXR_Write8021xEap": {
+        "type": "object",
+        "description": "EAP authentication parameters for secure port interfaces.",
+        "properties": {
+          "authentication": {
+            "type": "string",
+            "enum": [
+              "TLS",
+              "TTLS",
+              "PEAP"
+            ],
+            "example": "TLS"
+          },
+          "innerAuthentication": {
+            "type": "string",
+            "enum": [
+              "TLS",
+              "MSCHAPV2"
+            ],
+            "example": "MSCHAPV2"
+          },
+          "username": {
+            "type": "string",
+            "description": "Required for TTLS or PEAP with inner MSCHAPv2 authentication.",
+            "example": "john.doe"
+          },
+          "password": {
+            "type": "string",
+            "description": "Required for TTLS or PEAP with inner MSCHAPv2 authentication.",
+            "example": "secret"
+          },
+          "certificate": {
+            "type": "string",
+            "description": "Name of client security certificate installed on the reader. Required for TLS-based methods.",
+            "example": "my-client-cert"
+          }
+        }
+      },
+      "FXR_WriteSimConfig": {
+        "type": "object",
+        "properties": {
+          "apn": {
+            "type": "string",
+            "example": "internet"
+          },
+          "preferredNetworkType": {
+            "type": "string",
+            "example": "AUTO"
+          },
+          "enableIPv6": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "REST documentation": {
+    "file": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\FXR_rest_api.yaml",
+    "sha256": "a411145dfe47a8ce40c6479372ee38965ad85439296c8784171ff88a0d9d3609",
+    "tests_accepted": {
+      "eth0_missing_enable": true,
+      "mlan0_missing_enable": true,
+      "eth0_disabled": true,
+      "ipv4_missing_dhcp": true,
+      "ipv6_missing_dhcp": true,
+      "static_ipv4_missing_fields": true,
+      "static_ipv6_missing_fields": true,
+      "two_interfaces": true,
+      "no_interface": true,
+      "wan_no_sim_object": true,
+      "wan_mismatched_sim": true,
+      "wan_unknown_sim_key": true,
+      "hotspot_space_in_ssid": true,
+      "hotspot_short_password": true,
+      "wifi_long_essid": true,
+      "ethernet_tls_no_certificate": true,
+      "bluetooth_nondigit_passkey": true
+    },
+    "examples": [
+      {
+        "name": "Network_bluetooth",
+        "valid": true,
+        "errors": [],
+        "samples": [
+          {
+            "path": "/bnep0/dhcpEndAddress",
+            "value": "192.0.2.10"
+          },
+          {
+            "path": "/bnep0/dhcpStartAddress",
+            "value": "192.0.2.199"
+          },
+          {
+            "path": "/bnep0/passKey",
+            "value": "1233"
+          }
+        ]
+      },
+      {
+        "name": "Network_ethernet_dhcp",
+        "valid": true,
+        "errors": [],
+        "samples": []
+      },
+      {
+        "name": "Network_ethernet_dhcp_8021x_peap_mschapv2",
+        "valid": true,
+        "errors": [],
+        "samples": [
+          {
+            "path": "/eth0/security/802_1XEAP/innerAuthentication",
+            "value": "MSCHAPV2"
+          }
+        ]
+      },
+      {
+        "name": "Network_ethernet_dhcp_8021x_tls",
+        "valid": false,
+        "errors": [
+          {
+            "path": "eth0/security/802_1XEAP/innerAuthentication",
+            "message": "'' is not one of ['TLS', 'MSCHAPV2']"
+          }
+        ],
+        "samples": [
+          {
+            "path": "/eth0/security/802_1XEAP/innerAuthentication",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "name": "Network_ethernet_dhcp_8021x_ttls_mschapv2",
+        "valid": true,
+        "errors": [],
+        "samples": [
+          {
+            "path": "/eth0/security/802_1XEAP/innerAuthentication",
+            "value": "MSCHAPV2"
+          }
+        ]
+      },
+      {
+        "name": "Network_ethernet_static",
+        "valid": false,
+        "errors": [
+          {
+            "path": "eth0/IPV6/prefix",
+            "message": "64 is not of type 'string'"
+          }
+        ],
+        "samples": [
+          {
+            "path": "/eth0/IPV6/prefix",
+            "value": 64
+          }
+        ]
+      },
+      {
+        "name": "Network_ethernet_static_8021x_tls",
+        "valid": false,
+        "errors": [
+          {
+            "path": "eth0/IPV6/prefix",
+            "message": "64 is not of type 'string'"
+          },
+          {
+            "path": "eth0/security/802_1XEAP/innerAuthentication",
+            "message": "'' is not one of ['TLS', 'MSCHAPV2']"
+          }
+        ],
+        "samples": [
+          {
+            "path": "/eth0/IPV6/prefix",
+            "value": 64
+          },
+          {
+            "path": "/eth0/security/802_1XEAP/innerAuthentication",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "name": "Network_hotspot",
+        "valid": true,
+        "errors": [],
+        "samples": [
+          {
+            "path": "/uap0/countryCode",
+            "value": "US"
+          }
+        ]
+      },
+      {
+        "name": "Network_wan",
+        "valid": true,
+        "errors": [],
+        "samples": []
+      },
+      {
+        "name": "Network_wan_esim",
+        "valid": true,
+        "errors": [],
+        "samples": []
+      },
+      {
+        "name": "Network_wifi_dhcp",
+        "valid": true,
+        "errors": [],
+        "samples": []
+      },
+      {
+        "name": "Network_wifi_security_wpa2_personal",
+        "valid": true,
+        "errors": [],
+        "samples": []
+      },
+      {
+        "name": "Network_wifi_security_wpa3_personal",
+        "valid": true,
+        "errors": [],
+        "samples": []
+      },
+      {
+        "name": "Network_wifi_static",
+        "valid": false,
+        "errors": [
+          {
+            "path": "mlan0/IPV6/prefix",
+            "message": "64 is not of type 'string'"
+          }
+        ],
+        "samples": [
+          {
+            "path": "/mlan0/IPV6/prefix",
+            "value": 64
+          }
+        ]
+      },
+      {
+        "name": "Network_wifi_wpa2_enterprise_peap_tls",
+        "valid": true,
+        "errors": [],
+        "samples": [
+          {
+            "path": "/mlan0/accesspoint/security/WPA2Enterprise/innerAuthentication",
+            "value": "TLS"
+          }
+        ]
+      },
+      {
+        "name": "Network_wifi_wpa2_enterprise_tls",
+        "valid": false,
+        "errors": [
+          {
+            "path": "mlan0/accesspoint/security/WPA2Enterprise/innerAuthentication",
+            "message": "'' is not one of ['TLS', 'MSCHAPV2']"
+          }
+        ],
+        "samples": [
+          {
+            "path": "/mlan0/accesspoint/security/WPA2Enterprise/innerAuthentication",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "name": "Network_wifi_wpa2_enterprise_ttls_tls",
+        "valid": true,
+        "errors": [],
+        "samples": [
+          {
+            "path": "/mlan0/accesspoint/security/WPA2Enterprise/innerAuthentication",
+            "value": "TLS"
+          }
+        ]
+      },
+      {
+        "name": "Network_wifi_wpa3_enterprise_peap_mschapv2",
+        "valid": true,
+        "errors": [],
+        "samples": [
+          {
+            "path": "/mlan0/accesspoint/security/WPA3Enterprise/innerAuthentication",
+            "value": "MSCHAPV2"
+          }
+        ]
+      },
+      {
+        "name": "Network_wifi_wpa3_enterprise_ttls_mschapv2",
+        "valid": true,
+        "errors": [],
+        "samples": [
+          {
+            "path": "/mlan0/accesspoint/security/WPA3Enterprise/innerAuthentication",
+            "value": "MSCHAPV2"
+          }
+        ]
+      },
+      {
+        "name": "success",
+        "valid": false,
+        "errors": [
+          {
+            "path": "",
+            "message": "'' is not of type 'object'"
+          }
+        ],
+        "samples": []
+      }
+    ],
+    "request_description": "## 1. Description\n\nThe `PUT /cloud/network` REST endpoint updates one network interface per request.\n\nSend exactly one of:\n\n- `eth0`\n- `mlan0`\n- `bnep0`\n- `wan0` \u2014 FXR90 only\n- `uap0`\n\nAlso send `enable` on that interface. `uap0` and `mlan0` cannot both be enabled.\n\n## 2. Endpoint Details\n\n| Property | Value |\n|---|---|\n| MQTT Command | `set_network` |\n| Pattern Name | Network Configuration |\n| REST Endpoint | `PUT /cloud/network` |\n| Communication Type | Client to Device (HTTP request/response) |\n| Applies To | FXR readers |\n| Authentication | Bearer token (`Authorization: Bearer <token>`) |\n| Content-Type | `application/json` |\n| Required Request Fields | one of `eth0`, `mlan0`, `bnep0`, `wan0`, `uap0` |\n\n## 3. Before You Begin\n\nDecide the interface and fields. Use the JSON field names below.\n\n| Field | What to set |\n|---|---|\n| `eth0`, `mlan0`, `bnep0`, `wan0`, `uap0` | Send exactly one of these keys. |\n| `enable` | `true` or `false` on that interface. |\n| `IPV4.dhcp` | `true` for DHCP. `false` plus `ipAddress`, `subnetMask`, `gatewayAddress`, `dnsAddress` for static IPv4. |\n| `IPV6.dhcp` | `true` for DHCP. `false` plus `ipAddress`, `gatewayAddress`, `dnsAddress`, `domainName`, `prefix` for static IPv6. |\n| `accesspoint.essid` | `mlan0` SSID. Also send `connect` and `autoConn`. |\n| `accesspoint.security` | One of `WPA2Personal`, `WPA3Personal`, `WPA2Enterprise`, `WPA3Enterprise`. |\n| `security.802_1XEAP` | `eth0` 802.1X. |\n| `authentication` | `TLS`, `TTLS`, or `PEAP`. |\n| `innerAuthentication` | `TLS` or `MSCHAPV2` when `authentication` is `TTLS` or `PEAP`. When `authentication` is `TLS`, empty string or any string (for example `\"tt\"`) will work. |\n| `bnep0` | `dhcpStartAddress`, `dhcpEndAddress`, `discoverable`, `pairable`, `passKey`, `usePassKey`. |\n| `wan0.activeSim` | `psim` or `esim`. FXR90 only. |\n| `psim` / `esim` | `apn`, `preferredNetworkType`, `enableIPv6` for the chosen SIM. |\n| `uap0` | `ssid`, `ssidPassword`, `securityType`, `isHidden`, `countryCode`. `securityType` is `WPA2Personal` or `WPA3Personal`. |\n\n`authentication` and `innerAuthentication` pairs:\n\n| `authentication` | `innerAuthentication` |\n|---|---|\n| `TLS` | empty string or any string |\n| `TTLS` | `TLS` or `MSCHAPV2` |\n| `PEAP` | `TLS` or `MSCHAPV2` |\n",
+    "response_keys": [
+      "200"
+    ]
+  },
+  "MQTT documentation": {
+    "file": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\openapi_md.json",
+    "sha256": "98142758b6bb5e86e48af38509e66cbc916863ce29d8e92f8598a5e93db7ddfb",
+    "tests_accepted": {
+      "eth0_missing_enable": true,
+      "mlan0_missing_enable": true,
+      "eth0_disabled": true,
+      "ipv4_missing_dhcp": true,
+      "ipv6_missing_dhcp": true,
+      "static_ipv4_missing_fields": true,
+      "static_ipv6_missing_fields": true,
+      "two_interfaces": true,
+      "no_interface": true,
+      "wan_no_sim_object": true,
+      "wan_mismatched_sim": true,
+      "wan_unknown_sim_key": true,
+      "hotspot_space_in_ssid": true,
+      "hotspot_short_password": true,
+      "wifi_long_essid": true,
+      "ethernet_tls_no_certificate": true,
+      "bluetooth_nondigit_passkey": true
+    },
+    "examples": [
+      {
+        "name": "Network_bluetooth",
+        "valid": true,
+        "errors": [],
+        "samples": [
+          {
+            "path": "/payload/bnep0/dhcpEndAddress",
+            "value": "192.0.2.10"
+          },
+          {
+            "path": "/payload/bnep0/dhcpStartAddress",
+            "value": "192.0.2.199"
+          },
+          {
+            "path": "/payload/bnep0/passKey",
+            "value": "1233"
+          }
+        ]
+      },
+      {
+        "name": "Network_ethernet_dhcp",
+        "valid": true,
+        "errors": [],
+        "samples": []
+      },
+      {
+        "name": "Network_ethernet_dhcp_8021x_peap_mschapv2",
+        "valid": true,
+        "errors": [],
+        "samples": [
+          {
+            "path": "/payload/eth0/security/802_1XEAP/innerAuthentication",
+            "value": "MSCHAPV2"
+          }
+        ]
+      },
+      {
+        "name": "Network_ethernet_dhcp_8021x_tls",
+        "valid": false,
+        "errors": [
+          {
+            "path": "payload/eth0/security/802_1XEAP/innerAuthentication",
+            "message": "'' is not one of ['TLS', 'MSCHAPV2']"
+          }
+        ],
+        "samples": [
+          {
+            "path": "/payload/eth0/security/802_1XEAP/innerAuthentication",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "name": "Network_ethernet_dhcp_8021x_ttls_mschapv2",
+        "valid": true,
+        "errors": [],
+        "samples": [
+          {
+            "path": "/payload/eth0/security/802_1XEAP/innerAuthentication",
+            "value": "MSCHAPV2"
+          }
+        ]
+      },
+      {
+        "name": "Network_ethernet_static",
+        "valid": false,
+        "errors": [
+          {
+            "path": "payload/eth0/IPV6/prefix",
+            "message": "64 is not of type 'string'"
+          }
+        ],
+        "samples": [
+          {
+            "path": "/payload/eth0/IPV6/prefix",
+            "value": 64
+          }
+        ]
+      },
+      {
+        "name": "Network_ethernet_static_8021x_tls",
+        "valid": false,
+        "errors": [
+          {
+            "path": "payload/eth0/IPV6/prefix",
+            "message": "64 is not of type 'string'"
+          },
+          {
+            "path": "payload/eth0/security/802_1XEAP/innerAuthentication",
+            "message": "'' is not one of ['TLS', 'MSCHAPV2']"
+          }
+        ],
+        "samples": [
+          {
+            "path": "/payload/eth0/IPV6/prefix",
+            "value": 64
+          },
+          {
+            "path": "/payload/eth0/security/802_1XEAP/innerAuthentication",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "name": "Network_hotspot",
+        "valid": true,
+        "errors": [],
+        "samples": [
+          {
+            "path": "/payload/uap0/countryCode",
+            "value": "US"
+          }
+        ]
+      },
+      {
+        "name": "Network_wan",
+        "valid": true,
+        "errors": [],
+        "samples": []
+      },
+      {
+        "name": "Network_wan_esim",
+        "valid": true,
+        "errors": [],
+        "samples": []
+      },
+      {
+        "name": "Network_wifi_dhcp",
+        "valid": true,
+        "errors": [],
+        "samples": []
+      },
+      {
+        "name": "Network_wifi_security_wpa2_personal",
+        "valid": true,
+        "errors": [],
+        "samples": []
+      },
+      {
+        "name": "Network_wifi_security_wpa3_personal",
+        "valid": true,
+        "errors": [],
+        "samples": []
+      },
+      {
+        "name": "Network_wifi_static",
+        "valid": false,
+        "errors": [
+          {
+            "path": "payload/mlan0/IPV6/prefix",
+            "message": "64 is not of type 'string'"
+          }
+        ],
+        "samples": [
+          {
+            "path": "/payload/mlan0/IPV6/prefix",
+            "value": 64
+          }
+        ]
+      },
+      {
+        "name": "Network_wifi_wpa2_enterprise_peap_tls",
+        "valid": true,
+        "errors": [],
+        "samples": [
+          {
+            "path": "/payload/mlan0/accesspoint/security/WPA2Enterprise/innerAuthentication",
+            "value": "TLS"
+          }
+        ]
+      },
+      {
+        "name": "Network_wifi_wpa2_enterprise_tls",
+        "valid": false,
+        "errors": [
+          {
+            "path": "payload/mlan0/accesspoint/security/WPA2Enterprise/innerAuthentication",
+            "message": "'' is not one of ['TLS', 'MSCHAPV2']"
+          }
+        ],
+        "samples": [
+          {
+            "path": "/payload/mlan0/accesspoint/security/WPA2Enterprise/innerAuthentication",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "name": "Network_wifi_wpa2_enterprise_ttls_tls",
+        "valid": true,
+        "errors": [],
+        "samples": [
+          {
+            "path": "/payload/mlan0/accesspoint/security/WPA2Enterprise/innerAuthentication",
+            "value": "TLS"
+          }
+        ]
+      },
+      {
+        "name": "Network_wifi_wpa3_enterprise_peap_mschapv2",
+        "valid": true,
+        "errors": [],
+        "samples": [
+          {
+            "path": "/payload/mlan0/accesspoint/security/WPA3Enterprise/innerAuthentication",
+            "value": "MSCHAPV2"
+          }
+        ]
+      },
+      {
+        "name": "Network_wifi_wpa3_enterprise_ttls_mschapv2",
+        "valid": true,
+        "errors": [],
+        "samples": [
+          {
+            "path": "/payload/mlan0/accesspoint/security/WPA3Enterprise/innerAuthentication",
+            "value": "MSCHAPV2"
+          }
+        ]
+      }
+    ],
+    "request_description": "## 1. Description\n\nThe `set_network` command updates one network interface per request.\n\nSend exactly one of:\n\n- `eth0`\n- `mlan0`\n- `bnep0`\n- `wan0` \u2014 FXR90 only\n- `uap0`\n\nAlso send `enable` on that interface. `uap0` and `mlan0` cannot both be enabled.\n\n## 2. Command Details\n\n| Property | Value |\n|---|---|\n| MQTT Command | `set_network` |\n| Pattern Name | Network Configuration |\n| REST Endpoint | `PUT /cloud/network` |\n| Communication Type | Bidirectional (Cloud to Device, Device to Cloud) |\n| Applies To | FXR readers |\n| Content-Type | `application/json` |\n| Required Request Fields | one of `eth0`, `mlan0`, `bnep0`, `wan0`, `uap0` |\n\n## 3. Before You Begin\n\nDecide the interface and fields. Use the JSON field names below.\n\n| Field | What to set |\n|---|---|\n| `eth0`, `mlan0`, `bnep0`, `wan0`, `uap0` | Send exactly one of these keys. |\n| `enable` | `true` or `false` on that interface. |\n| `IPV4.dhcp` | `true` for DHCP. `false` plus `ipAddress`, `subnetMask`, `gatewayAddress`, `dnsAddress` for static IPv4. |\n| `IPV6.dhcp` | `true` for DHCP. `false` plus `ipAddress`, `gatewayAddress`, `dnsAddress`, `domainName`, `prefix` for static IPv6. |\n| `accesspoint.essid` | `mlan0` SSID. Also send `connect` and `autoConn`. |\n| `accesspoint.security` | One of `WPA2Personal`, `WPA3Personal`, `WPA2Enterprise`, `WPA3Enterprise`. |\n| `security.802_1XEAP` | `eth0` 802.1X. |\n| `authentication` | `TLS`, `TTLS`, or `PEAP`. |\n| `innerAuthentication` | `TLS` or `MSCHAPV2` when `authentication` is `TTLS` or `PEAP`. When `authentication` is `TLS`, empty string or any string (for example `\"tt\"`) will work. |\n| `bnep0` | `dhcpStartAddress`, `dhcpEndAddress`, `discoverable`, `pairable`, `passKey`, `usePassKey`. |\n| `wan0.activeSim` | `psim` or `esim`. FXR90 only. |\n| `psim` / `esim` | `apn`, `preferredNetworkType`, `enableIPv6` for the chosen SIM. |\n| `uap0` | `ssid`, `ssidPassword`, `securityType`, `isHidden`, `countryCode`. `securityType` is `WPA2Personal` or `WPA3Personal`. |\n\n`authentication` and `innerAuthentication` pairs:\n\n| `authentication` | `innerAuthentication` |\n|---|---|\n| `TLS` | empty string or any string |\n| `TTLS` | `TLS` or `MSCHAPV2` |\n| `PEAP` | `TLS` or `MSCHAPV2` |\n",
+    "response_keys": [
+      "default"
+    ]
+  }
+}

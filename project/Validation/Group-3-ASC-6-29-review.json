@@ -1,0 +1,363 @@
+{
+  "group": 3,
+  "findings": [
+    "ASC-6",
+    "ASC-29"
+  ],
+  "scope": "MQTT review only. No schema changes applied. REST documentation deferred.",
+  "schema_path": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\openapi_md.json",
+  "schema_sha256": "98142758b6bb5e86e48af38509e66cbc916863ce29d8e92f8598a5e93db7ddfb",
+  "union_locations": [
+    {
+      "pointer": "/paths/~1get_mode/post/responses/default/content/application~1json/schema/properties/payload/properties/modeSpecificSettings",
+      "schema": {
+        "description": "One of inventorySettings or portalSettings, depending on the selected mode type.",
+        "oneOf": [
+          {
+            "title": "inventorySettings",
+            "type": "object",
+            "description": "Reader settings for inventory mode. If absent, the reader reports each tag on each antenna once per second.",
+            "properties": {
+              "interval": {
+                "type": "object",
+                "description": "The time interval (how often) to report each tag",
+                "properties": {
+                  "unit": {
+                    "type": "string",
+                    "enum": [
+                      "seconds",
+                      "minutes",
+                      "hours",
+                      "days"
+                    ]
+                  },
+                  "value": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "title": "portalSettings",
+            "type": "object",
+            "description": "Reader settings for portal mode.",
+            "properties": {
+              "startTrigger": {
+                "type": "object",
+                "description": "The GPI trigger to start reads on the portal",
+                "properties": {
+                  "port": {
+                    "type": "integer",
+                    "description": "The GPI port to signal. If absent, port 1 is used."
+                  },
+                  "signal": {
+                    "type": "string",
+                    "enum": [
+                      "HIGH",
+                      "LOW"
+                    ],
+                    "description": "The signal value for the trigger. If absent, signal LOW is used"
+                  }
+                }
+              },
+              "stopInterval": {
+                "type": "integer",
+                "description": "The interval at which to stop reads after the last unique tag is read (seconds). If absent, the reader will stop after not reading a unique tag in 3 seconds"
+              }
+            },
+            "examples": [
+              {
+                "startTrigger": {
+                  "port": 0,
+                  "signal": "HIGH"
+                },
+                "stopInterval": 0
+              }
+            ]
+          }
+        ]
+      },
+      "cases": [
+        {
+          "case": "inventory interval",
+          "matching_branches": [
+            0,
+            1
+          ],
+          "whole_oneOf_valid": false
+        },
+        {
+          "case": "portal trigger",
+          "matching_branches": [
+            0,
+            1
+          ],
+          "whole_oneOf_valid": false
+        },
+        {
+          "case": "empty settings",
+          "matching_branches": [
+            0,
+            1
+          ],
+          "whole_oneOf_valid": false
+        }
+      ]
+    },
+    {
+      "pointer": "/paths/~1set_mode/post/requestBody/content/application~1json/schema/properties/payload/allOf/0/properties/modeSpecificSettings",
+      "schema": {
+        "description": "One of inventorySettings or portalSettings, depending on the selected mode type.",
+        "oneOf": [
+          {
+            "title": "inventorySettings",
+            "type": "object",
+            "description": "Reader settings for inventory mode. If absent, the reader reports each tag on each antenna once per second.",
+            "properties": {
+              "interval": {
+                "type": "object",
+                "description": "The time interval (how often) to report each tag",
+                "properties": {
+                  "unit": {
+                    "type": "string",
+                    "enum": [
+                      "seconds",
+                      "minutes",
+                      "hours",
+                      "days"
+                    ]
+                  },
+                  "value": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "title": "portalSettings",
+            "type": "object",
+            "description": "Reader settings for portal mode.",
+            "properties": {
+              "startTrigger": {
+                "type": "object",
+                "description": "The GPI trigger to start reads on the portal",
+                "properties": {
+                  "port": {
+                    "type": "integer",
+                    "description": "The GPI port to signal. If absent, port 1 is used."
+                  },
+                  "signal": {
+                    "type": "string",
+                    "enum": [
+                      "HIGH",
+                      "LOW"
+                    ],
+                    "description": "The signal value for the trigger. If absent, signal LOW is used"
+                  }
+                }
+              },
+              "stopInterval": {
+                "type": "integer",
+                "description": "The interval at which to stop reads after the last unique tag is read (seconds). If absent, the reader will stop after not reading a unique tag in 3 seconds"
+              }
+            },
+            "examples": [
+              {
+                "startTrigger": {
+                  "port": 0,
+                  "signal": "HIGH"
+                },
+                "stopInterval": 0
+              }
+            ]
+          }
+        ]
+      },
+      "cases": [
+        {
+          "case": "inventory interval",
+          "matching_branches": [
+            0,
+            1
+          ],
+          "whole_oneOf_valid": false
+        },
+        {
+          "case": "portal trigger",
+          "matching_branches": [
+            0,
+            1
+          ],
+          "whole_oneOf_valid": false
+        },
+        {
+          "case": "empty settings",
+          "matching_branches": [
+            0,
+            1
+          ],
+          "whole_oneOf_valid": false
+        }
+      ]
+    },
+    {
+      "pointer": "/components/schemas/operatingMode.v1/properties/modeSpecificSettings",
+      "schema": {
+        "description": "One of inventorySettings or portalSettings, depending on the selected mode type.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/inventorysettings.v1"
+          },
+          {
+            "$ref": "#/components/schemas/portalsettings.v1"
+          }
+        ]
+      },
+      "cases": [
+        {
+          "case": "inventory interval",
+          "matching_branches": [
+            0,
+            1
+          ],
+          "whole_oneOf_valid": false
+        },
+        {
+          "case": "portal trigger",
+          "matching_branches": [
+            0,
+            1
+          ],
+          "whole_oneOf_valid": false
+        },
+        {
+          "case": "empty settings",
+          "matching_branches": [
+            0,
+            1
+          ],
+          "whole_oneOf_valid": false
+        }
+      ]
+    }
+  ],
+  "field_diagnostics": [
+    {
+      "location": "/paths/~1get_mode/post/responses/default/content/application~1json/schema/properties/payload/properties/modeSpecificSettings",
+      "case": "interval missing unit",
+      "current_branch_accepts": true,
+      "expected_from_report": "Reject the supplied incomplete/out-of-range field object"
+    },
+    {
+      "location": "/paths/~1get_mode/post/responses/default/content/application~1json/schema/properties/payload/properties/modeSpecificSettings",
+      "case": "interval missing value",
+      "current_branch_accepts": true,
+      "expected_from_report": "Reject the supplied incomplete/out-of-range field object"
+    },
+    {
+      "location": "/paths/~1get_mode/post/responses/default/content/application~1json/schema/properties/payload/properties/modeSpecificSettings",
+      "case": "negative interval value",
+      "current_branch_accepts": true,
+      "expected_from_report": "Reject the supplied incomplete/out-of-range field object"
+    },
+    {
+      "location": "/paths/~1get_mode/post/responses/default/content/application~1json/schema/properties/payload/properties/modeSpecificSettings",
+      "case": "portal port zero",
+      "current_branch_accepts": true,
+      "expected_from_report": "Reject the supplied incomplete/out-of-range field object"
+    },
+    {
+      "location": "/paths/~1get_mode/post/responses/default/content/application~1json/schema/properties/payload/properties/modeSpecificSettings",
+      "case": "portal missing signal",
+      "current_branch_accepts": true,
+      "expected_from_report": "Reject the supplied incomplete/out-of-range field object"
+    },
+    {
+      "location": "/paths/~1get_mode/post/responses/default/content/application~1json/schema/properties/payload/properties/modeSpecificSettings",
+      "case": "portal missing port",
+      "current_branch_accepts": true,
+      "expected_from_report": "Reject the supplied incomplete/out-of-range field object"
+    },
+    {
+      "location": "/paths/~1set_mode/post/requestBody/content/application~1json/schema/properties/payload/allOf/0/properties/modeSpecificSettings",
+      "case": "interval missing unit",
+      "current_branch_accepts": true,
+      "expected_from_report": "Reject the supplied incomplete/out-of-range field object"
+    },
+    {
+      "location": "/paths/~1set_mode/post/requestBody/content/application~1json/schema/properties/payload/allOf/0/properties/modeSpecificSettings",
+      "case": "interval missing value",
+      "current_branch_accepts": true,
+      "expected_from_report": "Reject the supplied incomplete/out-of-range field object"
+    },
+    {
+      "location": "/paths/~1set_mode/post/requestBody/content/application~1json/schema/properties/payload/allOf/0/properties/modeSpecificSettings",
+      "case": "negative interval value",
+      "current_branch_accepts": true,
+      "expected_from_report": "Reject the supplied incomplete/out-of-range field object"
+    },
+    {
+      "location": "/paths/~1set_mode/post/requestBody/content/application~1json/schema/properties/payload/allOf/0/properties/modeSpecificSettings",
+      "case": "portal port zero",
+      "current_branch_accepts": true,
+      "expected_from_report": "Reject the supplied incomplete/out-of-range field object"
+    },
+    {
+      "location": "/paths/~1set_mode/post/requestBody/content/application~1json/schema/properties/payload/allOf/0/properties/modeSpecificSettings",
+      "case": "portal missing signal",
+      "current_branch_accepts": true,
+      "expected_from_report": "Reject the supplied incomplete/out-of-range field object"
+    },
+    {
+      "location": "/paths/~1set_mode/post/requestBody/content/application~1json/schema/properties/payload/allOf/0/properties/modeSpecificSettings",
+      "case": "portal missing port",
+      "current_branch_accepts": true,
+      "expected_from_report": "Reject the supplied incomplete/out-of-range field object"
+    },
+    {
+      "location": "/components/schemas/operatingMode.v1/properties/modeSpecificSettings",
+      "case": "interval missing unit",
+      "current_branch_accepts": true,
+      "expected_from_report": "Reject the supplied incomplete/out-of-range field object"
+    },
+    {
+      "location": "/components/schemas/operatingMode.v1/properties/modeSpecificSettings",
+      "case": "interval missing value",
+      "current_branch_accepts": true,
+      "expected_from_report": "Reject the supplied incomplete/out-of-range field object"
+    },
+    {
+      "location": "/components/schemas/operatingMode.v1/properties/modeSpecificSettings",
+      "case": "negative interval value",
+      "current_branch_accepts": true,
+      "expected_from_report": "Reject the supplied incomplete/out-of-range field object"
+    },
+    {
+      "location": "/components/schemas/operatingMode.v1/properties/modeSpecificSettings",
+      "case": "portal port zero",
+      "current_branch_accepts": true,
+      "expected_from_report": "Reject the supplied incomplete/out-of-range field object"
+    },
+    {
+      "location": "/components/schemas/operatingMode.v1/properties/modeSpecificSettings",
+      "case": "portal missing signal",
+      "current_branch_accepts": true,
+      "expected_from_report": "Reject the supplied incomplete/out-of-range field object"
+    },
+    {
+      "location": "/components/schemas/operatingMode.v1/properties/modeSpecificSettings",
+      "case": "portal missing port",
+      "current_branch_accepts": true,
+      "expected_from_report": "Reject the supplied incomplete/out-of-range field object"
+    }
+  ],
+  "diagnostic_count": 27,
+  "source_evidence": "Supplied review ASC-6 page 18 and ASC-29 page 56. Firmware claims are from that source review, not live reader tests.",
+  "proposals": {
+    "ASC-6": "Correct the default to one minute. When interval is supplied require unit and value and a nonnegative integer value. When startTrigger is supplied require port and signal, constrain port to 1-4, remove misleading member defaults and repair port-0 examples. Preserve omission defaults.",
+    "ASC-29": "Bind the settings schema to the parent mode type so inventory and portal examples validate against their applicable definition. Do not force optional settings merely to make branches exclusive. Do not switch to a permissive anyOf that bypasses nested validation."
+  },
+  "deferred": "No new legacy top-level aliases, unused features or speculative numeric upper limits are proposed. REST documentation is not being corrected in this phase."
+}

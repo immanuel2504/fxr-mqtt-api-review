@@ -1,0 +1,1145 @@
+{
+  "Developer": [
+    {
+      "path": "paths//cloud/config/put/requestBody/content/application/json/schema/properties/READER-GATEWAY/properties/batching",
+      "description": "Global batching configuration applied across all data endpoints. Can be a single object (applied to all endpoints) or an array of objects (one per endpoint, array length must match number of data endpoint connections)."
+    },
+    {
+      "path": "paths//cloud/config/put/requestBody/content/application/json/schema/properties/READER-GATEWAY/properties/batching/oneOf/0/properties/maxPayloadSizePerReport",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 256000,
+      "description": "Maximum payload size in bytes (0 - 256000). -1 to disable."
+    },
+    {
+      "path": "paths//cloud/config/put/requestBody/content/application/json/schema/properties/READER-GATEWAY/properties/batching/oneOf/0/properties/reportingInterval",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "description": "Report interval in milliseconds (0 - 86400000). -1 to disable."
+    },
+    {
+      "path": "paths//cloud/config/put/requestBody/content/application/json/schema/properties/READER-GATEWAY/properties/batching/oneOf/1/items/properties/maxPayloadSizePerReport",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 256000
+    },
+    {
+      "path": "paths//cloud/config/put/requestBody/content/application/json/schema/properties/READER-GATEWAY/properties/batching/oneOf/1/items/properties/reportingInterval",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000
+    },
+    {
+      "path": "paths//cloud/config/put/requestBody/content/application/json/schema/properties/READER-GATEWAY/properties/retention",
+      "description": "Global retention configuration for data events on connection loss. Can be a single object (applied to all endpoints) or an array of objects (one per endpoint, array length must match number of data endpoint connections)."
+    },
+    {
+      "path": "paths//cloud/config/put/requestBody/content/application/json/schema/properties/READER-GATEWAY/properties/retention/oneOf/0/properties/maxEventRetentionTimeInMin",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10080,
+      "default": 0,
+      "description": "Maximum event retention time in minutes (0 - 10080). A value of 0 retains events indefinitely until maxNumEvents is reached."
+    },
+    {
+      "path": "paths//cloud/config/put/requestBody/content/application/json/schema/properties/READER-GATEWAY/properties/retention/oneOf/0/properties/maxNumEvents",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 150000,
+      "default": 150000,
+      "description": "Maximum number of events to retain (0 - 150000). A value of 0 disables retention."
+    },
+    {
+      "path": "paths//cloud/config/put/requestBody/content/application/json/schema/properties/READER-GATEWAY/properties/retention/oneOf/0/properties/throttle",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 500,
+      "description": "Rate in events/sec to replay retained events on reconnect (1 - 1000). Defaults to 500; when batching is disabled, values above 100 are reduced to 100 by the reader."
+    },
+    {
+      "path": "paths//cloud/config/put/requestBody/content/application/json/schema/properties/READER-GATEWAY/properties/retention/oneOf/1/items/properties/maxEventRetentionTimeInMin",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10080,
+      "default": 0,
+      "description": "Maximum event retention time in minutes (0 - 10080). A value of 0 retains events indefinitely until maxNumEvents is reached."
+    },
+    {
+      "path": "paths//cloud/config/put/requestBody/content/application/json/schema/properties/READER-GATEWAY/properties/retention/oneOf/1/items/properties/maxNumEvents",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 150000,
+      "default": 150000,
+      "description": "Maximum number of events to retain (0 - 150000). A value of 0 disables retention."
+    },
+    {
+      "path": "paths//cloud/config/put/requestBody/content/application/json/schema/properties/READER-GATEWAY/properties/retention/oneOf/1/items/properties/throttle",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 500,
+      "description": "Rate in events/sec to replay retained events on reconnect (1 - 1000). Defaults to 500; when batching is disabled, values above 100 are reduced to 100 by the reader."
+    },
+    {
+      "path": "components/schemas/dataEventConfig.v1",
+      "type": "object",
+      "description": "Configuration of Event Channel"
+    },
+    {
+      "path": "components/schemas/dataEventConfig.v1/properties/connections",
+      "type": "array"
+    },
+    {
+      "path": "components/schemas/dataEventConfig.v1/properties/connections/items/properties/additionalOptions",
+      "type": "object",
+      "description": "additional configuration options"
+    },
+    {
+      "path": "components/schemas/dataEventConfig.v1/properties/connections/items/properties/additionalOptions/properties/batching",
+      "$ref": "#/components/schemas/batching"
+    },
+    {
+      "path": "components/schemas/dataEventConfig.v1/properties/connections/items/properties/additionalOptions/properties/retention",
+      "$ref": "#/components/schemas/retention"
+    },
+    {
+      "path": "components/schemas/dataEventConfig.v1/properties/connections/items/properties/additionalOptions/properties/dataAck",
+      "type": "object",
+      "required": [
+        "enable",
+        "responseTopic",
+        "correlationFieldName"
+      ],
+      "additionalProperties": false,
+      "description": "FXR data acknowledgement configuration for MQTT connections."
+    },
+    {
+      "path": "components/schemas/dataEventConfig.v1/properties/connections/items/properties/additionalOptions/properties/dataAck/properties/enable",
+      "type": "boolean"
+    },
+    {
+      "path": "components/schemas/dataEventConfig.v1/properties/connections/items/properties/additionalOptions/properties/dataAck/properties/responseTopic",
+      "type": "string",
+      "minLength": 1
+    },
+    {
+      "path": "components/schemas/dataEventConfig.v1/properties/connections/items/properties/additionalOptions/properties/dataAck/properties/correlationFieldName",
+      "type": "string",
+      "minLength": 1
+    },
+    {
+      "path": "components/schemas/gpioLedConfig",
+      "$ref": "#/components/schemas/GPIOLEDConfig.v1"
+    },
+    {
+      "path": "components/schemas/GPIOLEDConfig.v1",
+      "type": "object",
+      "description": "GPIO-LED module configuration\n\nConfigure GPO and LED behaviour based on Events generated\n\nSupported Events:\n1. GPI_1_L: event raised when GPI 1 changed from HIGH to LOW\n2. GPI_1_H: event raised when GPI 1 changed from LOW to HIGH\n3. GPI_2_L: event raised when GPI 2 changed from HIGH to LOW\n4. GPI_2_H: event raised when GPI 2 changed from LOW to HIGH\n5. CLOUD_DISCONNECT: event raised when reader is disconnected from cloud\n6. CLOUD_CONNECT: event raised when reader is connected to cloud\n7. TAG_READ: event raised when a tag is read\n8. RADIO_START: event raised when inventory operation started using START API\n9. RADIO_STOP: event raised when inventory operation stopped using STOP API"
+    },
+    {
+      "path": "components/schemas/GPIOLEDConfig.v1/properties/GPIDebounce",
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 10,
+        "maximum": 500,
+        "default": 10
+      },
+      "description": "GPI debounce time in milliseconds, keyed by port number."
+    },
+    {
+      "path": "components/schemas/GPIOLEDConfig.v1/properties/LEDDefaults",
+      "type": "object",
+      "description": "Startup default configuration for LED 3."
+    },
+    {
+      "path": "components/schemas/retention",
+      "type": "object",
+      "description": "Tag data event retention configuration when the connection is lost. If omitted, defaults are maxNumEvents 150000, maxEventRetentionTimeInMin 0 (indefinite), and throttle 500 events/sec (reduced to 100 when batching is disabled)."
+    },
+    {
+      "path": "components/schemas/retention/properties/throttle",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 500,
+      "description": "Rate (in events per second) to replay retained data events after reconnection. With batching disabled, effective throttle is capped at 100."
+    },
+    {
+      "path": "components/schemas/retention/properties/maxNumEvents",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 150000,
+      "default": 150000,
+      "description": "Maximum number of events to retain. Defaults to 150000; a value of 0 disables retention."
+    },
+    {
+      "path": "components/schemas/retention/properties/maxEventRetentionTimeInMin",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10080,
+      "default": 0,
+      "description": "Maximum event retention time in minutes (0 - 10080). Defaults to 0, which retains events indefinitely until maxNumEvents is reached."
+    },
+    {
+      "path": "components/schemas/batching",
+      "type": "object",
+      "description": "Tag Data Events batching configuration"
+    },
+    {
+      "path": "components/schemas/batching/properties/reportingInterval",
+      "type": "number",
+      "minimum": -1,
+      "description": "Event Report interval in milliseconds. -1 disables this option"
+    },
+    {
+      "path": "components/schemas/batching/properties/maxPayloadSizePerReport",
+      "type": "number",
+      "minimum": -1,
+      "maximum": 256000,
+      "default": 256000,
+      "description": "Maximum payload size in bytes. -1 disables"
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1",
+      "type": "object",
+      "description": "Asynchronous management events configuration"
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/errors",
+      "type": "object",
+      "description": "Asynchronous Management Errors"
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/errors/properties/cpu",
+      "type": "object",
+      "required": [
+        "threshold"
+      ],
+      "description": "CPU Usage Error Alerts"
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/errors/properties/cpu/properties/threshold",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 90,
+      "description": "Error CPU usage limit (1\u2013100%)."
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/errors/properties/cpu/properties/reportIntervalInSec",
+      "type": "number",
+      "minimum": 1,
+      "default": 1800,
+      "description": "Error Report Interval in seconds."
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/errors/properties/flash",
+      "type": "object",
+      "required": [
+        "threshold"
+      ],
+      "description": "Flash Usage Error Alerts"
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/errors/properties/flash/properties/threshold",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 90,
+      "description": "Error flash usage limit (1\u2013100%)."
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/errors/properties/flash/properties/reportIntervalInSec",
+      "type": "number",
+      "minimum": 1,
+      "default": 1800,
+      "description": "Error Report Interval in seconds."
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/errors/properties/ram",
+      "type": "object",
+      "required": [
+        "threshold"
+      ],
+      "description": "RAM Usage Error Alerts"
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/errors/properties/ram/properties/threshold",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 90,
+      "description": "Error RAM usage limit (1\u2013100%)."
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/errors/properties/ram/properties/reportIntervalInSec",
+      "type": "number",
+      "minimum": 1,
+      "default": 1800,
+      "description": "Error Report Interval in seconds."
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/errors/properties/radio_control",
+      "type": "boolean",
+      "default": true,
+      "description": "Radio Control Error Alerts"
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/warnings",
+      "type": "object",
+      "description": "Asynchronous Management Warnings"
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/warnings/properties/cpu",
+      "type": "object",
+      "required": [
+        "threshold"
+      ],
+      "description": "CPU Usage Warning Alerts"
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/warnings/properties/cpu/properties/threshold",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 80,
+      "description": "Warning CPU usage limit (1\u2013100%)."
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/warnings/properties/cpu/properties/reportIntervalInSec",
+      "type": "number",
+      "minimum": 1,
+      "default": 1800,
+      "description": "Warning Report Interval in seconds."
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/warnings/properties/flash",
+      "type": "object",
+      "required": [
+        "threshold"
+      ],
+      "description": "Flash Usage Warning Alerts"
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/warnings/properties/flash/properties/threshold",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 80,
+      "description": "Warning flash usage limit (1\u2013100%)."
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/warnings/properties/flash/properties/reportIntervalInSec",
+      "type": "number",
+      "minimum": 1,
+      "default": 1800,
+      "description": "Warning Report Interval in seconds."
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/warnings/properties/ram",
+      "type": "object",
+      "required": [
+        "threshold"
+      ],
+      "description": "RAM Usage Warning Alerts"
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/warnings/properties/ram/properties/threshold",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 90,
+      "description": "Warning RAM usage limit (1\u2013100%)."
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/warnings/properties/ram/properties/reportIntervalInSec",
+      "type": "number",
+      "minimum": 1,
+      "default": 1800,
+      "description": "Warning Report Interval in seconds."
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/warnings/properties/ntp",
+      "description": "NTP Warning Alert"
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/warnings/properties/ntp/oneOf/0/properties/threshold",
+      "type": "number",
+      "description": "NTP offset threshold"
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/warnings/properties/ntp/oneOf/0/properties/reportIntervalInSec",
+      "type": "number",
+      "description": "Warning Report Interval in seconds."
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/warnings/properties/temperature",
+      "type": "object",
+      "required": [
+        "ambient",
+        "pa"
+      ],
+      "description": "Reader temperature warning limits"
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/warnings/properties/temperature/properties/ambient",
+      "type": "number",
+      "default": 75,
+      "description": "Ambient temperature limit"
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/warnings/properties/temperature/properties/pa",
+      "type": "number",
+      "default": 105,
+      "description": "PA temperature limit"
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/warnings/properties/radio_control",
+      "type": "boolean",
+      "default": true,
+      "description": "Radio Control warnings"
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/warnings/properties/userApp",
+      "type": "object",
+      "description": "User application heartbeat timeout warning configuration."
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/warnings/properties/userApp/properties/threshold",
+      "type": "integer",
+      "minimum": 30,
+      "maximum": 86400,
+      "description": "Time in seconds without a user application heartbeat before a warning is reported."
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/warnings/properties/userApp/properties/reportIntervalInSec",
+      "type": "integer",
+      "minimum": 30,
+      "maximum": 86400,
+      "description": "Minimum interval in seconds between repeated warnings."
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/heartbeat",
+      "type": "object",
+      "required": [
+        "fields",
+        "interval"
+      ],
+      "description": "Asynchronous Heartbeat Events"
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/heartbeat/properties/fields",
+      "type": "object",
+      "description": "heartbeat fields"
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/heartbeat/properties/fields/properties/radio_control",
+      "type": "array",
+      "description": "Radio Control related heartbeat events"
+    },
+    {
+      "path": "components/schemas/eventsConfig.v1/properties/heartbeat/properties/interval",
+      "type": "number",
+      "default": 60,
+      "description": "heartbeat report interval in seconds"
+    },
+    {
+      "path": "components/schemas/awsEndpointConfig.v1",
+      "type": "object",
+      "required": [
+        "endpoint"
+      ],
+      "description": "Configuration of AWS server"
+    },
+    {
+      "path": "components/schemas/awsEndpointConfig.v1/properties/endpoint/properties/hostname",
+      "type": "string",
+      "description": "Server hostname"
+    },
+    {
+      "path": "components/schemas/awsEndpointConfig.v1/properties/endpoint/properties/protocol",
+      "type": "string",
+      "description": "Connection protocol"
+    },
+    {
+      "path": "components/schemas/awsEndpointConfig.v1/properties/endpoint/properties/port",
+      "type": "integer",
+      "description": "Connection port"
+    },
+    {
+      "path": "components/schemas/azureEndpointConfig.v1",
+      "type": "object",
+      "required": [
+        "endpoint"
+      ],
+      "description": "Configuration of AZURE server"
+    },
+    {
+      "path": "components/schemas/azureEndpointConfig.v1/properties/endpoint/properties/hostname",
+      "type": "string",
+      "description": "Server hostname"
+    },
+    {
+      "path": "components/schemas/azureEndpointConfig.v1/properties/endpoint/properties/protocol",
+      "type": "string",
+      "description": "Connection protocol"
+    },
+    {
+      "path": "components/schemas/azureEndpointConfig.v1/properties/endpoint/properties/port",
+      "type": "integer",
+      "description": "Connection port"
+    },
+    {
+      "path": "components/schemas/error.v1",
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ],
+      "description": "Represents an API error."
+    }
+  ],
+  "REST documentation": [
+    {
+      "path": "components/schemas/GPIOLEDConfig.v1",
+      "type": "object",
+      "description": "GPIO-LED module configuration\n\nConfigure GPO and LED behaviour based on Events generated\n\nSupported Events:\n1. GPI_1_L: event raised when GPI 1 changed from HIGH to LOW\n2. GPI_1_H: event raised when GPI 1 changed from LOW to HIGH\n3. GPI_2_L: event raised when GPI 2 changed from HIGH to LOW\n4. GPI_2_H: event raised when GPI 2 changed from LOW to HIGH\n5. CLOUD_DISCONNECT: event raised when reader is disconnected from cloud\n6. CLOUD_CONNECT: event raised when reader is connected to cloud\n7. TAG_READ: event raised when a tag is read\n8. RADIO_START: event raised when inventory operation started using START API\n9. RADIO_STOP: event raised when inventory operation stopped using STOP API"
+    },
+    {
+      "path": "components/schemas/GPIOLEDConfig.v1/properties/LEDDefaults",
+      "type": "object",
+      "description": "LED default configurations"
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest",
+      "type": "object",
+      "description": "At least one of xml, GPIO-LED, or READER-GATEWAY must be provided."
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections",
+      "type": "array",
+      "description": "List of data plane cloud connections for publishing tag read events. Send an empty array ([]) to clear all data connections. Connection names must be unique; duplicate names are rejected."
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/additionalOptions",
+      "type": "object",
+      "description": "Per-connection data delivery options (batching, retention, data acknowledgement)."
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/additionalOptions/properties/batching",
+      "description": "Per-connection batching configuration. Set to null to use global batching settings. When provided as an object, overrides global batching for this connection only."
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/additionalOptions/properties/batching/oneOf/1/properties/maxPayloadSizePerReport",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 256000,
+      "description": "Maximum payload size per batch report in bytes (0 - 256000). -1 to disable."
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/additionalOptions/properties/batching/oneOf/1/properties/reportingInterval",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "description": "Batch reporting interval in milliseconds (0 - 86400000). -1 to disable."
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/additionalOptions/properties/retention",
+      "type": "object",
+      "description": "Per-connection event retention configuration when the connection is offline."
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/additionalOptions/properties/retention/properties/maxEventRetentionTimeInMin",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10080,
+      "description": "Maximum time in minutes to retain events when offline (0 - 10080). 0 or -1 retains events indefinitely until maxNumEvents is reached."
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/additionalOptions/properties/retention/properties/maxNumEvents",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 150000,
+      "description": "Maximum number of events to buffer when offline (0 - 150000)."
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/additionalOptions/properties/retention/properties/throttle",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Rate limit in events/sec for replaying retained events after reconnect (0 - 1000). 0 means no throttling."
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/additionalOptions/properties/dataAck",
+      "type": "object",
+      "description": "Data acknowledgement configuration. When enabled, the reader waits for an ACK from the cloud before marking events as delivered. Supported on MQTT-based connections only."
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/additionalOptions/properties/dataAck/properties/enable",
+      "type": "boolean",
+      "description": "Enable data acknowledgement for this connection."
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/additionalOptions/properties/dataAck/properties/responseTopic",
+      "type": "string",
+      "description": "MQTT topic on which the cloud sends acknowledgement messages back to the reader."
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/additionalOptions/properties/dataAck/properties/correlationFieldName",
+      "type": "string",
+      "description": "Name of the field in the event payload used to correlate ACK responses. Defaults to \"correlationId\"."
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/options/properties/endpoint/properties/hostName",
+      "type": "string",
+      "description": "Hostname or IP address of the MQTT broker or cloud endpoint."
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/options/properties/endpoint/properties/port",
+      "type": "number",
+      "description": "TCP port number of the MQTT broker or cloud endpoint."
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/options/properties/endpoint/properties/protocol",
+      "type": "string",
+      "description": "Transport protocol. Common values: tcp, ssl, ws (WebSocket), wss (WebSocket Secure)."
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/batching",
+      "description": "Global batching configuration applied across all data endpoints. Can be a single object (applied to all endpoints) or an array of objects (one per endpoint, array length must match number of data endpoint connections)."
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/batching/oneOf/0/properties/maxPayloadSizePerReport",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 256000,
+      "description": "Maximum payload size in bytes (0 - 256000). -1 to disable."
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/batching/oneOf/0/properties/reportingInterval",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "description": "Report interval in milliseconds (0 - 86400000). -1 to disable."
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/batching/oneOf/1/items/properties/maxPayloadSizePerReport",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 256000
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/batching/oneOf/1/items/properties/reportingInterval",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/retention",
+      "description": "Global retention configuration for data events on connection loss. Can be a single object (applied to all endpoints) or an array of objects (one per endpoint, array length must match number of data endpoint connections)."
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/retention/oneOf/0/properties/maxEventRetentionTimeInMin",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10080,
+      "description": "Maximum event retention time in minutes (0 - 10080). 0 or -1 retains forever."
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/retention/oneOf/0/properties/maxNumEvents",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 150000,
+      "description": "Maximum number of events to retain (0 - 150000)."
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/retention/oneOf/0/properties/throttle",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Rate in events/sec to replay retained events on reconnect (0 - 1000)."
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/retention/oneOf/1/items/properties/maxEventRetentionTimeInMin",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10080
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/retention/oneOf/1/items/properties/maxNumEvents",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 150000
+    },
+    {
+      "path": "components/schemas/SetConfigMqttRequest/properties/READER-GATEWAY/properties/retention/oneOf/1/items/properties/throttle",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    {
+      "path": "components/schemas/SetConfigMqttResponse",
+      "type": "string",
+      "description": "Returns an empty string on success."
+    }
+  ],
+  "MQTT documentation": [
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/GPIO-LED/properties/LEDDefaults",
+      "type": "object",
+      "description": "LED default configurations"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/GPIO-LED/properties/GPI_1_H/items/anyOf/0/properties/conditions",
+      "description": "Predefined conditions to trigger GPO or LED actions\n\nDefault \"and\" operator is used when array of conditions is provided.\n\noperator \"and\": Action is performed only when all the conditions provided is true.\noperator \"or\": Action is performed only when one of the conditions provided is true."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/GPIO-LED/properties/GPI_1_H/items/anyOf/1/properties/led",
+      "type": "number",
+      "enum": [
+        1,
+        2,
+        3
+      ],
+      "description": "LED number"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/GPIO-LED/properties/GPI_1_H/items/anyOf/1/properties/color",
+      "type": "string",
+      "enum": [
+        "RED",
+        "AMBER",
+        "GREEN"
+      ],
+      "description": "Desired LED color"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/GPIO-LED/properties/GPI_1_H/items/anyOf/1/properties/postActionColor",
+      "type": "string",
+      "enum": [
+        "GREEN",
+        "RED",
+        "AMBER",
+        false
+      ],
+      "description": "Desired LED color after action expired"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/GPIO-LED/properties/GPI_1_H/items/anyOf/1/properties/conditions",
+      "$ref": "#/components/schemas/actionConditions.v1"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections",
+      "type": "array",
+      "description": "List of data plane cloud connections for publishing tag read events. Send an empty array ([]) to clear all data connections. Connection names must be unique; duplicate names are rejected."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/additionalOptions",
+      "type": "object",
+      "description": "Per-connection data delivery options (batching, retention, data acknowledgement)."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/additionalOptions/properties/batching",
+      "description": "Per-connection batching configuration. Set to null to use global batching settings. When provided as an object, overrides global batching for this connection only."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/additionalOptions/properties/batching/oneOf/1/properties/maxPayloadSizePerReport",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 256000,
+      "description": "Maximum payload size per batch report in bytes (0 - 256000). -1 to disable."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/additionalOptions/properties/batching/oneOf/1/properties/reportingInterval",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "description": "Batch reporting interval in milliseconds (0 - 86400000). -1 to disable."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/additionalOptions/properties/retention",
+      "type": "object",
+      "description": "Per-connection event retention configuration when the connection is offline."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/additionalOptions/properties/retention/properties/maxEventRetentionTimeInMin",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10080,
+      "description": "Maximum time in minutes to retain events when offline (0 - 10080). 0 or -1 retains events indefinitely until maxNumEvents is reached."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/additionalOptions/properties/retention/properties/maxNumEvents",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 150000,
+      "description": "Maximum number of events to buffer when offline (0 - 150000)."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/additionalOptions/properties/retention/properties/throttle",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Rate limit in events/sec for replaying retained events after reconnect (0 - 1000). 0 means no throttling."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/additionalOptions/properties/dataAck",
+      "type": "object",
+      "description": "Data acknowledgement configuration. When enabled, the reader waits for an ACK from the cloud before marking events as delivered. Supported on MQTT-based connections only."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/additionalOptions/properties/dataAck/properties/enable",
+      "type": "boolean",
+      "description": "Enable data acknowledgement for this connection."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/additionalOptions/properties/dataAck/properties/responseTopic",
+      "type": "string",
+      "description": "MQTT topic on which the cloud sends acknowledgement messages back to the reader."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/additionalOptions/properties/dataAck/properties/correlationFieldName",
+      "type": "string",
+      "description": "Name of the field in the event payload used to correlate ACK responses. Defaults to \"correlationId\"."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/options/properties/endpoint/properties/hostName",
+      "type": "string",
+      "description": "Hostname or IP address of the MQTT broker or cloud endpoint."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/options/properties/endpoint/properties/port",
+      "type": "number",
+      "description": "TCP port number of the MQTT broker or cloud endpoint."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/endpointConfig/properties/data/properties/event/properties/connections/items/properties/options/properties/endpoint/properties/protocol",
+      "type": "string",
+      "description": "Transport protocol. Common values: tcp, ssl, ws (WebSocket), wss (WebSocket Secure)."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/batching",
+      "description": "Global batching configuration applied across all data endpoints. Can be a single object (applied to all endpoints) or an array of objects (one per endpoint, array length must match number of data endpoint connections)."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/batching/oneOf/0/properties/maxPayloadSizePerReport",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 256000,
+      "description": "Maximum payload size in bytes (0 - 256000). -1 to disable."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/batching/oneOf/0/properties/reportingInterval",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "description": "Report interval in milliseconds (0 - 86400000). -1 to disable."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/batching/oneOf/1/items/properties/maxPayloadSizePerReport",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 256000
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/batching/oneOf/1/items/properties/reportingInterval",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/retention",
+      "description": "Global retention configuration for data events on connection loss. Can be a single object (applied to all endpoints) or an array of objects (one per endpoint, array length must match number of data endpoint connections)."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/retention/oneOf/0/properties/maxEventRetentionTimeInMin",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10080,
+      "description": "Maximum event retention time in minutes (0 - 10080). 0 or -1 retains forever."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/retention/oneOf/0/properties/maxNumEvents",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 150000,
+      "description": "Maximum number of events to retain (0 - 150000)."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/retention/oneOf/0/properties/throttle",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Rate in events/sec to replay retained events on reconnect (0 - 1000)."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/retention/oneOf/1/items/properties/maxEventRetentionTimeInMin",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10080
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/retention/oneOf/1/items/properties/maxNumEvents",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 150000
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/retention/oneOf/1/items/properties/throttle",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/errors",
+      "type": "object",
+      "description": "Asynchronous Management Errors"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/errors/properties/cpu",
+      "type": "object",
+      "required": [
+        "threshold"
+      ],
+      "description": "CPU Usage Error Alerts"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/errors/properties/cpu/properties/threshold",
+      "type": "number",
+      "minimum": 1,
+      "maximum": 99,
+      "default": 90,
+      "description": "Error CPU usage limit"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/errors/properties/cpu/properties/reportIntervalInSec",
+      "type": "number",
+      "minimum": 1,
+      "default": 1800,
+      "description": "Error Report Interval in seconds."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/errors/properties/flash",
+      "type": "object",
+      "required": [
+        "threshold"
+      ],
+      "description": "Flash Usage Error Alerts"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/errors/properties/flash/properties/threshold",
+      "type": "number",
+      "minimum": 1,
+      "maximum": 99,
+      "default": 90,
+      "description": "Error FLASH usage limit"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/errors/properties/flash/properties/reportIntervalInSec",
+      "type": "number",
+      "minimum": 1,
+      "default": 1800,
+      "description": "Error Report Interval in seconds."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/errors/properties/ram",
+      "type": "object",
+      "required": [
+        "threshold"
+      ],
+      "description": "RAM Usage Error Alerts"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/errors/properties/ram/properties/threshold",
+      "type": "number",
+      "minimum": 1,
+      "maximum": 99,
+      "default": 90,
+      "description": "Error RAM usage limit"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/errors/properties/ram/properties/reportIntervalInSec",
+      "type": "number",
+      "minimum": 1,
+      "default": 1800,
+      "description": "Error Report Interval in seconds."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/errors/properties/radio_control",
+      "type": "boolean",
+      "default": true,
+      "description": "Radio Control Error Alerts"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/errors/properties/ntp",
+      "type": "boolean",
+      "description": "Report NTP synchronization errors."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/errors/properties/userApp",
+      "type": "object",
+      "required": [
+        "threshold"
+      ],
+      "description": "User application heartbeat timeout reporting."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/errors/properties/userApp/properties/threshold",
+      "type": "number",
+      "description": "Time without an application heartbeat, in seconds."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/errors/properties/userApp/properties/reportIntervalInSec",
+      "type": "number",
+      "description": "Repeat-report interval in seconds."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/warnings",
+      "type": "object",
+      "description": "Asynchronous Management Warnings"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/warnings/properties/cpu",
+      "type": "object",
+      "required": [
+        "threshold"
+      ],
+      "description": "CPU Usage Warning Alerts"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/warnings/properties/cpu/properties/threshold",
+      "type": "number",
+      "minimum": 1,
+      "maximum": 99,
+      "default": 80,
+      "description": "Warning CPU usage limit"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/warnings/properties/cpu/properties/reportIntervalInSec",
+      "type": "number",
+      "minimum": 1,
+      "default": 1800,
+      "description": "Warning Report Interval in seconds."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/warnings/properties/flash",
+      "type": "object",
+      "required": [
+        "threshold"
+      ],
+      "description": "Flash Usage Warning Alerts"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/warnings/properties/flash/properties/threshold",
+      "type": "number",
+      "minimum": 1,
+      "maximum": 99,
+      "default": 80,
+      "description": "Warning FLASH usage limit"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/warnings/properties/flash/properties/reportIntervalInSec",
+      "type": "number",
+      "minimum": 1,
+      "default": 1800,
+      "description": "Warning Report Interval in seconds."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/warnings/properties/ram",
+      "type": "object",
+      "required": [
+        "threshold"
+      ],
+      "description": "RAM Usage Warning Alerts"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/warnings/properties/ram/properties/threshold",
+      "type": "number",
+      "minimum": 1,
+      "maximum": 99,
+      "default": 90,
+      "description": "Warning RAM usage limit"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/warnings/properties/ram/properties/reportIntervalInSec",
+      "type": "number",
+      "minimum": 1,
+      "default": 1800,
+      "description": "Warning Report Interval in seconds."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/warnings/properties/ntp",
+      "description": "NTP Warning Alert"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/warnings/properties/ntp/oneOf/0/properties/threshold",
+      "type": "number",
+      "description": "NTP offset threshold"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/warnings/properties/ntp/oneOf/0/properties/reportIntervalInSec",
+      "type": "number",
+      "description": "Warning Report Interval in seconds."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/warnings/properties/temperature",
+      "type": "object",
+      "required": [
+        "ambient",
+        "pa"
+      ],
+      "description": "Reader temperature warning limits"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/warnings/properties/temperature/properties/ambient",
+      "type": "number",
+      "default": 75,
+      "description": "Ambient temperature limit"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/warnings/properties/temperature/properties/pa",
+      "type": "number",
+      "default": 105,
+      "description": "PA temperature limit"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/warnings/properties/radio_control",
+      "type": "boolean",
+      "default": true,
+      "description": "Radio Control warnings"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/heartbeat",
+      "type": "object",
+      "required": [
+        "fields",
+        "interval"
+      ],
+      "description": "Asynchronous Heartbeat Events"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/heartbeat/properties/fields",
+      "type": "object",
+      "description": "Heartbeat configuration object. Each section array selects statistics published in the corresponding event data section."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/heartbeat/properties/fields/properties/radio_control",
+      "type": "array",
+      "description": "Selectors for the data.radio_control heartbeat section. STATUS is always reported."
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/heartbeat/properties/interval",
+      "type": "number",
+      "default": 60,
+      "description": "heartbeat report interval in seconds"
+    },
+    {
+      "path": "paths//set_config/post/requestBody/content/application/json/schema/properties/payload/properties/READER-GATEWAY/properties/managementEventConfig/properties/gpoEvents",
+      "type": "boolean",
+      "description": "Publish GPO transition events."
+    }
+  ]
+}

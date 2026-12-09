@@ -1,0 +1,72 @@
+--- Approved Schemas/openapi_md.json (before ASC-12)
++++ Approved Schemas/openapi_md.json (ASC-12 MQTT approved)
+@@ -26079,7 +26079,7 @@
+                     "userapp"
+                 ],
+                 "summary": "Set Req Usr App",
+-                "description": "## 1. Description\n\nThe `set_reqToUserapp` command sends a request to a running user application.\n\nOptional payload fields:\n\n- `command` — object the application accepts\n- `userapp` — same installed name in the JSON body. Not required for local REST. Required by the MQTT API because it has no path parameter.\n\n## 2. Command Details\n\n| Property | Value |\n|---|---|\n| MQTT Command | `set_reqToUserapp` |\n| Pattern Name | User Application Request |\n| REST Endpoint | `PUT /cloud/apps/{appname}/pass-through` |\n| Communication Type | Bidirectional (Cloud to Device, Device to Cloud) |\n| Applies To | FXR readers |\n| Content-Type | `application/json` |\n| Required Payload Fields | `userapp` |\n\n## 3. Before You Begin\n\nConfirm the application is running. Use the JSON field names below.\n\n| Field | What to set |\n|---|---|\n| `userapp` | Installed name from `get_userapps`. Required in the MQTT payload. |\n| `command` | Optional. Object the application accepts, for example `command.message`. |\n",
++                "description": "## 1. Description\n\nThe `set_reqToUserapp` command sends a request to a running user application.\n\nRequired payload fields:\n\n- `command` — string or application-defined JSON object forwarded to the application\n- `userapp` — installed application name, required in this MQTT payload.\n\n## 2. Command Details\n\n| Property | Value |\n|---|---|\n| MQTT Command | `set_reqToUserapp` |\n| Pattern Name | User Application Request |\n| REST Endpoint | `PUT /cloud/apps/{appname}/pass-through` |\n| Communication Type | Bidirectional (Cloud to Device, Device to Cloud) |\n| Applies To | FXR readers |\n| Content-Type | `application/json` |\n| Required Payload Fields | `userapp`, `command` |\n\n## 3. Before You Begin\n\nConfirm the application is running. Use the JSON field names below.\n\n| Field | What to set |\n|---|---|\n| `userapp` | Installed name from `get_userapps`. Required in the MQTT payload. |\n| `command` | Required. String or application-defined JSON object, for example `\"PING\"` or `{\"message\":\"PING\"}`. |\n",
+                 "requestBody": {
+                     "required": true,
+                     "content": {
+@@ -26103,19 +26103,20 @@
+                                     "payload": {
+                                         "type": "object",
+                                         "required": [
+-                                            "userapp"
++                                            "userapp",
++                                            "command"
+                                         ],
+                                         "properties": {
+                                             "command": {
+-                                                "type": "object",
+-                                                "description": "Command payload forwarded as-is to the user application. Structure is application-defined.",
+-                                                "properties": {
+-                                                    "message": {
+-                                                        "type": "string",
+-                                                        "description": "Message to send to the user application.",
+-                                                        "example": "Hello World!!!"
++                                                "description": "Required command forwarded to the user application. Accepts a string or an application-defined JSON object. The application defines the command content.",
++                                                "oneOf": [
++                                                    {
++                                                        "type": "string"
++                                                    },
++                                                    {
++                                                        "type": "object"
+                                                     }
+-                                                }
++                                                ]
+                                             },
+                                             "userapp": {
+                                                 "type": "string",
+@@ -26170,6 +26171,30 @@
+                                             "userapp": "mylogger",
+                                             "command": {
+                                                 "message": "reload"
++                                            }
++                                        }
++                                    }
++                                },
++                                "string_command": {
++                                    "summary": "Plain-text command to a user application",
++                                    "value": {
++                                        "command": "set_reqToUserapp",
++                                        "command_id": "app-text-101",
++                                        "payload": {
++                                            "userapp": "mylogger",
++                                            "command": "PING"
++                                        }
++                                    }
++                                },
++                                "object_command": {
++                                    "summary": "Application-defined JSON command",
++                                    "value": {
++                                        "command": "set_reqToUserapp",
++                                        "command_id": "app-object-102",
++                                        "payload": {
++                                            "userapp": "mylogger",
++                                            "command": {
++                                                "message": "PING"
+                                             }
+                                         }
+                                     }

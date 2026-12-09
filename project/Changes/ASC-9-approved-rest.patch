@@ -1,0 +1,19 @@
+--- Documentation Team Updates/FXR_rest_api.yaml
++++ Approved Schemas/FXR_rest_api.yaml
+@@ -1427,6 +1427,7 @@
+       operationId: getSupportedstandardlist
+       parameters:
+       - name: region
++        required: true
+         in: query
+         description: Country/region name for which to retrieve supported standards. Valid values can be retrieved from GET /cloud/supportedRegionList.
+         schema:
+@@ -12473,6 +12474,8 @@
+             description: Supported country/region name.
+     GetSupportedstandardlistResponse:
+       type: object
++      required:
++      - SupportedStandards
+       properties:
+         SupportedStandards:
+           type: array

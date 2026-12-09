@@ -1,0 +1,1408 @@
+{
+  "Developer": {
+    "file": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Developer Updates\\openAPISpec 16.yaml",
+    "sha256": "51916258a365f4f2885230b31736df1b8ac157f028e1b6ab63037a9b9d5160be",
+    "eth_security": {
+      "type": "object",
+      "description": "FXR Ethernet security configuration (uses singular `certificate` and `802_1XEAP`).",
+      "properties": {
+        "securityType": {
+          "type": "string",
+          "description": "Security protocol in use.",
+          "enum": [
+            "802_1XEAP"
+          ],
+          "example": "802_1XEAP"
+        },
+        "authentication": {
+          "type": "string",
+          "description": "EAP authentication method (TLS, TTLS, PEAP).",
+          "example": "TLS"
+        },
+        "innerAuthentication": {
+          "type": "string",
+          "description": "Inner EAP authentication method (for TTLS/PEAP with TLS or MSCHAPv2).",
+          "example": "MSCHAPV2"
+        },
+        "username": {
+          "type": "string",
+          "description": "Username for TTLS/PEAP with MSCHAPv2.",
+          "example": "john.doe"
+        },
+        "password": {
+          "type": "string",
+          "description": "Password for TTLS/PEAP with MSCHAPv2.",
+          "example": "secret"
+        },
+        "certificate": {
+          "type": "string",
+          "description": "Client certificate name used for TLS-based authentication.",
+          "example": "my-client-cert"
+        }
+      }
+    },
+    "wifi_security": {
+      "type": "object",
+      "description": "WiFi security configuration (present only when security is enabled).",
+      "properties": {
+        "securityType": {
+          "type": "string",
+          "description": "Security protocol in use.",
+          "enum": [
+            "WPA2Personal",
+            "WPA2Enterprise",
+            "WPA3Personal",
+            "WPA3Enterprise"
+          ],
+          "example": "WPA2Personal"
+        },
+        "WPA2Personal": {
+          "type": "object",
+          "description": "WPA2 Personal (PSK) configuration.",
+          "properties": {
+            "password": {
+              "type": "string",
+              "description": "Pre-shared key / passphrase."
+            }
+          }
+        },
+        "WPA3Personal": {
+          "type": "object",
+          "description": "WPA3 Personal (SAE) configuration.",
+          "properties": {
+            "password": {
+              "type": "string",
+              "description": "Pre-shared key / passphrase."
+            }
+          }
+        },
+        "WPA2Enterprise": {
+          "$ref": "#/components/schemas/FXR_WifiEnterpriseSecurity"
+        },
+        "WPA3Enterprise": {
+          "$ref": "#/components/schemas/FXR_WifiEnterpriseSecurity"
+        }
+      }
+    },
+    "accesspoint_status_declared": true,
+    "interface_Status_declared": true,
+    "ipv6_prefix": {
+      "type": "string",
+      "description": "IPv6 prefix for the assigned address.",
+      "example": "64"
+    },
+    "examples": [
+      {
+        "name": "fx_get_network_legacy_flat",
+        "valid": true,
+        "FXR_branch_valid": null,
+        "errors": [],
+        "top_keys": [
+          "dhcp",
+          "dnsAddress",
+          "gatewayAddress",
+          "hostName",
+          "ipAddress",
+          "subnetMask",
+          "macAddress"
+        ],
+        "samples": []
+      },
+      {
+        "name": "fx_get_network_eth0",
+        "valid": true,
+        "FXR_branch_valid": null,
+        "errors": [],
+        "top_keys": [
+          "hostName",
+          "networkInterface"
+        ],
+        "samples": [
+          {
+            "path": "/networkInterface/eth0/Status",
+            "value": "connected"
+          },
+          {
+            "path": "/networkInterface/eth0/security/certificates",
+            "value": "my-client-cert"
+          }
+        ]
+      },
+      {
+        "name": "fx_get_network_mlan0",
+        "valid": true,
+        "FXR_branch_valid": null,
+        "errors": [],
+        "top_keys": [
+          "hostName",
+          "networkInterface"
+        ],
+        "samples": [
+          {
+            "path": "/networkInterface/mlan0/Status",
+            "value": "connected"
+          },
+          {
+            "path": "/networkInterface/mlan0/accesspoint/status",
+            "value": "connected"
+          }
+        ]
+      },
+      {
+        "name": "fx_get_network_all_explicit",
+        "valid": true,
+        "FXR_branch_valid": null,
+        "errors": [],
+        "top_keys": [
+          "hostName",
+          "networkInterface"
+        ],
+        "samples": [
+          {
+            "path": "/networkInterface/eth0/Status",
+            "value": "connected"
+          },
+          {
+            "path": "/networkInterface/mlan0/Status",
+            "value": "connected"
+          },
+          {
+            "path": "/networkInterface/mlan0/accesspoint/status",
+            "value": "connected"
+          }
+        ]
+      },
+      {
+        "name": "fxr_get_network_all",
+        "valid": true,
+        "FXR_branch_valid": true,
+        "errors": [],
+        "top_keys": [
+          "hostName",
+          "networkInterface"
+        ],
+        "samples": [
+          {
+            "path": "/networkInterface/eth0/IPV6/prefix",
+            "value": "64"
+          },
+          {
+            "path": "/networkInterface/eth0/Status",
+            "value": "connected"
+          },
+          {
+            "path": "/networkInterface/mlan0/IPV6/prefix",
+            "value": "64"
+          },
+          {
+            "path": "/networkInterface/mlan0/Status",
+            "value": "connected"
+          },
+          {
+            "path": "/networkInterface/mlan0/accesspoint/status",
+            "value": "connected"
+          },
+          {
+            "path": "/networkInterface/bnep0/Status",
+            "value": "active"
+          },
+          {
+            "path": "/networkInterface/bnep0/dhcpEndAddress",
+            "value": "192.168.0.10"
+          },
+          {
+            "path": "/networkInterface/bnep0/dhcpStartAddress",
+            "value": "192.168.0.2"
+          },
+          {
+            "path": "/networkInterface/wan0/Status",
+            "value": "online"
+          },
+          {
+            "path": "/networkInterface/uap0/Status",
+            "value": "active"
+          }
+        ]
+      },
+      {
+        "name": "fxr_get_network_eth0",
+        "valid": true,
+        "FXR_branch_valid": true,
+        "errors": [],
+        "top_keys": [
+          "hostName",
+          "networkInterface"
+        ],
+        "samples": [
+          {
+            "path": "/networkInterface/eth0/IPV6/prefix",
+            "value": "64"
+          },
+          {
+            "path": "/networkInterface/eth0/Status",
+            "value": "connected"
+          }
+        ]
+      },
+      {
+        "name": "fxr_get_network_mlan0",
+        "valid": true,
+        "FXR_branch_valid": true,
+        "errors": [],
+        "top_keys": [
+          "hostName",
+          "networkInterface"
+        ],
+        "samples": [
+          {
+            "path": "/networkInterface/mlan0/IPV6/prefix",
+            "value": "64"
+          },
+          {
+            "path": "/networkInterface/mlan0/Status",
+            "value": "connected"
+          },
+          {
+            "path": "/networkInterface/mlan0/accesspoint/status",
+            "value": "connected"
+          }
+        ]
+      },
+      {
+        "name": "fxr_get_network_bnep0",
+        "valid": true,
+        "FXR_branch_valid": true,
+        "errors": [],
+        "top_keys": [
+          "hostName",
+          "networkInterface"
+        ],
+        "samples": [
+          {
+            "path": "/networkInterface/bnep0/Status",
+            "value": "active"
+          },
+          {
+            "path": "/networkInterface/bnep0/dhcpEndAddress",
+            "value": "192.168.0.10"
+          },
+          {
+            "path": "/networkInterface/bnep0/dhcpStartAddress",
+            "value": "192.168.0.2"
+          }
+        ]
+      },
+      {
+        "name": "fxr_get_network_wan0",
+        "valid": true,
+        "FXR_branch_valid": true,
+        "errors": [],
+        "top_keys": [
+          "hostName",
+          "networkInterface"
+        ],
+        "samples": [
+          {
+            "path": "/networkInterface/wan0/Status",
+            "value": "online"
+          }
+        ]
+      },
+      {
+        "name": "fxr_get_network_uap0",
+        "valid": true,
+        "FXR_branch_valid": true,
+        "errors": [],
+        "top_keys": [
+          "hostName",
+          "networkInterface"
+        ],
+        "samples": [
+          {
+            "path": "/networkInterface/uap0/Status",
+            "value": "active"
+          }
+        ]
+      },
+      {
+        "name": "fxr_get_network_blescan",
+        "valid": true,
+        "FXR_branch_valid": true,
+        "errors": [],
+        "top_keys": [
+          "hostName",
+          "networkInterface"
+        ],
+        "samples": []
+      }
+    ],
+    "response_keys": [
+      "200"
+    ],
+    "numeric_prefix_accepted_by_FXR_schema": false,
+    "numeric_prefix_accepted_by_whole_response_union": false,
+    "numeric_prefix_matching_whole_union_branches": [],
+    "response_union": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/GetNetworkResponseFXLegacyFlat"
+        },
+        {
+          "$ref": "#/components/schemas/GetNetworkResponseFXStructured"
+        },
+        {
+          "$ref": "#/components/schemas/GetNetworkResponseFXR"
+        }
+      ]
+    },
+    "flat_wifi_report_shape_accepted": true,
+    "description": "MQTT API :- `get_network`\nRetrieves reader network information including IP address, subnet mask, gateway, and DNS.\n\n### Device-Specific Behavior\n\n#### 1. FX Readers\n* **No body (`{}`):** Returns a **legacy flat payload** containing the primary interface's IPv4 and MAC settings at the root level.\n* **Explicit interface:** Supply `{\"interface\": \"<name>\"}` with one of `eth0`, `mlan0` or `all`.\n\n#### 2. FXR Readers\n* **No body (`{}`) or `{\"interface\": \"all\"}`:** Returns the **structured payload** across all interfaces (`eth0`, `mlan0`, `bnep0`, `wan0`, `uap0`, and `blescan`).\n* **Explicit interface:** Supply `{\"interface\": \"<name>\"}` with one of `eth0`, `mlan0`, `bnep0`, `wan0`, `uap0`, or `all`.",
+    "requestBody": {
+      "required": false,
+      "content": {
+        "application/json": {
+          "schema": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GetNetworkRequestFX"
+              },
+              {
+                "$ref": "#/components/schemas/GetNetworkRequestFXR"
+              }
+            ]
+          },
+          "examples": {
+            "fx_fxr_get_network_implicit_all": {
+              "summary": "[FX / FXR] No body (FX: Legacy Flat | FXR: All Interfaces)",
+              "description": "On FX, omitting the body (or sending `{}`) returns the legacy flat payload. On FXR, it returns all interfaces in the structured format.",
+              "value": {}
+            },
+            "fx_fxr_get_network_eth0": {
+              "summary": "[FX / FXR] Ethernet (eth0)",
+              "description": "Supported on both FX and FXR. Returns structured `eth0` details.",
+              "value": {
+                "interface": "eth0"
+              }
+            },
+            "fx_fxr_get_network_mlan0": {
+              "summary": "[FX / FXR] WiFi station (mlan0)",
+              "description": "Supported on both FX and FXR. Returns structured `mlan0` details.",
+              "value": {
+                "interface": "mlan0"
+              }
+            },
+            "fx_fxr_get_network_all_explicit": {
+              "summary": "[FX / FXR] All interfaces (explicit)",
+              "description": "Supported on both FX and FXR. Returns structured payload for all supported interfaces.",
+              "value": {
+                "interface": "all"
+              }
+            },
+            "fxr_get_network_bnep0": {
+              "summary": "[FXR Only] Bluetooth PAN (bnep0)",
+              "description": "Supported on FXR only. Queries the Bluetooth PAN interface.",
+              "value": {
+                "interface": "bnep0"
+              }
+            },
+            "fxr_get_network_wan0": {
+              "summary": "[FXR Only] WAN / cellular (wan0)",
+              "description": "Supported on FXR only. Queries the cellular WAN interface.",
+              "value": {
+                "interface": "wan0"
+              }
+            },
+            "fxr_get_network_uap0": {
+              "summary": "[FXR Only] WiFi Hotspot (uap0)",
+              "description": "Supported on FXR only. Queries the WiFi Hotspot interface.",
+              "value": {
+                "interface": "uap0"
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "GetNetworkResponseFXR": {
+        "title": "FXR Response \u2014 Structured Network Interface Payload",
+        "description": "Returned by FXR readers for both implicit (`{}`) and explicit interface queries.",
+        "type": "object",
+        "properties": {
+          "hostName": {
+            "type": "string",
+            "example": "FXR90C5F1AB"
+          },
+          "networkInterface": {
+            "type": "object",
+            "description": "Map of FXR network interface names to their configuration and status.",
+            "properties": {
+              "blescan": {
+                "$ref": "#/components/schemas/FXR_BleScanInterface"
+              },
+              "eth0": {
+                "$ref": "#/components/schemas/FXR_Eth0Interface"
+              },
+              "mlan0": {
+                "$ref": "#/components/schemas/FXR_Mlan0Interface"
+              },
+              "bnep0": {
+                "$ref": "#/components/schemas/FXR_Bnep0Interface"
+              },
+              "wan0": {
+                "$ref": "#/components/schemas/FXR_Wan0Interface"
+              },
+              "uap0": {
+                "$ref": "#/components/schemas/FXR_Uap0Interface"
+              }
+            }
+          }
+        }
+      },
+      "FXR_Eth0Interface": {
+        "type": "object",
+        "description": "FXR Ethernet interface (`eth0`).",
+        "properties": {
+          "IPV4": {
+            "$ref": "#/components/schemas/IPV4Config"
+          },
+          "IPV6": {
+            "$ref": "#/components/schemas/FXR_IPV6Config"
+          },
+          "security": {
+            "type": "object",
+            "description": "FXR Ethernet security configuration (uses singular `certificate` and `802_1XEAP`).",
+            "properties": {
+              "securityType": {
+                "type": "string",
+                "description": "Security protocol in use.",
+                "enum": [
+                  "802_1XEAP"
+                ],
+                "example": "802_1XEAP"
+              },
+              "authentication": {
+                "type": "string",
+                "description": "EAP authentication method (TLS, TTLS, PEAP).",
+                "example": "TLS"
+              },
+              "innerAuthentication": {
+                "type": "string",
+                "description": "Inner EAP authentication method (for TTLS/PEAP with TLS or MSCHAPv2).",
+                "example": "MSCHAPV2"
+              },
+              "username": {
+                "type": "string",
+                "description": "Username for TTLS/PEAP with MSCHAPv2.",
+                "example": "john.doe"
+              },
+              "password": {
+                "type": "string",
+                "description": "Password for TTLS/PEAP with MSCHAPv2.",
+                "example": "secret"
+              },
+              "certificate": {
+                "type": "string",
+                "description": "Client certificate name used for TLS-based authentication.",
+                "example": "my-client-cert"
+              }
+            }
+          },
+          "Status": {
+            "type": "string",
+            "description": "Connection status.",
+            "example": "connected"
+          },
+          "isEnabled": {
+            "type": "boolean",
+            "description": "Whether the interface is enabled.",
+            "example": true
+          },
+          "macAddress": {
+            "type": "string",
+            "description": "MAC address of the interface.",
+            "example": "C8:1C:FE:C5:F1:AB"
+          }
+        }
+      },
+      "FXR_Mlan0Interface": {
+        "type": "object",
+        "description": "FXR WiFi station interface (`mlan0`).",
+        "properties": {
+          "IPV4": {
+            "$ref": "#/components/schemas/IPV4Config"
+          },
+          "IPV6": {
+            "$ref": "#/components/schemas/FXR_IPV6Config"
+          },
+          "accesspoint": {
+            "type": "object",
+            "description": "Connected WiFi access point details on FXR.",
+            "properties": {
+              "essid": {
+                "type": "string",
+                "description": "SSID of the connected access point.",
+                "example": "GLaDOS"
+              },
+              "autoConn": {
+                "type": "boolean",
+                "description": "Whether auto-connect is enabled for this access point.",
+                "example": false
+              },
+              "status": {
+                "type": "string",
+                "description": "Connection status.",
+                "example": "connected"
+              },
+              "security": {
+                "type": "object",
+                "description": "WiFi security configuration (present only when security is enabled).",
+                "properties": {
+                  "securityType": {
+                    "type": "string",
+                    "description": "Security protocol in use.",
+                    "enum": [
+                      "WPA2Personal",
+                      "WPA2Enterprise",
+                      "WPA3Personal",
+                      "WPA3Enterprise"
+                    ],
+                    "example": "WPA2Personal"
+                  },
+                  "WPA2Personal": {
+                    "type": "object",
+                    "description": "WPA2 Personal (PSK) configuration.",
+                    "properties": {
+                      "password": {
+                        "type": "string",
+                        "description": "Pre-shared key / passphrase."
+                      }
+                    }
+                  },
+                  "WPA3Personal": {
+                    "type": "object",
+                    "description": "WPA3 Personal (SAE) configuration.",
+                    "properties": {
+                      "password": {
+                        "type": "string",
+                        "description": "Pre-shared key / passphrase."
+                      }
+                    }
+                  },
+                  "WPA2Enterprise": {
+                    "$ref": "#/components/schemas/FXR_WifiEnterpriseSecurity"
+                  },
+                  "WPA3Enterprise": {
+                    "$ref": "#/components/schemas/FXR_WifiEnterpriseSecurity"
+                  }
+                }
+              }
+            }
+          },
+          "Status": {
+            "type": "string",
+            "description": "Connection status of the WiFi station interface.",
+            "example": "connected"
+          },
+          "isEnabled": {
+            "type": "boolean",
+            "description": "Whether the WiFi station interface is enabled.",
+            "example": true
+          },
+          "macAddress": {
+            "type": "string",
+            "description": "MAC address of the WiFi interface.",
+            "example": "48:A4:93:BF:A9:50"
+          }
+        }
+      },
+      "FXR_WifiEnterpriseSecurity": {
+        "type": "object",
+        "description": "WPA2/WPA3 Enterprise EAP configuration on FXR.",
+        "properties": {
+          "authentication": {
+            "type": "string",
+            "description": "EAP authentication method (TLS, TTLS, PEAP).",
+            "example": "TLS"
+          },
+          "innerAuthentication": {
+            "type": "string",
+            "description": "Inner EAP authentication method (for TTLS/PEAP with TLS or MSCHAPv2).",
+            "example": "MSCHAPV2"
+          },
+          "username": {
+            "type": "string",
+            "description": "Username for TTLS/PEAP with MSCHAPv2."
+          },
+          "password": {
+            "type": "string",
+            "description": "Password for TTLS/PEAP with MSCHAPv2."
+          },
+          "certificate": {
+            "type": "string",
+            "description": "Client certificate name for TLS-based methods."
+          }
+        }
+      },
+      "FXR_IPV6Config": {
+        "type": "object",
+        "description": "FXR IPv6 configuration (includes `prefix`).",
+        "properties": {
+          "dhcp": {
+            "type": "boolean",
+            "description": "Whether DHCP is enabled for IPv6 on this interface.",
+            "example": true
+          },
+          "ipAddress": {
+            "type": "string",
+            "description": "IPv6 address assigned to this interface.",
+            "example": "fd6c:10:233:45:eab:f51f:957e:f729"
+          },
+          "gatewayAddress": {
+            "type": "string",
+            "description": "IPv6 gateway address for this interface.",
+            "example": "fe80::f6ee:31ff:fe0c:5a1f"
+          },
+          "prefix": {
+            "type": "string",
+            "description": "IPv6 prefix for the assigned address.",
+            "example": "64"
+          },
+          "dnsAddress": {
+            "type": "string",
+            "description": "IPv6 DNS server address for this interface.",
+            "example": "fd6c:10:233:1::201"
+          },
+          "domainName": {
+            "type": "string",
+            "description": "Domain name associated with this interface.",
+            "example": "zlab.com"
+          }
+        }
+      },
+      "FXR_Bnep0Interface": {
+        "type": "object",
+        "description": "FXR Bluetooth PAN interface (`bnep0`).",
+        "properties": {
+          "ipAddress": {
+            "type": "string",
+            "description": "IP address assigned to the Bluetooth PAN interface."
+          },
+          "subnetMask": {
+            "type": "string",
+            "description": "Subnet mask for the Bluetooth PAN interface."
+          },
+          "dhcpStartAddress": {
+            "type": "string",
+            "description": "Start of the DHCP address range served to connected Bluetooth clients."
+          },
+          "dhcpEndAddress": {
+            "type": "string",
+            "description": "End of the DHCP address range served to connected Bluetooth clients."
+          },
+          "deviceDiscoverableName": {
+            "type": "string",
+            "description": "Bluetooth device name broadcast during discovery."
+          },
+          "isDiscoverable": {
+            "type": "boolean",
+            "description": "Whether the device is visible to other Bluetooth devices."
+          },
+          "isPairable": {
+            "type": "boolean",
+            "description": "Whether the device accepts new Bluetooth pairing requests."
+          },
+          "passKey": {
+            "type": "string",
+            "description": "PIN/passkey required for Bluetooth pairing (when usePassKey is true)."
+          },
+          "usePassKey": {
+            "type": "boolean",
+            "description": "Whether a passkey is required for Bluetooth pairing."
+          },
+          "Status": {
+            "type": "string",
+            "description": "Current status of the Bluetooth PAN interface (e.g. active, inactive)."
+          },
+          "isEnabled": {
+            "type": "boolean",
+            "description": "Whether the Bluetooth PAN interface is enabled."
+          },
+          "macAddress": {
+            "type": "string",
+            "description": "MAC address of the Bluetooth interface."
+          }
+        }
+      },
+      "GetNetworkResponseFXLegacyFlat": {
+        "title": "FX Response \u2014 Legacy Flat Payload (No interface specified)",
+        "description": "Returned by FX readers when no `interface` parameter is specified in the request body.",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "dhcp": {
+            "type": "boolean",
+            "example": true
+          },
+          "dnsAddress": {
+            "type": "string",
+            "example": "10.233.1.200"
+          },
+          "gatewayAddress": {
+            "type": "string",
+            "example": "10.233.45.2"
+          },
+          "hostName": {
+            "type": "string",
+            "example": "FX9600C5F1AB"
+          },
+          "ipAddress": {
+            "type": "string",
+            "example": "10.233.45.235"
+          },
+          "subnetMask": {
+            "type": "string",
+            "example": "255.255.255.0"
+          },
+          "macAddress": {
+            "type": "string",
+            "example": "C8:1C:FE:C5:F1:AB"
+          }
+        }
+      },
+      "GetNetworkResponseFXStructured": {
+        "title": "FX Response \u2014 Structured Payload (Explicit interface specified)",
+        "description": "Returned by FX readers when `interface` is explicitly set to `\"eth0\"`, `\"mlan0\"`, or `\"all\"`.",
+        "type": "object",
+        "required": [
+          "hostName",
+          "networkInterface"
+        ],
+        "properties": {
+          "hostName": {
+            "type": "string",
+            "example": "FX9600C5F1AB"
+          },
+          "networkInterface": {
+            "type": "object",
+            "description": "Map of FX network interfaces (`eth0` and/or `mlan0`).",
+            "properties": {
+              "eth0": {
+                "$ref": "#/components/schemas/FX_InterfaceDetails"
+              },
+              "mlan0": {
+                "$ref": "#/components/schemas/FX_InterfaceDetails"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "REST documentation": {
+    "file": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\FXR_rest_api.yaml",
+    "sha256": "a411145dfe47a8ce40c6479372ee38965ad85439296c8784171ff88a0d9d3609",
+    "eth_security": {
+      "type": "object",
+      "description": "Ethernet security configuration.",
+      "properties": {
+        "securityType": {
+          "type": "string",
+          "description": "Security protocol in use.",
+          "enum": [
+            "802_1XEAP"
+          ]
+        },
+        "authentication": {
+          "type": "string",
+          "description": "EAP authentication method (TLS, TTLS, PEAP)."
+        },
+        "innerAuthentication": {
+          "type": "string",
+          "description": "Inner EAP authentication method (for TTLS/PEAP with TLS or MSCHAPv2)."
+        },
+        "username": {
+          "type": "string",
+          "description": "Username for TTLS/PEAP with MSCHAPv2."
+        },
+        "password": {
+          "type": "string",
+          "description": "Password for TTLS/PEAP with MSCHAPv2."
+        },
+        "certificate": {
+          "type": "string",
+          "description": "Client certificate name used for TLS-based authentication."
+        }
+      }
+    },
+    "wifi_security": {
+      "type": "object",
+      "description": "WiFi security configuration (present only when security is enabled).",
+      "properties": {
+        "securityType": {
+          "type": "string",
+          "description": "Security protocol in use.",
+          "enum": [
+            "WPA2Personal",
+            "WPA2Enterprise",
+            "WPA3Personal",
+            "WPA3Enterprise"
+          ]
+        },
+        "WPA2Personal": {
+          "type": "object",
+          "description": "WPA2 Personal (PSK) configuration.",
+          "properties": {
+            "password": {
+              "type": "string",
+              "description": "Pre-shared key / passphrase."
+            }
+          }
+        },
+        "WPA3Personal": {
+          "type": "object",
+          "description": "WPA3 Personal (SAE) configuration.",
+          "properties": {
+            "password": {
+              "type": "string",
+              "description": "Pre-shared key / passphrase."
+            }
+          }
+        },
+        "WPA2Enterprise": {
+          "type": "object",
+          "description": "WPA2 Enterprise configuration.",
+          "properties": {
+            "authentication": {
+              "type": "string",
+              "description": "EAP authentication method (TLS, TTLS, PEAP)."
+            },
+            "innerAuthentication": {
+              "type": "string",
+              "description": "Inner EAP authentication method (for TTLS/PEAP with TLS or MSCHAPv2)."
+            },
+            "username": {
+              "type": "string",
+              "description": "Username for TTLS/PEAP with MSCHAPv2."
+            },
+            "password": {
+              "type": "string",
+              "description": "Password for TTLS/PEAP with MSCHAPv2."
+            },
+            "certificate": {
+              "type": "string",
+              "description": "Client certificate name for TLS-based methods."
+            }
+          }
+        },
+        "WPA3Enterprise": {
+          "type": "object",
+          "description": "WPA3 Enterprise configuration.",
+          "properties": {
+            "authentication": {
+              "type": "string",
+              "description": "EAP authentication method (TLS, TTLS, PEAP)."
+            },
+            "innerAuthentication": {
+              "type": "string",
+              "description": "Inner EAP authentication method (for TTLS/PEAP with TLS or MSCHAPv2)."
+            },
+            "username": {
+              "type": "string",
+              "description": "Username for TTLS/PEAP with MSCHAPv2."
+            },
+            "password": {
+              "type": "string",
+              "description": "Password for TTLS/PEAP with MSCHAPv2."
+            },
+            "certificate": {
+              "type": "string",
+              "description": "Client certificate name for TLS-based methods."
+            }
+          }
+        }
+      }
+    },
+    "accesspoint_status_declared": true,
+    "interface_Status_declared": true,
+    "ipv6_prefix": {
+      "type": "string",
+      "description": "IPv6 prefix for the assigned address."
+    },
+    "examples": [
+      {
+        "name": "all_interfaces",
+        "valid": true,
+        "FXR_branch_valid": null,
+        "errors": [],
+        "top_keys": [
+          "hostName",
+          "networkInterface"
+        ],
+        "samples": [
+          {
+            "path": "/networkInterface/bnep0/Status",
+            "value": "active"
+          },
+          {
+            "path": "/networkInterface/bnep0/dhcpEndAddress",
+            "value": "192.0.2.10"
+          },
+          {
+            "path": "/networkInterface/bnep0/dhcpStartAddress",
+            "value": "192.0.2.199"
+          },
+          {
+            "path": "/networkInterface/eth0/IPV6/prefix",
+            "value": "64"
+          },
+          {
+            "path": "/networkInterface/eth0/Status",
+            "value": "connected"
+          },
+          {
+            "path": "/networkInterface/mlan0/IPV6/prefix",
+            "value": ""
+          },
+          {
+            "path": "/networkInterface/mlan0/Status",
+            "value": "disabled"
+          }
+        ]
+      },
+      {
+        "name": "Bluetooth",
+        "valid": true,
+        "FXR_branch_valid": null,
+        "errors": [],
+        "top_keys": [
+          "hostName",
+          "networkInterface"
+        ],
+        "samples": [
+          {
+            "path": "/networkInterface/bnep0/Status",
+            "value": "active"
+          },
+          {
+            "path": "/networkInterface/bnep0/dhcpEndAddress",
+            "value": "192.0.2.10"
+          },
+          {
+            "path": "/networkInterface/bnep0/dhcpStartAddress",
+            "value": "192.0.2.199"
+          }
+        ]
+      },
+      {
+        "name": "Ethernet",
+        "valid": false,
+        "FXR_branch_valid": null,
+        "errors": [
+          {
+            "path": "networkInterface/eth0/IPV6/prefix",
+            "message": "64 is not of type 'string'"
+          }
+        ],
+        "top_keys": [
+          "hostName",
+          "networkInterface"
+        ],
+        "samples": [
+          {
+            "path": "/networkInterface/eth0/IPV6/prefix",
+            "value": 64
+          },
+          {
+            "path": "/networkInterface/eth0/Status",
+            "value": "connected"
+          }
+        ]
+      },
+      {
+        "name": "Hotspot",
+        "valid": true,
+        "FXR_branch_valid": null,
+        "errors": [],
+        "top_keys": [
+          "hostName",
+          "networkInterface"
+        ],
+        "samples": []
+      },
+      {
+        "name": "interface_bnep0",
+        "valid": true,
+        "FXR_branch_valid": null,
+        "errors": [],
+        "top_keys": [
+          "interface"
+        ],
+        "samples": []
+      },
+      {
+        "name": "interface_eth0",
+        "valid": true,
+        "FXR_branch_valid": null,
+        "errors": [],
+        "top_keys": [
+          "interface"
+        ],
+        "samples": []
+      },
+      {
+        "name": "query_all_interfaces",
+        "valid": true,
+        "FXR_branch_valid": null,
+        "errors": [],
+        "top_keys": [],
+        "samples": []
+      },
+      {
+        "name": "WAN",
+        "valid": true,
+        "FXR_branch_valid": null,
+        "errors": [],
+        "top_keys": [
+          "hostName",
+          "networkInterface"
+        ],
+        "samples": [
+          {
+            "path": "/networkInterface/wan0/Status",
+            "value": "offline"
+          }
+        ]
+      },
+      {
+        "name": "WiFi",
+        "valid": true,
+        "FXR_branch_valid": null,
+        "errors": [],
+        "top_keys": [
+          "hostName",
+          "networkInterface"
+        ],
+        "samples": [
+          {
+            "path": "/networkInterface/mlan0/IPV6/prefix",
+            "value": "128"
+          },
+          {
+            "path": "/networkInterface/mlan0/Status",
+            "value": "connected"
+          },
+          {
+            "path": "/networkInterface/mlan0/accesspoint/security/userName",
+            "value": "example-user"
+          }
+        ]
+      }
+    ],
+    "response_keys": [
+      "200"
+    ],
+    "numeric_prefix_accepted_by_FXR_schema": false
+  },
+  "MQTT documentation": {
+    "file": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\openapi_md.json",
+    "sha256": "98142758b6bb5e86e48af38509e66cbc916863ce29d8e92f8598a5e93db7ddfb",
+    "eth_security": {
+      "type": "object",
+      "description": "Ethernet security configuration.",
+      "properties": {
+        "securityType": {
+          "type": "string",
+          "description": "Security protocol in use.",
+          "enum": [
+            "802_1XEAP"
+          ],
+          "example": "802_1XEAP"
+        },
+        "authentication": {
+          "type": "string",
+          "description": "EAP authentication method (TLS, TTLS, PEAP).",
+          "example": "TLS"
+        },
+        "innerAuthentication": {
+          "type": "string",
+          "description": "Inner EAP authentication method (for TTLS/PEAP with TLS or MSCHAPv2).",
+          "example": "MSCHAPV2"
+        },
+        "username": {
+          "type": "string",
+          "description": "Username for TTLS/PEAP with MSCHAPv2.",
+          "example": "john.doe"
+        },
+        "password": {
+          "type": "string",
+          "description": "Password for TTLS/PEAP with MSCHAPv2.",
+          "example": "secret"
+        },
+        "certificate": {
+          "type": "string",
+          "description": "Client certificate name used for TLS-based authentication.",
+          "example": "my-client-cert"
+        }
+      }
+    },
+    "wifi_security": {
+      "type": "object",
+      "description": "WiFi security configuration (present only when security is enabled).",
+      "properties": {
+        "securityType": {
+          "type": "string",
+          "description": "Security protocol in use.",
+          "enum": [
+            "WPA2Personal",
+            "WPA2Enterprise",
+            "WPA3Personal",
+            "WPA3Enterprise"
+          ],
+          "example": "WPA2Personal"
+        },
+        "WPA2Personal": {
+          "type": "object",
+          "description": "WPA2 Personal (PSK) configuration.",
+          "properties": {
+            "password": {
+              "type": "string",
+              "description": "Pre-shared key / passphrase."
+            }
+          }
+        },
+        "WPA3Personal": {
+          "type": "object",
+          "description": "WPA3 Personal (SAE) configuration.",
+          "properties": {
+            "password": {
+              "type": "string",
+              "description": "Pre-shared key / passphrase."
+            }
+          }
+        },
+        "WPA2Enterprise": {
+          "type": "object",
+          "description": "WPA2 Enterprise configuration.",
+          "properties": {
+            "authentication": {
+              "type": "string",
+              "description": "EAP authentication method (TLS, TTLS, PEAP).",
+              "example": "TLS"
+            },
+            "innerAuthentication": {
+              "type": "string",
+              "description": "Inner EAP authentication method (for TTLS/PEAP with TLS or MSCHAPv2).",
+              "example": "MSCHAPV2"
+            },
+            "username": {
+              "type": "string",
+              "description": "Username for TTLS/PEAP with MSCHAPv2."
+            },
+            "password": {
+              "type": "string",
+              "description": "Password for TTLS/PEAP with MSCHAPv2."
+            },
+            "certificate": {
+              "type": "string",
+              "description": "Client certificate name for TLS-based methods."
+            }
+          }
+        },
+        "WPA3Enterprise": {
+          "type": "object",
+          "description": "WPA3 Enterprise configuration.",
+          "properties": {
+            "authentication": {
+              "type": "string",
+              "description": "EAP authentication method (TLS, TTLS, PEAP).",
+              "example": "TLS"
+            },
+            "innerAuthentication": {
+              "type": "string",
+              "description": "Inner EAP authentication method (for TTLS/PEAP with TLS or MSCHAPv2).",
+              "example": "MSCHAPV2"
+            },
+            "username": {
+              "type": "string",
+              "description": "Username for TTLS/PEAP with MSCHAPv2."
+            },
+            "password": {
+              "type": "string",
+              "description": "Password for TTLS/PEAP with MSCHAPv2."
+            },
+            "certificate": {
+              "type": "string",
+              "description": "Client certificate name for TLS-based methods."
+            }
+          }
+        }
+      }
+    },
+    "accesspoint_status_declared": true,
+    "interface_Status_declared": true,
+    "ipv6_prefix": {
+      "type": "string",
+      "description": "IPv6 prefix for the assigned address.",
+      "example": 64
+    },
+    "examples": [
+      {
+        "name": "all_interfaces",
+        "valid": true,
+        "FXR_branch_valid": null,
+        "errors": [],
+        "top_keys": [
+          "command",
+          "command_id",
+          "payload",
+          "response"
+        ],
+        "samples": [
+          {
+            "path": "/payload/networkInterface/bnep0/Status",
+            "value": "active"
+          },
+          {
+            "path": "/payload/networkInterface/bnep0/dhcpEndAddress",
+            "value": "192.0.2.10"
+          },
+          {
+            "path": "/payload/networkInterface/bnep0/dhcpStartAddress",
+            "value": "192.0.2.199"
+          },
+          {
+            "path": "/payload/networkInterface/eth0/IPV6/prefix",
+            "value": "64"
+          },
+          {
+            "path": "/payload/networkInterface/eth0/Status",
+            "value": "connected"
+          },
+          {
+            "path": "/payload/networkInterface/mlan0/IPV6/prefix",
+            "value": ""
+          },
+          {
+            "path": "/payload/networkInterface/mlan0/Status",
+            "value": "disabled"
+          }
+        ]
+      },
+      {
+        "name": "Bluetooth",
+        "valid": true,
+        "FXR_branch_valid": null,
+        "errors": [],
+        "top_keys": [
+          "command",
+          "command_id",
+          "payload",
+          "response"
+        ],
+        "samples": [
+          {
+            "path": "/payload/networkInterface/bnep0/Status",
+            "value": "active"
+          },
+          {
+            "path": "/payload/networkInterface/bnep0/dhcpEndAddress",
+            "value": "192.0.2.10"
+          },
+          {
+            "path": "/payload/networkInterface/bnep0/dhcpStartAddress",
+            "value": "192.0.2.199"
+          }
+        ]
+      },
+      {
+        "name": "Ethernet",
+        "valid": false,
+        "FXR_branch_valid": null,
+        "errors": [
+          {
+            "path": "payload",
+            "message": "{'hostName': 'READER1-AB', 'networkInterface': {'eth0': {'IPV4': {'dhcp': True, 'dnsAddress': '192.0.2.53', 'domainName': 'example.com', 'gatewayAddress': '192.0.2.1', 'ipAddress': '192.0.2.20', 'subnetMask': '255.255.255.0'}, 'IPV6': {'dhcp': True, 'dnsAddress': '2001:db8:10:233:1::201', 'domainName': 'example.com', 'gatewayAddress': 'fe80::f6ee:31ff:fe0c:5a1f', 'ipAddress': '2001:db8:10:233:45:e"
+          }
+        ],
+        "top_keys": [
+          "command",
+          "command_id",
+          "payload",
+          "response"
+        ],
+        "samples": [
+          {
+            "path": "/payload/networkInterface/eth0/IPV6/prefix",
+            "value": 64
+          },
+          {
+            "path": "/payload/networkInterface/eth0/Status",
+            "value": "connected"
+          }
+        ]
+      },
+      {
+        "name": "Hotspot",
+        "valid": true,
+        "FXR_branch_valid": null,
+        "errors": [],
+        "top_keys": [
+          "command",
+          "command_id",
+          "payload",
+          "response"
+        ],
+        "samples": []
+      },
+      {
+        "name": "WAN",
+        "valid": true,
+        "FXR_branch_valid": null,
+        "errors": [],
+        "top_keys": [
+          "command",
+          "command_id",
+          "payload",
+          "response"
+        ],
+        "samples": [
+          {
+            "path": "/payload/networkInterface/wan0/Status",
+            "value": "offline"
+          }
+        ]
+      },
+      {
+        "name": "WiFi",
+        "valid": true,
+        "FXR_branch_valid": null,
+        "errors": [],
+        "top_keys": [
+          "command",
+          "command_id",
+          "payload",
+          "response"
+        ],
+        "samples": [
+          {
+            "path": "/payload/networkInterface/mlan0/IPV6/prefix",
+            "value": "128"
+          },
+          {
+            "path": "/payload/networkInterface/mlan0/Status",
+            "value": "connected"
+          },
+          {
+            "path": "/payload/networkInterface/mlan0/accesspoint/security/userName",
+            "value": "example-user"
+          }
+        ]
+      }
+    ],
+    "response_keys": [
+      "default"
+    ],
+    "numeric_prefix_accepted_by_FXR_schema": false
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "finding": "ASC-40",
+  "approved_scope": "MQTT appname required and minLength: 1 only.",
+  "approval_date": "2026-12-09",
+  "status": "Application-name correction completed and validated. Unused arguments and restrictions are excluded from the agreed project scope.",
+  "schema_path": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\openapi_md.json",
+  "test_count": 15,
+  "tests": [
+    {
+      "test": "Nonempty application name mylogger",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Nonempty application name a",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Nonempty application name example-app",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "Missing appname rejected",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Invalid appname ''",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Invalid appname None",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Invalid appname 123",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Invalid appname []",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Invalid appname True",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "ASC-14 payload still required",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "ASC-50 extra envelope field rejected",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "String command ID still enforced",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Wrong API command rejected",
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "test": "Existing stop example stop_app",
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "test": "ASC-12 string command retained",
+      "expected_valid": true,
+      "actual_valid": true
+    }
+  ],
+  "examples_checked": 1,
+  "input_sha256": "5d4cbccb6d5184666a73a4b1f8abfbcdcf6aa117ad114ca035c6110b868795cb",
+  "output_sha256": "b579711dfeddf3643a3275d837fefbd2b1ec020ceae5b325bf0779d010658781",
+  "backup": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\History\\openapi_md.before-ASC-40-name-2026-12-09.json",
+  "pending": "Unused cmdline_args and directionality details are excluded from the current project scope. No developer question is required for this name-only fix. REST already identifies the app through its required URL parameter.",
+  "preservation": "Only payload.required and appname.minLength changed. All previous approved corrections, responses, other findings, REST and developer source preserved.",
+  "runtime_testing": "No reader execution. Validation checks schema rules only."
+}

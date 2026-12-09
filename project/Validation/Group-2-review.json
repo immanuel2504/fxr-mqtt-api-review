@@ -1,0 +1,472 @@
+{
+  "group": 2,
+  "status": "Reviewed. No schema corrections applied. Awaiting user approval and REST technical clarification where identified.",
+  "findings": [
+    "ASC-12",
+    "ASC-39",
+    "ASC-40",
+    "ASC-41",
+    "ASC-42"
+  ],
+  "inputs": {
+    "developer": {
+      "path": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Developer Updates\\openAPISpec 16.yaml",
+      "sha256": "51916258a365f4f2885230b31736df1b8ac157f028e1b6ab63037a9b9d5160be"
+    },
+    "rest": {
+      "path": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\FXR_rest_api.yaml",
+      "sha256": "a411145dfe47a8ce40c6479372ee38965ad85439296c8784171ff88a0d9d3609"
+    },
+    "mqtt": {
+      "path": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\openapi_md.json",
+      "sha256": "6deeedebc26638d00d9beaa46e92ec9e3b51192bb2c84519a3f204f0fbd3bffc"
+    }
+  },
+  "diagnostics": [
+    {
+      "finding": "ASC-12",
+      "schema": "developer",
+      "test": "Object command and target app",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-12",
+      "schema": "developer",
+      "test": "String command and target app",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-12",
+      "schema": "developer",
+      "test": "Missing command",
+      "currently_accepted": false,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-12",
+      "schema": "developer",
+      "test": "Command object without userapp",
+      "currently_accepted": false,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-12",
+      "schema": "rest",
+      "test": "Object command and target app",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-12",
+      "schema": "rest",
+      "test": "String command and target app",
+      "currently_accepted": false,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-12",
+      "schema": "rest",
+      "test": "Missing command",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-12",
+      "schema": "rest",
+      "test": "Command object without userapp",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-12",
+      "schema": "mqtt",
+      "test": "Object command and target app",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-12",
+      "schema": "mqtt",
+      "test": "String command and target app",
+      "currently_accepted": false,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-12",
+      "schema": "mqtt",
+      "test": "Missing command",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-12",
+      "schema": "mqtt",
+      "test": "Command object without userapp",
+      "currently_accepted": false,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-39",
+      "schema": "developer",
+      "test": "Empty body/payload object",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-39",
+      "schema": "developer",
+      "test": "Empty appname string",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-39",
+      "schema": "developer",
+      "test": "Valid nonempty appname",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-39",
+      "schema": "developer",
+      "test": "Undeclared numeric cmdline_args accepted",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-39",
+      "schema": "rest",
+      "test": "Empty body/payload object",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-39",
+      "schema": "rest",
+      "test": "Empty appname string",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-39",
+      "schema": "rest",
+      "test": "Valid nonempty appname",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-39",
+      "schema": "rest",
+      "test": "Undeclared numeric cmdline_args accepted",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-39",
+      "schema": "mqtt",
+      "test": "Empty body/payload object",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-39",
+      "schema": "mqtt",
+      "test": "Empty appname string",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-39",
+      "schema": "mqtt",
+      "test": "Valid nonempty appname",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-39",
+      "schema": "mqtt",
+      "test": "Undeclared numeric cmdline_args accepted",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-40",
+      "schema": "developer",
+      "test": "Empty body/payload object",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-40",
+      "schema": "developer",
+      "test": "Empty appname string",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-40",
+      "schema": "developer",
+      "test": "Valid nonempty appname",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-40",
+      "schema": "developer",
+      "test": "Undeclared numeric cmdline_args accepted",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-40",
+      "schema": "rest",
+      "test": "Empty body/payload object",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-40",
+      "schema": "rest",
+      "test": "Empty appname string",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-40",
+      "schema": "rest",
+      "test": "Valid nonempty appname",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-40",
+      "schema": "rest",
+      "test": "Undeclared numeric cmdline_args accepted",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-40",
+      "schema": "mqtt",
+      "test": "Empty body/payload object",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-40",
+      "schema": "mqtt",
+      "test": "Empty appname string",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-40",
+      "schema": "mqtt",
+      "test": "Valid nonempty appname",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-40",
+      "schema": "mqtt",
+      "test": "Undeclared numeric cmdline_args accepted",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-42",
+      "schema": "developer",
+      "test": "Empty body/payload object",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-42",
+      "schema": "developer",
+      "test": "Empty appname string",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-42",
+      "schema": "developer",
+      "test": "Valid nonempty appname",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-42",
+      "schema": "rest",
+      "test": "Empty body/payload object",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-42",
+      "schema": "rest",
+      "test": "Empty appname string",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-42",
+      "schema": "rest",
+      "test": "Valid nonempty appname",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-42",
+      "schema": "mqtt",
+      "test": "Empty body/payload object",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-42",
+      "schema": "mqtt",
+      "test": "Empty appname string",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-42",
+      "schema": "mqtt",
+      "test": "Valid nonempty appname",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-41",
+      "schema": "developer",
+      "test": "Autostart present, appname omitted",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-41",
+      "schema": "developer",
+      "test": "Empty appname with boolean autostart",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-41",
+      "schema": "developer",
+      "test": "Missing autostart",
+      "currently_accepted": false,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-41",
+      "schema": "developer",
+      "test": "Non-boolean autostart",
+      "currently_accepted": false,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-41",
+      "schema": "rest",
+      "test": "Autostart present, appname omitted",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-41",
+      "schema": "rest",
+      "test": "Empty appname with boolean autostart",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-41",
+      "schema": "rest",
+      "test": "Missing autostart",
+      "currently_accepted": false,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-41",
+      "schema": "rest",
+      "test": "Non-boolean autostart",
+      "currently_accepted": false,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-41",
+      "schema": "mqtt",
+      "test": "Autostart present, appname omitted",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-41",
+      "schema": "mqtt",
+      "test": "Empty appname with boolean autostart",
+      "currently_accepted": true,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-41",
+      "schema": "mqtt",
+      "test": "Missing autostart",
+      "currently_accepted": false,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    },
+    {
+      "finding": "ASC-41",
+      "schema": "mqtt",
+      "test": "Non-boolean autostart",
+      "currently_accepted": false,
+      "interpretation": "Current-state diagnostic. This is not a test of a corrected schema."
+    }
+  ],
+  "diagnostic_count": 57,
+  "schema_files_unchanged": true,
+  "basis": "Original source-review report ASC-12 page 26 and ASC-39 through ASC-42 pages 70-73. Current schema definitions inspected and tested. No reader runtime test.",
+  "proposed_mqtt_changes": {
+    "ASC-12": "Require userapp and command. Allow command string or object. Correct the optional-command descriptions.",
+    "ASC-39": "Require nonempty appname. Declare optional string cmdline_args. Document the reviewed directionality refusal.",
+    "ASC-40": "Require nonempty appname. Declare optional string cmdline_args. Document the reviewed directionality refusal.",
+    "ASC-41": "Require nonempty appname as well as the already-required boolean autostart.",
+    "ASC-42": "Require nonempty appname."
+  },
+  "rest_scope": "App names are required URL parameters, not automatically required body members. ASC-12 body semantics, start/stop forwarding/restrictions and autostart body omission require clarification before uncertain changes. ASC-42 REST path requirement already matches the reference.",
+  "developer_requests": [
+    {
+      "id": "DEV-G2-01",
+      "finding": "ASC-12",
+      "status": "Draft - awaiting approval",
+      "source": "openAPISpec 16.yaml and FXR_rest_api.yaml",
+      "location": "PUT /cloud/apps/{appname}/pass-through",
+      "existing_issue": "Developer schema requires command and userapp in a supplied body. REST documentation declares no body fields required and says the URL replaces userapp. Both allow the entire HTTP body to be omitted.",
+      "requested_update": "Confirm the REST body contract. Then reconcile the developer source and REST documentation. The developer command string/object definition is already correct.",
+      "clarification": "Is command mandatory in the REST body? Is userapp mandatory or supplied from the appname URL parameter? Which value wins if URL appname and body userapp differ? Is an omitted body rejected?",
+      "message": "Please clarify ASC-12 for PUT /cloud/apps/{appname}/pass-through. The developer body schema requires command and userapp, while the REST documentation says command/userapp are optional because appname is in the URL. Both OpenAPI operations leave the whole request body optional. Please confirm whether command and the body are mandatory, whether userapp can be omitted when the path identifies the app, and how mismatched URL/body app names are handled. Please update the source specification accordingly. For MQTT, the source-review evidence requires userapp and command, with command accepting a string or object."
+    },
+    {
+      "id": "DEV-G2-02",
+      "finding": "ASC-39, ASC-40",
+      "status": "Draft - awaiting approval",
+      "source": "openAPISpec 16.yaml",
+      "location": "PUT /cloud/apps/{appname}/start and /stop",
+      "existing_issue": "The REST source correctly requires the URL appname, but does not declare cmdline_args or explain the directionality-app restriction reported for MQTT handlers.",
+      "requested_update": "Confirm whether the REST adapter forwards cmdline_args and uses the same directionality guard. If supported, add the option and behavior to the developer REST source.",
+      "clarification": "Do the REST start/stop routes support a cmdline_args string? Does the directionality refusal apply to REST and which FXR models/releases? Confirm nonempty path-name expectations.",
+      "message": "Please clarify ASC-39 and ASC-40 for the local REST start/stop routes. The MQTT source review shows an optional string cmdline_args and refusal to start/stop the directionality app through these commands. Does the REST adapter forward that option and use the same restriction on the target FXR firmware/models? The developer REST specification currently declares neither. Please confirm and update the REST source where applicable. We will keep MQTT payload appname requirements separate from the required REST URL parameter."
+    },
+    {
+      "id": "DEV-G2-03",
+      "finding": "ASC-41",
+      "status": "Draft - awaiting approval",
+      "source": "openAPISpec 16.yaml",
+      "location": "PUT /cloud/apps/{appname}/autostart requestBody",
+      "existing_issue": "The autostart property is required inside a supplied body, but the entire HTTP request body is optional in the developer and REST documentation specifications.",
+      "requested_update": "Confirm body-omission behavior. If the body is mandatory, mark requestBody.required: true in the source and documentation. Otherwise document the actual omission behavior.",
+      "clarification": "Can the REST autostart operation be called without a body? If so, what happens? The MQTT handler requires a boolean autostart and a nonempty payload appname.",
+      "message": "Please clarify ASC-41 for PUT /cloud/apps/{appname}/autostart. The source and REST documentation require the autostart boolean only when a body is supplied, because requestBody.required is omitted. Is an omitted body rejected or does it have defined behavior? If it is rejected, please mark the body required in the developer REST source. The URL appname is already required and should not be copied into REST body.required solely to mirror MQTT."
+    }
+  ]
+}

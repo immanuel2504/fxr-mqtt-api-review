@@ -1,0 +1,1023 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "get_network",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/get_network": {
+            "post": {
+                "tags": [
+                    "Network"
+                ],
+                "summary": "Get Network",
+                "description": "## 1. Description\n\nThe `get_network` command retrieves the reader's network configuration.\n\nThis command returns:\n\n- `hostName`\n- `networkInterface` — `eth0`, `mlan0`, `bnep0`, `wan0`, `uap0`\n\nOptional request field:\n\n- `interface` — `eth0`, `mlan0`, `bnep0`, `wan0`, `uap0`, or `all`\n\nOmit the body, or send `{}`, to return every interface. `wan0` is FXR90 only.\n\n## 2. Command Details\n\n| Property | Value |\n|---|---|\n| MQTT Command | `get_network` |\n| Pattern Name | Network Configuration Query |\n| REST Endpoint | `GET /cloud/network` |\n| Communication Type | Bidirectional (Cloud to Device, Device to Cloud) |\n| Applies To | FXR readers |\n| Supported Operations | Retrieve network configuration |\n\n## 3. When to Use This Command\n\nUse `get_network` to:\n\n- Read `hostName` and `networkInterface` after `set_network`\n",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "command": {
+                                        "type": "string",
+                                        "enum": [
+                                            "get_network"
+                                        ],
+                                        "example": "get_network",
+                                        "description": "The value for command must be get_network"
+                                    },
+                                    "command_id": {
+                                        "type": "string",
+                                        "example": "a12cb345654",
+                                        "description": "A Unique Id echoed by the reader in the response to Get Network"
+                                    },
+                                    "payload": {
+                                        "type": "object",
+                                        "properties": {
+                                            "interface": {
+                                                "type": "string",
+                                                "description": "Network interface to query. If omitted, all interfaces are returned.",
+                                                "enum": [
+                                                    "eth0",
+                                                    "mlan0",
+                                                    "bnep0",
+                                                    "wan0",
+                                                    "uap0",
+                                                    "all"
+                                                ]
+                                            }
+                                        },
+                                        "title": "get_network",
+                                        "description": "Retrieves reader network configuration. Omit `interface` for all interfaces; set `interface` to query one."
+                                    }
+                                },
+                                "required": [
+                                    "command",
+                                    "command_id",
+                                    "payload"
+                                ],
+                                "additionalProperties": false
+                            },
+                            "examples": {
+                                "all_interfaces": {
+                                    "summary": "Empty payload all interfaces",
+                                    "value": {
+                                        "command": "get_network",
+                                        "command_id": "req-get-network",
+                                        "payload": {}
+                                    }
+                                },
+                                "interface_bnep0": {
+                                    "summary": "interface bnep0",
+                                    "value": {
+                                        "command": "get_network",
+                                        "command_id": "req-get-network",
+                                        "payload": {
+                                            "interface": "bnep0"
+                                        }
+                                    }
+                                },
+                                "interface_eth0": {
+                                    "summary": "interface eth0",
+                                    "value": {
+                                        "command": "get_network",
+                                        "command_id": "req-get-network",
+                                        "payload": {
+                                            "interface": "eth0"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "default": {
+                        "description": "get_network response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "command": {
+                                            "type": "string",
+                                            "enum": [
+                                                "get_network"
+                                            ],
+                                            "description": "The value for the key command must be get_network",
+                                            "example": "get_network"
+                                        },
+                                        "command_id": {
+                                            "type": "string",
+                                            "description": "A unique ID that will be echoed back in the command response by the reader.",
+                                            "example": "a12cb345654"
+                                        },
+                                        "response": {
+                                            "type": "string",
+                                            "enum": [
+                                                "success",
+                                                "failure"
+                                            ]
+                                        },
+                                        "payload": {
+                                            "oneOf": [
+                                                {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "hostName": {
+                                                            "type": "string",
+                                                            "example": "READER1-AB"
+                                                        },
+                                                        "networkInterface": {
+                                                            "type": "object",
+                                                            "description": "Map of network interface names to their configuration and status.",
+                                                            "properties": {
+                                                                "eth0": {
+                                                                    "type": "object",
+                                                                    "description": "Ethernet interface.",
+                                                                    "properties": {
+                                                                        "IPV4": {
+                                                                            "type": "object",
+                                                                            "properties": {
+                                                                                "dhcp": {
+                                                                                    "type": "boolean",
+                                                                                    "description": "Whether DHCP is enabled for IPv4 on this interface.",
+                                                                                    "example": true
+                                                                                },
+                                                                                "ipAddress": {
+                                                                                    "type": "string",
+                                                                                    "description": "IPv4 address assigned to this interface.",
+                                                                                    "example": "192.0.2.20"
+                                                                                },
+                                                                                "gatewayAddress": {
+                                                                                    "type": "string",
+                                                                                    "description": "IPv4 gateway address for this interface.",
+                                                                                    "example": "192.0.2.1"
+                                                                                },
+                                                                                "subnetMask": {
+                                                                                    "type": "string",
+                                                                                    "description": "Subnet mask for the assigned IPv4 address.",
+                                                                                    "example": "255.255.255.0"
+                                                                                },
+                                                                                "dnsAddress": {
+                                                                                    "type": "string",
+                                                                                    "description": "IPv4 DNS server address for this interface.",
+                                                                                    "example": "192.0.2.53"
+                                                                                },
+                                                                                "domainName": {
+                                                                                    "type": "string",
+                                                                                    "description": "Domain name associated with this interface.",
+                                                                                    "example": "example.com"
+                                                                                }
+                                                                            }
+                                                                        },
+                                                                        "IPV6": {
+                                                                            "type": "object",
+                                                                            "properties": {
+                                                                                "dhcp": {
+                                                                                    "type": "boolean",
+                                                                                    "description": "Whether DHCP is enabled for IPv6 on this interface.",
+                                                                                    "example": true
+                                                                                },
+                                                                                "ipAddress": {
+                                                                                    "type": "string",
+                                                                                    "description": "IPv6 address assigned to this interface.",
+                                                                                    "example": "2001:db8:10:233:45:eab:f51f:957e:f729"
+                                                                                },
+                                                                                "gatewayAddress": {
+                                                                                    "type": "string",
+                                                                                    "description": "IPv6 gateway address for this interface.",
+                                                                                    "example": "fe80::f6ee:31ff:fe0c:5a1f"
+                                                                                },
+                                                                                "prefix": {
+                                                                                    "type": "string",
+                                                                                    "description": "IPv6 prefix for the assigned address.",
+                                                                                    "example": 64
+                                                                                },
+                                                                                "dnsAddress": {
+                                                                                    "type": "string",
+                                                                                    "description": "IPv6 DNS server address for this interface.",
+                                                                                    "example": "2001:db8:10:233:1::201"
+                                                                                },
+                                                                                "domainName": {
+                                                                                    "type": "string",
+                                                                                    "description": "Domain name associated with this interface.",
+                                                                                    "example": "example.com"
+                                                                                }
+                                                                            }
+                                                                        },
+                                                                        "security": {
+                                                                            "type": "object",
+                                                                            "description": "Ethernet security configuration.",
+                                                                            "properties": {
+                                                                                "securityType": {
+                                                                                    "type": "string",
+                                                                                    "description": "Security protocol in use.",
+                                                                                    "enum": [
+                                                                                        "802_1XEAP"
+                                                                                    ],
+                                                                                    "example": "802_1XEAP"
+                                                                                },
+                                                                                "authentication": {
+                                                                                    "type": "string",
+                                                                                    "description": "EAP authentication method (TLS, TTLS, PEAP).",
+                                                                                    "example": "TLS"
+                                                                                },
+                                                                                "innerAuthentication": {
+                                                                                    "type": "string",
+                                                                                    "description": "Inner EAP authentication method (for TTLS/PEAP with TLS or MSCHAPv2).",
+                                                                                    "example": "MSCHAPV2"
+                                                                                },
+                                                                                "username": {
+                                                                                    "type": "string",
+                                                                                    "description": "Username for TTLS/PEAP with MSCHAPv2.",
+                                                                                    "example": "john.doe"
+                                                                                },
+                                                                                "password": {
+                                                                                    "type": "string",
+                                                                                    "description": "Password for TTLS/PEAP with MSCHAPv2.",
+                                                                                    "example": "secret"
+                                                                                },
+                                                                                "certificate": {
+                                                                                    "type": "string",
+                                                                                    "description": "Client certificate name used for TLS-based authentication.",
+                                                                                    "example": "my-client-cert"
+                                                                                }
+                                                                            }
+                                                                        },
+                                                                        "Status": {
+                                                                            "type": "string",
+                                                                            "description": "Connection status.",
+                                                                            "example": "connected/disconnected"
+                                                                        },
+                                                                        "isEnabled": {
+                                                                            "type": "boolean",
+                                                                            "description": "Whether the interface is enabled.",
+                                                                            "example": "true/false"
+                                                                        },
+                                                                        "macAddress": {
+                                                                            "type": "string",
+                                                                            "description": "MAC address of the interface.",
+                                                                            "example": "00:00:5E:00:53:04"
+                                                                        }
+                                                                    }
+                                                                },
+                                                                "mlan0": {
+                                                                    "type": "object",
+                                                                    "description": "WiFi station interface.",
+                                                                    "properties": {
+                                                                        "IPV4": {
+                                                                            "type": "object",
+                                                                            "properties": {
+                                                                                "dhcp": {
+                                                                                    "type": "boolean",
+                                                                                    "description": "Whether DHCP is enabled for IPv4 on this interface.",
+                                                                                    "example": true
+                                                                                },
+                                                                                "ipAddress": {
+                                                                                    "type": "string",
+                                                                                    "description": "IPv4 address assigned to this interface.",
+                                                                                    "example": "192.0.2.42"
+                                                                                },
+                                                                                "gatewayAddress": {
+                                                                                    "type": "string",
+                                                                                    "description": "IPv4 gateway address for this interface.",
+                                                                                    "example": "192.0.2.1"
+                                                                                },
+                                                                                "subnetMask": {
+                                                                                    "type": "string",
+                                                                                    "description": "Subnet mask for the assigned IPv4 address.",
+                                                                                    "example": "255.255.255.0"
+                                                                                },
+                                                                                "dnsAddress": {
+                                                                                    "type": "string",
+                                                                                    "description": "IPv4 DNS server address for this interface.",
+                                                                                    "example": "1.1.1.1"
+                                                                                },
+                                                                                "domainName": {
+                                                                                    "type": "string",
+                                                                                    "description": "Domain name associated with this interface.",
+                                                                                    "example": "example.com"
+                                                                                }
+                                                                            }
+                                                                        },
+                                                                        "IPV6": {
+                                                                            "type": "object",
+                                                                            "properties": {
+                                                                                "dhcp": {
+                                                                                    "type": "boolean",
+                                                                                    "description": "Whether DHCP is enabled for IPv6 on this interface.",
+                                                                                    "example": true
+                                                                                },
+                                                                                "ipAddress": {
+                                                                                    "type": "string",
+                                                                                    "description": "IPv6 address assigned to this interface.",
+                                                                                    "example": "fe80::3626:9125:eda5:36d7"
+                                                                                },
+                                                                                "gatewayAddress": {
+                                                                                    "type": "string",
+                                                                                    "description": "IPv6 gateway address for this interface.",
+                                                                                    "example": "fe80::c206:c3ff:febe:ee3c"
+                                                                                },
+                                                                                "prefix": {
+                                                                                    "type": "string",
+                                                                                    "description": "IPv6 prefix for the assigned address.",
+                                                                                    "example": 64
+                                                                                },
+                                                                                "dnsAddress": {
+                                                                                    "type": "string",
+                                                                                    "description": "IPv6 DNS server address for this interface.",
+                                                                                    "example": "2001:db8:10:233:1::201"
+                                                                                },
+                                                                                "domainName": {
+                                                                                    "type": "string",
+                                                                                    "description": "Domain name associated with this interface.",
+                                                                                    "example": "example.com"
+                                                                                }
+                                                                            }
+                                                                        },
+                                                                        "accesspoint": {
+                                                                            "type": "object",
+                                                                            "description": "Connected WiFi access point details.",
+                                                                            "properties": {
+                                                                                "essid": {
+                                                                                    "type": "string",
+                                                                                    "description": "SSID of the connected access point."
+                                                                                },
+                                                                                "autoConn": {
+                                                                                    "type": "boolean",
+                                                                                    "description": "Whether auto-connect is enabled for this access point."
+                                                                                },
+                                                                                "status": {
+                                                                                    "type": "string",
+                                                                                    "description": "Connection status.",
+                                                                                    "example": "connected/disconnected"
+                                                                                },
+                                                                                "security": {
+                                                                                    "type": "object",
+                                                                                    "description": "WiFi security configuration (present only when security is enabled).",
+                                                                                    "properties": {
+                                                                                        "securityType": {
+                                                                                            "type": "string",
+                                                                                            "description": "Security protocol in use.",
+                                                                                            "enum": [
+                                                                                                "WPA2Personal",
+                                                                                                "WPA2Enterprise",
+                                                                                                "WPA3Personal",
+                                                                                                "WPA3Enterprise"
+                                                                                            ],
+                                                                                            "example": "WPA2Personal"
+                                                                                        },
+                                                                                        "WPA2Personal": {
+                                                                                            "type": "object",
+                                                                                            "description": "WPA2 Personal (PSK) configuration.",
+                                                                                            "properties": {
+                                                                                                "password": {
+                                                                                                    "type": "string",
+                                                                                                    "description": "Pre-shared key / passphrase."
+                                                                                                }
+                                                                                            }
+                                                                                        },
+                                                                                        "WPA3Personal": {
+                                                                                            "type": "object",
+                                                                                            "description": "WPA3 Personal (SAE) configuration.",
+                                                                                            "properties": {
+                                                                                                "password": {
+                                                                                                    "type": "string",
+                                                                                                    "description": "Pre-shared key / passphrase."
+                                                                                                }
+                                                                                            }
+                                                                                        },
+                                                                                        "WPA2Enterprise": {
+                                                                                            "type": "object",
+                                                                                            "description": "WPA2 Enterprise configuration.",
+                                                                                            "properties": {
+                                                                                                "authentication": {
+                                                                                                    "type": "string",
+                                                                                                    "description": "EAP authentication method (TLS, TTLS, PEAP).",
+                                                                                                    "example": "TLS"
+                                                                                                },
+                                                                                                "innerAuthentication": {
+                                                                                                    "type": "string",
+                                                                                                    "description": "Inner EAP authentication method (for TTLS/PEAP with TLS or MSCHAPv2).",
+                                                                                                    "example": "MSCHAPV2"
+                                                                                                },
+                                                                                                "username": {
+                                                                                                    "type": "string",
+                                                                                                    "description": "Username for TTLS/PEAP with MSCHAPv2."
+                                                                                                },
+                                                                                                "password": {
+                                                                                                    "type": "string",
+                                                                                                    "description": "Password for TTLS/PEAP with MSCHAPv2."
+                                                                                                },
+                                                                                                "certificate": {
+                                                                                                    "type": "string",
+                                                                                                    "description": "Client certificate name for TLS-based methods."
+                                                                                                }
+                                                                                            }
+                                                                                        },
+                                                                                        "WPA3Enterprise": {
+                                                                                            "type": "object",
+                                                                                            "description": "WPA3 Enterprise configuration.",
+                                                                                            "properties": {
+                                                                                                "authentication": {
+                                                                                                    "type": "string",
+                                                                                                    "description": "EAP authentication method (TLS, TTLS, PEAP).",
+                                                                                                    "example": "TLS"
+                                                                                                },
+                                                                                                "innerAuthentication": {
+                                                                                                    "type": "string",
+                                                                                                    "description": "Inner EAP authentication method (for TTLS/PEAP with TLS or MSCHAPv2).",
+                                                                                                    "example": "MSCHAPV2"
+                                                                                                },
+                                                                                                "username": {
+                                                                                                    "type": "string",
+                                                                                                    "description": "Username for TTLS/PEAP with MSCHAPv2."
+                                                                                                },
+                                                                                                "password": {
+                                                                                                    "type": "string",
+                                                                                                    "description": "Password for TTLS/PEAP with MSCHAPv2."
+                                                                                                },
+                                                                                                "certificate": {
+                                                                                                    "type": "string",
+                                                                                                    "description": "Client certificate name for TLS-based methods."
+                                                                                                }
+                                                                                            }
+                                                                                        }
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        },
+                                                                        "Status": {
+                                                                            "type": "string",
+                                                                            "description": "Connection status of the WiFi station interface.",
+                                                                            "example": "connected"
+                                                                        },
+                                                                        "isEnabled": {
+                                                                            "type": "boolean",
+                                                                            "description": "Whether the WiFi station interface is enabled."
+                                                                        },
+                                                                        "macAddress": {
+                                                                            "type": "string",
+                                                                            "description": "MAC address of the WiFi interface.",
+                                                                            "example": "00:00:5E:00:53:05"
+                                                                        }
+                                                                    }
+                                                                },
+                                                                "bnep0": {
+                                                                    "type": "object",
+                                                                    "description": "Bluetooth PAN interface.",
+                                                                    "properties": {
+                                                                        "ipAddress": {
+                                                                            "type": "string",
+                                                                            "description": "IP address assigned to the Bluetooth PAN interface."
+                                                                        },
+                                                                        "subnetMask": {
+                                                                            "type": "string",
+                                                                            "description": "Subnet mask for the Bluetooth PAN interface."
+                                                                        },
+                                                                        "dhcpStartAddress": {
+                                                                            "type": "string",
+                                                                            "description": "Start of the DHCP address range served to connected Bluetooth clients."
+                                                                        },
+                                                                        "dhcpEndAddress": {
+                                                                            "type": "string",
+                                                                            "description": "End of the DHCP address range served to connected Bluetooth clients."
+                                                                        },
+                                                                        "deviceDiscoverableName": {
+                                                                            "type": "string",
+                                                                            "description": "Bluetooth device name broadcast during discovery."
+                                                                        },
+                                                                        "isDiscoverable": {
+                                                                            "type": "boolean",
+                                                                            "description": "Whether the device is visible to other Bluetooth devices."
+                                                                        },
+                                                                        "isPairable": {
+                                                                            "type": "boolean",
+                                                                            "description": "Whether the device accepts new Bluetooth pairing requests."
+                                                                        },
+                                                                        "passKey": {
+                                                                            "type": "string",
+                                                                            "description": "PIN/passkey required for Bluetooth pairing (when usePassKey is true)."
+                                                                        },
+                                                                        "usePassKey": {
+                                                                            "type": "boolean",
+                                                                            "description": "Whether a passkey is required for Bluetooth pairing."
+                                                                        },
+                                                                        "Status": {
+                                                                            "type": "string",
+                                                                            "description": "Current status of the Bluetooth PAN interface (e.g. active, inactive)."
+                                                                        },
+                                                                        "isEnabled": {
+                                                                            "type": "boolean",
+                                                                            "description": "Whether the Bluetooth PAN interface is enabled."
+                                                                        },
+                                                                        "macAddress": {
+                                                                            "type": "string",
+                                                                            "description": "MAC address of the Bluetooth interface."
+                                                                        }
+                                                                    }
+                                                                },
+                                                                "wan0": {
+                                                                    "type": "object",
+                                                                    "description": "WAN / cellular interface.",
+                                                                    "properties": {
+                                                                        "activeSim": {
+                                                                            "type": "string",
+                                                                            "description": "The active SIM slot.",
+                                                                            "enum": [
+                                                                                "psim",
+                                                                                "esim"
+                                                                            ]
+                                                                        },
+                                                                        "psim": {
+                                                                            "type": "object",
+                                                                            "description": "Physical SIM configuration and status.",
+                                                                            "properties": {
+                                                                                "apn": {
+                                                                                    "type": "string",
+                                                                                    "description": "Access Point Name."
+                                                                                },
+                                                                                "preferredNetworkType": {
+                                                                                    "type": "string",
+                                                                                    "example": "AUTO"
+                                                                                },
+                                                                                "enableIPv6": {
+                                                                                    "type": "boolean"
+                                                                                },
+                                                                                "enablePin": {
+                                                                                    "type": "boolean"
+                                                                                },
+                                                                                "enableRoaming": {
+                                                                                    "type": "boolean"
+                                                                                },
+                                                                                "currentDataClass": {
+                                                                                    "type": "string",
+                                                                                    "example": "LTE"
+                                                                                },
+                                                                                "highestAvailableDataClass": {
+                                                                                    "type": "string",
+                                                                                    "example": "LTE"
+                                                                                },
+                                                                                "currentServiceProvider": {
+                                                                                    "type": "string"
+                                                                                },
+                                                                                "registerState": {
+                                                                                    "type": "string",
+                                                                                    "example": "Home"
+                                                                                },
+                                                                                "packetServiceState": {
+                                                                                    "type": "string",
+                                                                                    "example": "Attached"
+                                                                                },
+                                                                                "internetAccess": {
+                                                                                    "type": "boolean"
+                                                                                },
+                                                                                "simState": {
+                                                                                    "type": "string",
+                                                                                    "example": "Initialized"
+                                                                                },
+                                                                                "signalBar": {
+                                                                                    "type": "number"
+                                                                                },
+                                                                                "rssi": {
+                                                                                    "type": "string",
+                                                                                    "example": "-82.7dBm"
+                                                                                },
+                                                                                "rsrp": {
+                                                                                    "type": "string",
+                                                                                    "example": "-103.7dBm"
+                                                                                },
+                                                                                "rsrq": {
+                                                                                    "type": "string",
+                                                                                    "example": "-5.5dB"
+                                                                                },
+                                                                                "snr": {
+                                                                                    "type": "string",
+                                                                                    "example": "0.0dB"
+                                                                                }
+                                                                            }
+                                                                        },
+                                                                        "esim": {
+                                                                            "type": "object",
+                                                                            "description": "Embedded SIM configuration and status (same structure as psim).",
+                                                                            "properties": {
+                                                                                "apn": {
+                                                                                    "type": "string"
+                                                                                },
+                                                                                "preferredNetworkType": {
+                                                                                    "type": "string"
+                                                                                },
+                                                                                "enableIPv6": {
+                                                                                    "type": "boolean"
+                                                                                },
+                                                                                "enablePin": {
+                                                                                    "type": "boolean"
+                                                                                },
+                                                                                "enableRoaming": {
+                                                                                    "type": "boolean"
+                                                                                },
+                                                                                "currentDataClass": {
+                                                                                    "type": "string"
+                                                                                },
+                                                                                "highestAvailableDataClass": {
+                                                                                    "type": "string"
+                                                                                },
+                                                                                "currentServiceProvider": {
+                                                                                    "type": "string"
+                                                                                },
+                                                                                "registerState": {
+                                                                                    "type": "string"
+                                                                                },
+                                                                                "packetServiceState": {
+                                                                                    "type": "string"
+                                                                                },
+                                                                                "internetAccess": {
+                                                                                    "type": "boolean"
+                                                                                },
+                                                                                "simState": {
+                                                                                    "type": "string"
+                                                                                },
+                                                                                "signalBar": {
+                                                                                    "type": "number"
+                                                                                },
+                                                                                "rssi": {
+                                                                                    "type": "string"
+                                                                                },
+                                                                                "rsrp": {
+                                                                                    "type": "string"
+                                                                                },
+                                                                                "rsrq": {
+                                                                                    "type": "string"
+                                                                                },
+                                                                                "snr": {
+                                                                                    "type": "string"
+                                                                                }
+                                                                            }
+                                                                        },
+                                                                        "Status": {
+                                                                            "type": "string",
+                                                                            "example": "online"
+                                                                        },
+                                                                        "isEnabled": {
+                                                                            "type": "boolean"
+                                                                        },
+                                                                        "macAddress": {
+                                                                            "type": "string"
+                                                                        }
+                                                                    }
+                                                                },
+                                                                "uap0": {
+                                                                    "type": "object",
+                                                                    "description": "WiFi Hotspot (Access Point) interface.",
+                                                                    "properties": {
+                                                                        "ssid": {
+                                                                            "type": "string",
+                                                                            "description": "Hotspot SSID name.",
+                                                                            "example": "FXR90Hotspot"
+                                                                        },
+                                                                        "ssidPassword": {
+                                                                            "type": "string",
+                                                                            "description": "Hotspot password."
+                                                                        },
+                                                                        "isHidden": {
+                                                                            "type": "boolean",
+                                                                            "description": "Whether the SSID is hidden from broadcast."
+                                                                        },
+                                                                        "securityType": {
+                                                                            "type": "string",
+                                                                            "description": "Security protocol used by the hotspot.",
+                                                                            "enum": [
+                                                                                "WPA2Personal",
+                                                                                "WPA3Personal"
+                                                                            ]
+                                                                        },
+                                                                        "Clients": {
+                                                                            "type": "array",
+                                                                            "description": "List of devices currently connected to the hotspot.",
+                                                                            "items": {
+                                                                                "type": "object",
+                                                                                "properties": {
+                                                                                    "hostName": {
+                                                                                        "type": "string"
+                                                                                    },
+                                                                                    "IP": {
+                                                                                        "type": "string"
+                                                                                    },
+                                                                                    "MAC": {
+                                                                                        "type": "string"
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        },
+                                                                        "Status": {
+                                                                            "type": "string",
+                                                                            "example": "active"
+                                                                        },
+                                                                        "isEnabled": {
+                                                                            "type": "boolean"
+                                                                        },
+                                                                        "macAddress": {
+                                                                            "type": "string"
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                {
+                                                    "title": "failure",
+                                                    "type": "object",
+                                                    "description": "description of the error",
+                                                    "properties": {
+                                                        "code": {
+                                                            "type": "integer",
+                                                            "description": "The error code",
+                                                            "example": 1,
+                                                            "enum": [
+                                                                1,
+                                                                2,
+                                                                3,
+                                                                6,
+                                                                7
+                                                            ]
+                                                        },
+                                                        "message": {
+                                                            "type": "string",
+                                                            "description": "A brief description of the error"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "code",
+                                                        "message"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "command",
+                                        "command_id",
+                                        "response"
+                                    ]
+                                },
+                                "examples": {
+                                    "all_interfaces": {
+                                        "summary": "hostName and networkInterface",
+                                        "value": {
+                                            "command": "get_network",
+                                            "command_id": "req-get-network",
+                                            "payload": {
+                                                "hostName": "READER1-4A",
+                                                "networkInterface": {
+                                                    "bnep0": {
+                                                        "Status": "active",
+                                                        "deviceDiscoverableName": "READER1-4A",
+                                                        "dhcpEndAddress": "192.0.2.10",
+                                                        "dhcpStartAddress": "192.0.2.199",
+                                                        "ipAddress": "192.0.2.40",
+                                                        "isDiscoverable": true,
+                                                        "isEnabled": true,
+                                                        "isPairable": true,
+                                                        "macAddress": "00:00:5E:00:53:02",
+                                                        "passKey": "1234",
+                                                        "subnetMask": "255.255.0.0",
+                                                        "usePassKey": true
+                                                    },
+                                                    "eth0": {
+                                                        "IPV4": {
+                                                            "dhcp": true,
+                                                            "dnsAddress": "192.0.2.53",
+                                                            "domainName": "example.com",
+                                                            "gatewayAddress": "192.0.2.1",
+                                                            "ipAddress": "192.0.2.21",
+                                                            "subnetMask": "255.255.255.0"
+                                                        },
+                                                        "IPV6": {
+                                                            "dhcp": true,
+                                                            "dnsAddress": "",
+                                                            "domainName": "example.com",
+                                                            "gatewayAddress": "fe80::f6ee:31ff:fe0c:5a1f",
+                                                            "ipAddress": "2001:db8:10:233:48:d9fe:bed:4e00:b12f",
+                                                            "prefix": "64"
+                                                        },
+                                                        "Status": "connected",
+                                                        "isEnabled": true,
+                                                        "macAddress": "00:00:5E:00:53:01"
+                                                    },
+                                                    "mlan0": {
+                                                        "IPV4": {
+                                                            "dhcp": true,
+                                                            "dnsAddress": "",
+                                                            "domainName": "",
+                                                            "gatewayAddress": "",
+                                                            "ipAddress": "",
+                                                            "subnetMask": ""
+                                                        },
+                                                        "IPV6": {
+                                                            "dhcp": true,
+                                                            "dnsAddress": "",
+                                                            "domainName": "",
+                                                            "gatewayAddress": "",
+                                                            "ipAddress": "",
+                                                            "prefix": ""
+                                                        },
+                                                        "Status": "disabled",
+                                                        "accesspoint": {
+                                                            "autoConn": false,
+                                                            "essid": ""
+                                                        },
+                                                        "isEnabled": false
+                                                    },
+                                                    "uap0": {
+                                                        "Clients": [],
+                                                        "isEnabled": false,
+                                                        "isHidden": false,
+                                                        "securityType": "WPA2Personal",
+                                                        "ssid": "",
+                                                        "ssidPassword": ""
+                                                    }
+                                                }
+                                            },
+                                            "response": "success"
+                                        }
+                                    },
+                                    "Bluetooth": {
+                                        "summary": "Bluetooth",
+                                        "value": {
+                                            "command": "get_network",
+                                            "command_id": "req-get-network",
+                                            "payload": {
+                                                "hostName": "READER1-4A",
+                                                "networkInterface": {
+                                                    "bnep0": {
+                                                        "Status": "active",
+                                                        "deviceDiscoverableName": "READER1-4A",
+                                                        "dhcpEndAddress": "192.0.2.10",
+                                                        "dhcpStartAddress": "192.0.2.199",
+                                                        "ipAddress": "192.0.2.40",
+                                                        "isDiscoverable": true,
+                                                        "isEnabled": true,
+                                                        "isPairable": true,
+                                                        "macAddress": "00:00:5E:00:53:02",
+                                                        "passKey": "1233",
+                                                        "subnetMask": "255.255.0.0",
+                                                        "usePassKey": false
+                                                    }
+                                                }
+                                            },
+                                            "response": "success"
+                                        }
+                                    },
+                                    "Ethernet": {
+                                        "summary": "Ethernet",
+                                        "value": {
+                                            "command": "get_network",
+                                            "command_id": "req-get-network",
+                                            "payload": {
+                                                "hostName": "READER1-AB",
+                                                "networkInterface": {
+                                                    "eth0": {
+                                                        "IPV4": {
+                                                            "dhcp": true,
+                                                            "dnsAddress": "192.0.2.53",
+                                                            "domainName": "example.com",
+                                                            "gatewayAddress": "192.0.2.1",
+                                                            "ipAddress": "192.0.2.20",
+                                                            "subnetMask": "255.255.255.0"
+                                                        },
+                                                        "IPV6": {
+                                                            "dhcp": true,
+                                                            "dnsAddress": "2001:db8:10:233:1::201",
+                                                            "domainName": "example.com",
+                                                            "gatewayAddress": "fe80::f6ee:31ff:fe0c:5a1f",
+                                                            "ipAddress": "2001:db8:10:233:45:eab:f51f:957e:f729",
+                                                            "prefix": 64
+                                                        },
+                                                        "Status": "connected",
+                                                        "isEnabled": true,
+                                                        "macAddress": "00:00:5E:00:53:04"
+                                                    }
+                                                }
+                                            },
+                                            "response": "success"
+                                        }
+                                    },
+                                    "Hotspot": {
+                                        "summary": "uap0 enabled",
+                                        "value": {
+                                            "command": "get_network",
+                                            "command_id": "req-get-network",
+                                            "payload": {
+                                                "hostName": "READER1-AB",
+                                                "networkInterface": {
+                                                    "uap0": {
+                                                        "Clients": [
+                                                            {
+                                                                "IP": "192.0.2.41",
+                                                                "MAC": "00:00:5e:00:53:03",
+                                                                "hostName": "READER1-A7"
+                                                            }
+                                                        ],
+                                                        "isEnabled": true,
+                                                        "isHidden": false,
+                                                        "securityType": "WPA2Personal",
+                                                        "ssid": "EXAMPLE_HOTSPOT",
+                                                        "ssidPassword": "12345678"
+                                                    }
+                                                }
+                                            },
+                                            "response": "success"
+                                        }
+                                    },
+                                    "WAN": {
+                                        "summary": "wan0",
+                                        "value": {
+                                            "command": "get_network",
+                                            "command_id": "req-get-network",
+                                            "payload": {
+                                                "hostName": "READER1-AB",
+                                                "networkInterface": {
+                                                    "wan0": {
+                                                        "Status": "offline",
+                                                        "activeSim": "esim",
+                                                        "esim": {
+                                                            "apn": "example-apn",
+                                                            "currentDataClass": "5G",
+                                                            "currentServiceProvider": "Jio True5G",
+                                                            "enableIPv6": true,
+                                                            "enablePin": false,
+                                                            "enableRoaming": false,
+                                                            "highestAvailableDataClass": "5G",
+                                                            "internetAccess": false,
+                                                            "packetServiceState": "Attached",
+                                                            "preferredNetworkType": "AUTO",
+                                                            "registerState": "Home",
+                                                            "rsrp": "-110.0dBm",
+                                                            "rsrq": "-12.0dB",
+                                                            "rssi": "0.0dBm",
+                                                            "signalBar": 2,
+                                                            "simState": "Initialized",
+                                                            "snr": "10.5dB"
+                                                        },
+                                                        "isEnabled": true
+                                                    }
+                                                }
+                                            },
+                                            "response": "success"
+                                        }
+                                    },
+                                    "WiFi": {
+                                        "summary": "mlan0 connected",
+                                        "value": {
+                                            "command": "get_network",
+                                            "command_id": "req-get-network",
+                                            "payload": {
+                                                "hostName": "READER1-AB",
+                                                "networkInterface": {
+                                                    "mlan0": {
+                                                        "IPV4": {
+                                                            "dhcp": true,
+                                                            "dnsAddress": "192.0.2.14",
+                                                            "domainName": "example.lan",
+                                                            "gatewayAddress": "192.0.2.1",
+                                                            "ipAddress": "192.0.2.13",
+                                                            "subnetMask": "255.255.255.0"
+                                                        },
+                                                        "IPV6": {
+                                                            "dhcp": true,
+                                                            "dnsAddress": "2001:db8:53::5",
+                                                            "domainName": "example.lan",
+                                                            "gatewayAddress": "fe80:0:75e4::1",
+                                                            "ipAddress": "2001:db8:54:0:ffff:ffff:ffff:ff92",
+                                                            "prefix": "128"
+                                                        },
+                                                        "Status": "connected",
+                                                        "accesspoint": {
+                                                            "autoConn": true,
+                                                            "essid": "Example_WiFi_WPA2_24_ENT_SHA256",
+                                                            "security": {
+                                                                "authentication": "PEAP",
+                                                                "innerAuthentication": "MSCHAPV2",
+                                                                "password": "************",
+                                                                "securityType": "WPA2Enterprise",
+                                                                "userName": "example-user"
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            "response": "success"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

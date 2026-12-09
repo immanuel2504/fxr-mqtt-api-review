@@ -1,0 +1,38 @@
+--- Approved Schemas/openapi_md.json (before ASC-41/42)
++++ Approved Schemas/openapi_md.json (ASC-41/42 approved)
+@@ -25601,13 +25601,15 @@
+                                     "payload": {
+                                         "type": "object",
+                                         "required": [
+-                                            "autostart"
++                                            "autostart",
++                                            "appname"
+                                         ],
+                                         "properties": {
+                                             "appname": {
+                                                 "type": "string",
+                                                 "description": "Required for MQTT API. Not needed for local REST (use path parameter instead).",
+-                                                "example": "mylogger"
++                                                "example": "mylogger",
++                                                "minLength": 1
+                                             },
+                                             "autostart": {
+                                                 "type": "boolean",
+@@ -26335,11 +26337,15 @@
+                                             "appname": {
+                                                 "type": "string",
+                                                 "description": "Required for MQTT API. Not needed for local REST (use path parameter instead).",
+-                                                "example": "mylogger"
++                                                "example": "mylogger",
++                                                "minLength": 1
+                                             }
+                                         },
+                                         "title": "set_uninstallUserapp",
+-                                        "description": "uninstall userapp"
++                                        "description": "uninstall userapp",
++                                        "required": [
++                                            "appname"
++                                        ]
+                                     }
+                                 },
+                                 "required": [

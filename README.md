@@ -1,4 +1,32 @@
-# FXR MQTT API schema review
+# REST and MQTT API schema review
+
+## Latest REST review
+
+[Download the REST developer review Excel](project/Developer%20Requests/REST%20API%20Schema%20Review%20-%20Developer%20Action%20Items.xlsx)
+
+The workbook contains 120 review items across GET and PUT `/cloud/config`, `/cloud/network`, and `/cloud/mode`. Each item includes its affected REST location, current issue, required correction or confirmation, and a column for the developer's response.
+
+## Complete project
+
+The [project folder](project) contains the schemas, review workbooks, master trackers, group documents, source report, changes, and validation records.
+
+| Files | Location |
+|---|---|
+| Developer review workbooks and requests | [Developer Requests](project/Developer%20Requests) |
+| Master tracking workbooks | [Issue Tracker](project/Issue%20Tracker) |
+| Approved documentation schemas | [Approved Schemas](project/Approved%20Schemas) |
+| Developer source specification | [Developer Updates](project/Developer%20Updates) |
+| Documentation team source | [Documentation Team Updates](project/Documentation%20Team%20Updates) |
+| Corrected schema copies | [Corrected Schemas](project/Corrected%20Schemas) |
+| Review documents and PDFs | [Review Documents](project/Review%20Documents) |
+| Source report | [Source Reports](project/Source%20Reports) |
+| Change records | [Changes](project/Changes) |
+| Validation records | [Validation](project/Validation) |
+| Original documentation project | [Original Project](project/Original%20Project) |
+
+The latest REST review workbook is linked above. Earlier workbooks and group PDFs are retained in their existing folders. Pending technical questions remain open for developer confirmation.
+
+## MQTT group reviews
 
 All 58 service-check findings are organized into 11 groups. Each group PDF explains the current supplied schema, proposed corrections, examples and acceptance criteria.
 

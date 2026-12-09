@@ -1,0 +1,28 @@
+[
+  {
+    "id": "DEV-G1-01",
+    "finding": "ASC-9",
+    "status": "Draft - awaiting approval",
+    "source": "openAPISpec 16.yaml",
+    "location": "/paths/~1cloud~1supportedStandardList/get/parameters/0 and responses/200/content/application~1json/schema",
+    "existing_issue": "region has no required: true. The success schema does not require SupportedStandards.",
+    "requested_update": "Set the region query parameter required: true. Add required: [SupportedStandards] to the HTTP 200 success schema.",
+    "clarification": "Confirm the current firmware response and HTTP status when region is omitted. No HTTP mapping has been added to our documentation.",
+    "example": "GET /cloud/supportedStandardList must not be documented as valid without region. GET /cloud/supportedStandardList?region=Argentina supplies it.",
+    "evidence": "Original service-check report ASC-9, pages 23-24. Both documentation copies corrected and schema-tested.",
+    "message": "Please update the developer REST source openAPISpec 16.yaml for ASC-9. At GET /cloud/supportedStandardList, mark the region query parameter required: true and require SupportedStandards in the HTTP 200 response schema. The source review reports that omitting region fails with Region name not provided. Please also confirm the current release HTTP status/error body for that case. Our documentation copies have been corrected. Please provide the revised source specification."
+  },
+  {
+    "id": "DEV-G1-02",
+    "finding": "ASC-13",
+    "status": "Draft - awaiting approval",
+    "source": "openAPISpec 16.yaml",
+    "location": "/components/schemas/error.v1/properties/code and shared error overview",
+    "existing_issue": "The integer accepts codes 4 and 5, but their meanings, triggers and additional manager code scope are not explained.",
+    "requested_update": "Document gateway codes 1-7 and their triggers, the one-shot get_status behavior for code 5, and additional certificate/app-install manager codes. Preserve integer support for manager codes.",
+    "clarification": "Confirm the target firmware release, which REST operations expose gateway versus manager codes, and their HTTP status/body mapping. MQTT envelope rules are documented from the report and do not require a separate developer MQTT specification.",
+    "example": "Code 4: unknown/unsupported command or channel. Code 5: prior firmware update failed, reported once through get_status. Installation can report manager code 0 or other nonnegative values.",
+    "evidence": "Original service-check report ASC-13, pages 27-28. Code field schema and complete MQTT failure replies tested.",
+    "message": "Please update openAPISpec 16.yaml for ASC-13. error.v1.code already accepts integer codes 4 and 5, but the source specification needs a shared table for gateway codes 1-7, their triggers and the additional certificate/user-app installation manager codes. The review reports code 5 once through a later get_status after a failed firmware update. Please confirm this for the target firmware release and identify the REST operations and HTTP error bodies/statuses that use gateway versus manager codes. Our documentation does not infer an HTTP status mapping from the MQTT error codes. Please return the clarification and updated REST source."
+  }
+]

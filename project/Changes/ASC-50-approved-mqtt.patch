@@ -1,0 +1,761 @@
+--- Approved Schemas/openapi_md.json (before ASC-50)
++++ Approved Schemas/openapi_md.json (ASC-50 approved)
+@@ -3,7 +3,7 @@
+     "info": {
+         "title": "FXR Fixed Readers MQTT API Documentation",
+         "version": "1.0.0",
+-        "description": "# Overview\n\nThis MQTT API controls Zebra **FXR** RFID readers.\n\nIt covers command payloads, responses, events, and configuration workflows used to monitor and control reader operation."
++        "description": "# Overview\n\nThis MQTT API controls Zebra **FXR** RFID readers.\n\nIt covers command payloads, responses, events, and configuration workflows used to monitor and control reader operation.\n\n## MQTT request envelope validation\n\nEvery MQTT command request must be a JSON object containing only command, command_id and payload. All three members are required. command and command_id must be strings. payload must be an object. Do not add other top-level members such as trace_id or timestamp.\n\nFor a command without parameters, send an empty payload object: \"payload\": {}. Each command defines the permitted members inside its own payload. The outer-envelope restriction does not replace or change those command-specific payload rules.\n\nThe reader reports envelope validation failures with error code 1:\n\n| Invalid input | Reported validation error |\n|---|---|\n| Unknown top-level member | unsupported fields: followed by the member names |\n| Missing command, command_id or payload | The missing member names are included in the error message |\n| Wrong member type | unsupported field values: identifies the member and expected string or JSON object type |\n| Request value is not a JSON object | Invalid JSON payload expected json object |\n| Malformed JSON text | E: JSON Parse Exception |\n\nThese rules apply to the MQTT message envelope. REST requests use their endpoint-specific paths, query parameters and bodies."
+     },
+     "tags": [
+         {
+@@ -352,7 +352,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "verbose_false": {
+@@ -2347,7 +2348,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "access_operations": {
+@@ -2856,7 +2858,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "start_BLE_and_RFID": {
+@@ -3122,7 +3125,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "stop_BLE_and_RFID": {
+@@ -3319,7 +3323,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_configuration": {
+@@ -3475,7 +3480,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "enable_preselection": {
+@@ -3616,7 +3622,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_configuration": {
+@@ -4605,7 +4612,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "advanced_quiet_tags": {
+@@ -4965,7 +4973,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_configuration": {
+@@ -5124,7 +5133,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_configuration": {
+@@ -5659,7 +5669,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_configuration": {
+@@ -8698,7 +8709,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "aws_data_endpoint": {
+@@ -9594,7 +9606,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "mode": {
+@@ -10733,7 +10746,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "aws_iot_all_channels_certificate_files": {
+@@ -12189,7 +12203,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_configuration": {
+@@ -13125,7 +13140,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_configuration": {
+@@ -13363,7 +13379,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "set_cable_loss": {
+@@ -13520,7 +13537,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "reboot": {
+@@ -13684,7 +13702,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "set_password": {
+@@ -13839,7 +13858,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_hostname": {
+@@ -13995,7 +14015,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "hostName": {
+@@ -14135,7 +14156,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_configuration": {
+@@ -14325,7 +14347,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "amber_flash_60s": {
+@@ -14505,7 +14528,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_configuration": {
+@@ -14758,7 +14782,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "flipped_orientation": {
+@@ -14932,7 +14957,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_configuration": {
+@@ -15222,7 +15248,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_configuration": {
+@@ -15471,7 +15498,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "amber_med_flash": {
+@@ -15626,7 +15654,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_configuration": {
+@@ -15823,7 +15852,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "port3_high": {
+@@ -15967,7 +15997,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_configuration": {
+@@ -16156,7 +16187,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_configuration": {
+@@ -16424,7 +16456,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "canada_fcc_15": {
+@@ -16598,7 +16631,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_configuration": {
+@@ -16762,7 +16796,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "argentina": {
+@@ -17253,7 +17288,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_configuration": {
+@@ -17493,7 +17529,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "radio_packet_log_on": {
+@@ -17651,7 +17688,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_configuration": {
+@@ -17802,7 +17840,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_configuration": {
+@@ -17941,7 +17980,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_configuration": {
+@@ -18092,7 +18132,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_configuration": {
+@@ -18243,7 +18284,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_configuration": {
+@@ -18394,7 +18436,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_configuration": {
+@@ -18545,7 +18588,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_configuration": {
+@@ -18685,7 +18729,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_configuration": {
+@@ -19206,7 +19251,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "kolkata": {
+@@ -19368,7 +19414,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_configuration": {
+@@ -19553,7 +19600,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "legacy_primary_and_backup": {
+@@ -19727,7 +19775,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_certificates": {
+@@ -19977,7 +20026,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "delete_client_certificate": {
+@@ -20229,7 +20279,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "https_basic_authentication": {
+@@ -20466,7 +20517,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "refresh_client_by_type": {
+@@ -20641,7 +20693,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_ca_certificates": {
+@@ -20805,7 +20858,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "install_ca_certificate": {
+@@ -20968,7 +21022,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "delete_ca_certificate": {
+@@ -21123,7 +21178,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "all_interfaces": {
+@@ -22625,7 +22681,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "Network_bluetooth": {
+@@ -23210,7 +23267,8 @@
+                                     "command": "get_availableWifiNetworks",
+                                     "command_id": "a12cb345654",
+                                     "payload": {}
+-                                }
++                                },
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_wifi_networks": {
+@@ -23550,7 +23608,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_network_interfaces": {
+@@ -23727,7 +23786,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_read_points": {
+@@ -23875,7 +23935,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_gps_coordinates": {
+@@ -24064,7 +24125,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_esim_config": {
+@@ -24308,7 +24370,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "add_profile": {
+@@ -24631,7 +24694,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "https_basic_authentication": {
+@@ -24791,7 +24855,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "revert_to_previous_os": {
+@@ -25016,7 +25081,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "app-install-basic": {
+@@ -25241,7 +25307,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "start_app": {
+@@ -25390,7 +25457,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "stop_app": {
+@@ -25547,7 +25615,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "autostart_false": {
+@@ -25702,7 +25771,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_installed_apps": {
+@@ -25900,7 +25970,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "send_data_to_reader_gateway": {
+@@ -26060,7 +26131,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "pass_through": {
+@@ -26241,7 +26313,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "uninstall_app": {
+@@ -26384,7 +26457,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "get_configuration": {
+@@ -27152,7 +27226,8 @@
+                                     "command",
+                                     "command_id",
+                                     "payload"
+-                                ]
++                                ],
++                                "additionalProperties": false
+                             },
+                             "examples": {
+                                 "disable_ble": {
