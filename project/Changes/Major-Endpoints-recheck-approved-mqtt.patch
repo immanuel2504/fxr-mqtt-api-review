@@ -1,0 +1,180 @@
+--- Approved Schemas/openapi_md.json (before recheck corrections)
++++ Approved Schemas/openapi_md.json (confirmed recheck corrections)
+@@ -5910,7 +5910,11 @@
+                                                                                                             "operands": {
+                                                                                                                 "$ref": "#/components/schemas/conditionsArray.v1"
+                                                                                                             }
+-                                                                                                        }
++                                                                                                        },
++                                                                                                        "required": [
++                                                                                                            "operator",
++                                                                                                            "operands"
++                                                                                                        ]
+                                                                                                     }
+                                                                                                 ],
+                                                                                                 "title": "Action Conditions",
+@@ -7705,7 +7709,11 @@
+                                                                                         "operands": {
+                                                                                             "$ref": "#/components/schemas/conditionsArray.v1"
+                                                                                         }
+-                                                                                    }
++                                                                                    },
++                                                                                    "required": [
++                                                                                        "operator",
++                                                                                        "operands"
++                                                                                    ]
+                                                                                 }
+                                                                             ],
+                                                                             "title": "Action Conditions",
+@@ -7959,7 +7967,7 @@
+                                                                                                         },
+                                                                                                         "qos": {
+                                                                                                             "type": "number",
+-                                                                                                            "description": "MQTT Quality of Service level (0 = at most once, 1 = at least once).",
++                                                                                                            "description": "MQTT Quality of Service. Generic mqtt connections support integer values 0, 1 and 2. Cloud-provider limits are provider-specific.",
+                                                                                                             "example": 0
+                                                                                                         },
+                                                                                                         "reconnectDelay": {
+@@ -8092,10 +8100,108 @@
+                                                                                         },
+                                                                                         "type": {
+                                                                                             "type": "string",
+-                                                                                            "description": "Connection type. Supported values: mqtt, mqtt-GCP, mqtt-AWS, mqtt-Azure, httpPost, WEBSOCKET, tcpip-server, keyboard-emulation. Only one WEBSOCKET, tcpip-server, or keyboard-emulation connection is allowed at a time.",
++                                                                                            "description": "Connection type. Supported values: mqtt, mqtt-GCP, mqtt-AWS, mqtt-AZURE, httpPost, WEBSOCKET, tcpip-server, keyboard-emulation. Only one WEBSOCKET, tcpip-server, or keyboard-emulation connection is allowed at a time.",
+                                                                                             "example": "mqtt"
+                                                                                         }
+-                                                                                    }
++                                                                                    },
++                                                                                    "allOf": [
++                                                                                        {
++                                                                                            "anyOf": [
++                                                                                                {
++                                                                                                    "not": {
++                                                                                                        "required": [
++                                                                                                            "type"
++                                                                                                        ],
++                                                                                                        "properties": {
++                                                                                                            "type": {
++                                                                                                                "enum": [
++                                                                                                                    "mqtt",
++                                                                                                                    "mqtt-AWS",
++                                                                                                                    "mqtt-AZURE"
++                                                                                                                ]
++                                                                                                            }
++                                                                                                        }
++                                                                                                    }
++                                                                                                },
++                                                                                                {
++                                                                                                    "properties": {
++                                                                                                        "options": {
++                                                                                                            "properties": {
++                                                                                                                "additional": {
++                                                                                                                    "properties": {
++                                                                                                                        "keepAlive": {
++                                                                                                                            "type": "integer"
++                                                                                                                        },
++                                                                                                                        "reconnectDelay": {
++                                                                                                                            "type": "integer"
++                                                                                                                        },
++                                                                                                                        "reconnectDelayMax": {
++                                                                                                                            "type": "integer"
++                                                                                                                        },
++                                                                                                                        "qos": {
++                                                                                                                            "type": "integer"
++                                                                                                                        }
++                                                                                                                    }
++                                                                                                                }
++                                                                                                            }
++                                                                                                        }
++                                                                                                    }
++                                                                                                }
++                                                                                            ]
++                                                                                        },
++                                                                                        {
++                                                                                            "anyOf": [
++                                                                                                {
++                                                                                                    "not": {
++                                                                                                        "required": [
++                                                                                                            "type"
++                                                                                                        ],
++                                                                                                        "properties": {
++                                                                                                            "type": {
++                                                                                                                "enum": [
++                                                                                                                    "mqtt"
++                                                                                                                ]
++                                                                                                            }
++                                                                                                        }
++                                                                                                    }
++                                                                                                },
++                                                                                                {
++                                                                                                    "properties": {
++                                                                                                        "options": {
++                                                                                                            "type": "object",
++                                                                                                            "required": [
++                                                                                                                "endpoint",
++                                                                                                                "enableSecurity",
++                                                                                                                "additional",
++                                                                                                                "publishTopic"
++                                                                                                            ],
++                                                                                                            "properties": {
++                                                                                                                "additional": {
++                                                                                                                    "type": "object",
++                                                                                                                    "required": [
++                                                                                                                        "keepAlive",
++                                                                                                                        "cleanSession",
++                                                                                                                        "debug",
++                                                                                                                        "reconnectDelay",
++                                                                                                                        "reconnectDelayMax",
++                                                                                                                        "clientId",
++                                                                                                                        "qos"
++                                                                                                                    ],
++                                                                                                                    "properties": {
++                                                                                                                        "qos": {
++                                                                                                                            "type": "integer",
++                                                                                                                            "minimum": 0,
++                                                                                                                            "maximum": 2
++                                                                                                                        }
++                                                                                                                    }
++                                                                                                                }
++                                                                                                            }
++                                                                                                        }
++                                                                                                    }
++                                                                                                }
++                                                                                            ]
++                                                                                        }
++                                                                                    ]
+                                                                                 },
+                                                                                 "example": [
+                                                                                     {
+@@ -8876,7 +8982,7 @@
+                                                                 {
+                                                                     "name": "DATA_AZURE",
+                                                                     "description": "Tag events to Azure IoT Hub",
+-                                                                    "type": "mqtt-Azure",
++                                                                    "type": "mqtt-AZURE",
+                                                                     "options": {
+                                                                         "enableSecurity": true,
+                                                                         "endpoint": {
+@@ -8894,7 +9000,8 @@
+                                                                             "keepAlive": 120,
+                                                                             "qos": 1,
+                                                                             "reconnectDelay": 600,
+-                                                                            "reconnectDelayMax": 86400
++                                                                            "reconnectDelayMax": 86400,
++                                                                            "debug": false
+                                                                         },
+                                                                         "publishTopic": [
+                                                                             "devices/READER1-DATA/messages/events/"
+@@ -35069,7 +35176,11 @@
+                             "operands": {
+                                 "$ref": "#/components/schemas/conditionsArray.v1"
+                             }
+-                        }
++                        },
++                        "required": [
++                            "operator",
++                            "operands"
++                        ]
+                     }
+                 ],
+                 "title": "Action Conditions",

@@ -1,0 +1,163 @@
+{
+  "finding": "ASC-11",
+  "approval_date": "2026-12-10",
+  "status": "Confirmed REST/MQTT wording and alias guidance corrected. Component/model validation remains open.",
+  "results": {
+    "rest": {
+      "file": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\FXR_rest_api.yaml",
+      "before_sha256": "75f93804c1d1d08db0c125231af92e795924813b3d4d7049b79c2f531f737d71",
+      "backup": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\History\\FXR_rest_api.before-ASC-11-wording-2026-12-10.yaml",
+      "test_count": 12,
+      "tests": [
+        {
+          "case": "radio_control DEBUG",
+          "valid_before": true,
+          "valid_after": true
+        },
+        {
+          "case": "reader_gateway TRACE",
+          "valid_before": true,
+          "valid_after": true
+        },
+        {
+          "case": "RC alias",
+          "valid_before": true,
+          "valid_after": true
+        },
+        {
+          "case": "RG alias",
+          "valid_before": true,
+          "valid_after": true
+        },
+        {
+          "case": "radio_control TRACE remains a pending schema gap",
+          "valid_before": true,
+          "valid_after": true
+        },
+        {
+          "case": "unknown level",
+          "valid_before": false,
+          "valid_after": false
+        },
+        {
+          "case": "unknown component",
+          "valid_before": false,
+          "valid_after": false
+        },
+        {
+          "case": "missing item level",
+          "valid_before": false,
+          "valid_after": false
+        },
+        {
+          "case": "nonboolean radioPacketLog",
+          "valid_before": false,
+          "valid_after": false
+        },
+        {
+          "case": "empty configuration validation unchanged",
+          "valid_before": true,
+          "valid_after": true
+        },
+        {
+          "case": "existing request example radio_packet_log_on",
+          "valid_before": true,
+          "valid_after": true
+        },
+        {
+          "case": "existing request example rg_debug_packet_on",
+          "valid_before": true,
+          "valid_after": true
+        }
+      ],
+      "scope": "Only Set Logs operation guidance and componentName/level descriptions. Enums, required fields, examples, defaults and responses preserved.",
+      "after_sha256": "6a850f67b71f24e4f0531106eed7371b4b94da1379d1c9fcfa46c9dcb3a06cc1"
+    },
+    "mqtt": {
+      "file": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\openapi_md.json",
+      "before_sha256": "1af7998f7f969b38d1344227819448ac41bc04d9cfce7c251f78b182dc7765b8",
+      "backup": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\History\\openapi_md.before-ASC-11-wording-2026-12-10.json",
+      "test_count": 12,
+      "tests": [
+        {
+          "case": "radio_control DEBUG",
+          "valid_before": true,
+          "valid_after": true
+        },
+        {
+          "case": "reader_gateway TRACE",
+          "valid_before": true,
+          "valid_after": true
+        },
+        {
+          "case": "RC alias",
+          "valid_before": true,
+          "valid_after": true
+        },
+        {
+          "case": "RG alias",
+          "valid_before": true,
+          "valid_after": true
+        },
+        {
+          "case": "radio_control TRACE remains a pending schema gap",
+          "valid_before": true,
+          "valid_after": true
+        },
+        {
+          "case": "unknown level",
+          "valid_before": false,
+          "valid_after": false
+        },
+        {
+          "case": "unknown component",
+          "valid_before": false,
+          "valid_after": false
+        },
+        {
+          "case": "missing item level",
+          "valid_before": false,
+          "valid_after": false
+        },
+        {
+          "case": "nonboolean radioPacketLog",
+          "valid_before": false,
+          "valid_after": false
+        },
+        {
+          "case": "empty configuration validation unchanged",
+          "valid_before": true,
+          "valid_after": true
+        },
+        {
+          "case": "existing request example radio_packet_log_on",
+          "valid_before": true,
+          "valid_after": true
+        },
+        {
+          "case": "existing request example rg_debug_packet_on",
+          "valid_before": true,
+          "valid_after": true
+        }
+      ],
+      "scope": "Only Set Logs operation guidance and componentName/level descriptions. Enums, required fields, examples, defaults and responses preserved.",
+      "after_sha256": "1136dd2954ddedccfe60585a0849743162e72c2764f98d0c1c80595e9a6ae250"
+    }
+  },
+  "test_count": 24,
+  "developer_source_unchanged": true,
+  "protected_hashes": {
+    "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Developer Updates\\openAPISpec 16.yaml": "51916258a365f4f2885230b31736df1b8ac157f028e1b6ab63037a9b9d5160be",
+    "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Documentation Team Updates\\openapi_md.json": "76c30a1f081df33818088bbdb90f6965df75c63f6696d80dba4a231be749a542",
+    "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Documentation Team Updates\\FXR_rest_api.yaml": "2b5f584da22f8ba61d66a89423e25b8498ddf246a32ce5c3762d6d6105cec0ab",
+    "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Corrected Schemas\\openapi_md.json": "1bd2925f61cc832bc8bcdf5a48eec33f952a5e46d56eda08a380bd0527743117",
+    "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Corrected Schemas\\FXR_rest_api.yaml": "b2bed49de98e524ec8e40d96824f67a2d2a619a602793a3e88cf4d7fbb6c9be5"
+  },
+  "pending": [
+    "Component/model-specific schema enforcement and FX behavior",
+    "ASC-45 omitted settings and partial application",
+    "REST missing body and empty configuration behavior",
+    "Actual failure statuses, bodies and MQTT failure mapping"
+  ],
+  "runtime_testing": "No reader execution. Schema validation behavior intentionally unchanged."
+}

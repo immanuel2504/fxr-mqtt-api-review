@@ -1,0 +1,20 @@
+--- Approved Schemas/openapi_md.json (before ASC-38)
++++ Approved Schemas/openapi_md.json (ASC-38 approved)
+@@ -19744,7 +19744,7 @@
+                     "Certificate"
+                 ],
+                 "summary": "Get Certs",
+-                "description": "## 1. Description\n\nThe `get_certificates` command retrieves the certificates installed on the reader.\n\nThis command returns an array. Each item has:\n\n- `name`\n- `type` — `server`, `client`, or `app`\n- `serial`\n- `validityStart`, `validityEnd`\n- `installTime`\n- `issuerName`, `subjectName`\n- `publickey`\n\n## 2. Command Details\n\n| Property | Value |\n|---|---|\n| MQTT Command | `get_certificates` |\n| Pattern Name | Certificate Inventory Query |\n| REST Endpoint | `GET /cloud/certificates` |\n| Communication Type | Bidirectional (Cloud to Device, Device to Cloud) |\n| Applies To | FXR readers |\n| Supported Operations | Retrieve installed certificates |\n\n## 3. When to Use This Command\n\nUse `get_certificates` to:\n\n- Read installed certificates after `set_updateCertificate` or `del_certificate`\n",
++                "description": "## 1. Description\n\nThe `get_certificates` command retrieves the certificates installed on the reader.\n\nThis command returns an array. Each item has:\n\n- `name`\n- `type` — `server`, `client`, or `app`\n- `serial`\n- `validityStart`, `validityEnd`\n- `installTime`\n- `issuerName`, `subjectName`\n- `publickey` — PEM-formatted public key for a server certificate; an empty string for client and app certificates.\n\n## 2. Command Details\n\n| Property | Value |\n|---|---|\n| MQTT Command | `get_certificates` |\n| Pattern Name | Certificate Inventory Query |\n| REST Endpoint | `GET /cloud/certificates` |\n| Communication Type | Bidirectional (Cloud to Device, Device to Cloud) |\n| Applies To | FXR readers |\n| Supported Operations | Retrieve installed certificates |\n\n## 3. When to Use This Command\n\nUse `get_certificates` to:\n\n- Read installed certificates after `set_updateCertificate` or `del_certificate`\n",
+                 "requestBody": {
+                     "required": true,
+                     "content": {
+@@ -19842,7 +19842,7 @@
+                                                             },
+                                                             "publickey": {
+                                                                 "type": "string",
+-                                                                "description": "PEM-formatted public key for the certificate."
++                                                                "description": "PEM-formatted public key for a server certificate; an empty string for client and app certificates."
+                                                             },
+                                                             "serial": {
+                                                                 "type": "string",

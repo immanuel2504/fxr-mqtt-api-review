@@ -1,0 +1,288 @@
+{
+  "date": "2026-12-10",
+  "file": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\openapi_md.json",
+  "before_sha256": "1136dd2954ddedccfe60585a0849743162e72c2764f98d0c1c80595e9a6ae250",
+  "after_sha256": "31985d7044b6beea2f1487d9637aa0839d20b2f37b63a597ead9acdee0f8a64c",
+  "backup": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\History\\openapi_md.before-Set-Mode-unified-fixed-items-2026-12-10.json",
+  "source": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Developer Updates\\openAPISpec 16.yaml",
+  "source_sha256": "51916258a365f4f2885230b31736df1b8ac157f028e1b6ab63037a9b9d5160be",
+  "status": "Partial MQTT alignment only; ASC-6 and ASC-13 remain open.",
+  "changes": [
+    {
+      "path": [
+        "paths",
+        "/set_mode",
+        "post",
+        "requestBody",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "allOf",
+        0,
+        "properties",
+        "modeSpecificSettings",
+        "oneOf",
+        0,
+        "description"
+      ],
+      "before": "Reader settings for inventory mode. If absent, the reader reports each tag on each antenna once per second.",
+      "after": "Reader settings for inventory mode. If absent, the reader will report each tag on each antenna once per minute."
+    },
+    {
+      "path": [
+        "paths",
+        "/get_mode",
+        "post",
+        "responses",
+        "default",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "properties",
+        "modeSpecificSettings",
+        "oneOf",
+        0,
+        "description"
+      ],
+      "before": "Reader settings for inventory mode. If absent, the reader reports each tag on each antenna once per second.",
+      "after": "Reader settings for inventory mode. If absent, the reader will report each tag on each antenna once per minute."
+    },
+    {
+      "path": [
+        "paths",
+        "/set_mode",
+        "post",
+        "description"
+      ],
+      "before": "## 1. Description\n\nThe `set_mode` command configures the reader's operating mode.\n\nThis call **replaces the entire mode configuration**. Fields you omit are not kept from the previous mode — send the full object you want the reader to use.\n\nThis command allows you to configure:\n\n- The operating mode type through `type`\n- Antenna port selection and transmit power through `antennas` and `transmitPower`\n- The RF environment profile through `environment`\n- Inventory stop behavior through `antennaStopCondition`\n- Gen2 query, select, and access settings\n- Report filtering, RSSI filtering, and metadata options\n\nUse this command to:\n\n- Switch between `SIMPLE`, `INVENTORY`, `PORTAL`, `CONVEYOR`, or `CUSTOM`\n- Tune antenna ports and transmit power for the deployment environment\n- Configure portal triggers or inventory intervals for the chosen mode type\n- Apply tag filtering and reporting behavior before starting inventory\n\n## 2. Command Details\n\n| Property | Value |\n|---|---|\n| MQTT Command | `set_mode` |\n| Pattern Name | Operating Mode Configuration |\n| REST Endpoint | `PUT /cloud/mode` |\n| Communication Type | Bidirectional (Cloud to Device, Device to Cloud) |\n| Applies To | FXR readers |\n| Content-Type | `application/json` |\n| Supported Mode Types | `SIMPLE`, `INVENTORY`, `PORTAL`, `CONVEYOR`, `CUSTOM` |\n| Supported Environment Profiles | `LOW_INTERFERENCE`, `HIGH_INTERFERENCE`, `VERY_HIGH_INTERFERENCE`, `AUTO_DETECT`, `DEMO` |\n\n## 3. Before You Begin\n\nDecide on your mode configuration before sending this command. Changing mode while inventory is active can disrupt reads — call `stop` first if the reader is currently reading.\n\n| What You Need | Details |\n|---|---|\n| Mode type | One of `SIMPLE`, `INVENTORY`, `PORTAL`, `CONVEYOR`, or `CUSTOM`. |\n| Antenna ports and power | Which antenna ports to enable, and transmit power in **dBm** (0.0–30.0). |\n| Environment profile | Optional. Set to match the RF environment. Use `AUTO_DETECT` if unsure. Default is `HIGH_INTERFERENCE`. |\n| Mode-specific settings | Inventory interval for `INVENTORY`; GPI trigger (`port` 1–4) and stop interval for `PORTAL`. Include only the sub-object for the chosen type. |\n| Gen2 and reporting | Query, selects, optional accesses (`wordCount`, not `wordCounter`), metadata (`READERLOCATION`), report filter, RSSI filter, and radio start/stop conditions. |\n\n## 4. Operating Modes\n\n### SIMPLE\n\n`SIMPLE` mode reads and reports every unique tag in the radio's field of view.\n\nBy default, the reader:\n\n- Reads tags on all antenna ports. Use `antennas` to select specific ports.\n- Reports all unique tags. Use `filter` to restrict which tags are reported.\n\n### INVENTORY\n\n`INVENTORY` mode reads tags and reports every unique tag for each antenna at a periodic interval. Each report also includes metadata such as peak RSSI and the number of reads recorded for the antenna during the interval.\n\nBy default, the reader:\n\n- Reads tags on all antenna ports. Use `antennas` to select specific ports.\n- Reports each unique tag once per reporting interval. Use `filter` to restrict which tags are reported.\n- Reports tags every second. Use `modeSpecificSettings.interval` to change the reporting interval.\n\n### CUSTOM\n\n`CUSTOM` mode exposes the low-level radio configuration options and is intended for advanced users.\n\n### PORTAL\n\n`PORTAL` mode reports every unique tag that passes each antenna after a GPI event starts the read period. The reader continues reading until no new unique tag is detected for the configured stop interval, and then waits for the next GPI event.\n\nBy default, the reader:\n\n- Reads tags on all antenna ports. Use `antennas` to select specific ports.\n- Reports all unique tags once. Use `filter` to restrict which tags are reported.\n- Waits for a `LOW` signal on GPI port 1. Use `modeSpecificSettings.startTrigger` to change the trigger.\n- Stops after no new unique tag is detected for 3 seconds. Use `modeSpecificSettings.stopInterval` to change the stop interval.\n\n### CONVEYOR\n\n`CONVEYOR` mode reads tags and reports every unique tag for each antenna.\n\nBy default, the reader:\n\n- Reads tags on all antenna ports. Use `antennas` to select specific ports.\n- Reports all unique tags once. Use `filter` to restrict which tags are reported.\n\n## 5. Mode and Field Rules\n\n| Rule | Detail |\n|---|---|\n| Wholesale replace | The new body replaces the previous mode. Omitted fields are not merged. |\n| `SIMPLE` | Do not send `tagMetaData`. Tag events include only `eventNum`, `format`, and `idHex`. |\n| `INVENTORY` | `accesses` is not allowed. Use `modeSpecificSettings.interval` to control how often each tag is reported. |\n| `PORTAL` | `radioStartConditions` and `radioStopConditions` are not allowed. GPI `port` is 1–4. |\n| Prefix `filter` | Cannot be set together with `query` or `selects`. |\n| `reportFilter` and `accesses` | Cannot both be set. |\n| Memory-bank metadata | `accesses` cannot be combined with `tagMetaData` values `RESERVED`, `EPC`, `TID`, or `USER`. |\n| Array lengths | When `transmitPower`, `antennaStopCondition`, or `query` is an array, its length must match `antennas`. |\n\nSee the `custom_comprehensive` request example for a CUSTOM mode payload that combines query, selects, and tag metadata.\n",
+      "after": "## 1. Description\n\nThe `set_mode` command configures the reader's operating mode.\n\nThis call **replaces the entire mode configuration**. Fields you omit are not kept from the previous mode — send the full object you want the reader to use.\n\nThis command allows you to configure:\n\n- The operating mode type through `type`\n- Antenna port selection and transmit power through `antennas` and `transmitPower`\n- The RF environment profile through `environment`\n- Inventory stop behavior through `antennaStopCondition`\n- Gen2 query, select, and access settings\n- Report filtering, RSSI filtering, and metadata options\n\nUse this command to:\n\n- Switch between `SIMPLE`, `INVENTORY`, `PORTAL`, `CONVEYOR`, or `CUSTOM`\n- Tune antenna ports and transmit power for the deployment environment\n- Configure portal triggers or inventory intervals for the chosen mode type\n- Apply tag filtering and reporting behavior before starting inventory\n\n## 2. Command Details\n\n| Property | Value |\n|---|---|\n| MQTT Command | `set_mode` |\n| Pattern Name | Operating Mode Configuration |\n| REST Endpoint | `PUT /cloud/mode` |\n| Communication Type | Bidirectional (Cloud to Device, Device to Cloud) |\n| Applies To | FXR readers |\n| Content-Type | `application/json` |\n| Supported Mode Types | `SIMPLE`, `INVENTORY`, `PORTAL`, `CONVEYOR`, `CUSTOM` |\n| Supported Environment Profiles | `LOW_INTERFERENCE`, `HIGH_INTERFERENCE`, `VERY_HIGH_INTERFERENCE`, `AUTO_DETECT`, `DEMO` |\n\n## 3. Before You Begin\n\nDecide on your mode configuration before sending this command. Changing mode while inventory is active can disrupt reads — call `stop` first if the reader is currently reading.\n\n| What You Need | Details |\n|---|---|\n| Mode type | One of `SIMPLE`, `INVENTORY`, `PORTAL`, `CONVEYOR`, or `CUSTOM`. |\n| Antenna ports and power | Which antenna ports to enable, and transmit power in **dBm** (0.0–30.0). |\n| Environment profile | Optional. Set to match the RF environment. Use `AUTO_DETECT` if unsure. Default is `HIGH_INTERFERENCE`. |\n| Mode-specific settings | Inventory interval for `INVENTORY`; GPI trigger (`port` 1–4) and stop interval for `PORTAL`. Include only the sub-object for the chosen type. |\n| Gen2 and reporting | Query, selects, optional accesses (`wordCount`, not `wordCounter`), metadata (`READERLOCATION`), report filter, RSSI filter, and radio start/stop conditions. |\n\n## 4. Operating Modes\n\n### SIMPLE\n\n`SIMPLE` mode reads and reports every unique tag in the radio's field of view.\n\nBy default, the reader:\n\n- Reads tags on all antenna ports. Use `antennas` to select specific ports.\n- Reports all unique tags. Use `filter` to restrict which tags are reported.\n\n### INVENTORY\n\n`INVENTORY` mode reads tags and reports every unique tag for each antenna at a periodic interval. Each report also includes metadata such as peak RSSI and the number of reads recorded for the antenna during the interval.\n\nBy default, the reader:\n\n- Reads tags on all antenna ports. Use `antennas` to select specific ports.\n- Reports each unique tag once per reporting interval. Use `filter` to restrict which tags are reported.\n- Reports tags once per minute. Use `modeSpecificSettings.interval` to change the reporting interval.\n\n### CUSTOM\n\n`CUSTOM` mode exposes the low-level radio configuration options and is intended for advanced users.\n\n### PORTAL\n\n`PORTAL` mode reports every unique tag that passes each antenna after a GPI event starts the read period. The reader continues reading until no new unique tag is detected for the configured stop interval, and then waits for the next GPI event.\n\nBy default, the reader:\n\n- Reads tags on all antenna ports. Use `antennas` to select specific ports.\n- Reports all unique tags once. Use `filter` to restrict which tags are reported.\n- Waits for a `LOW` signal on GPI port 1. Use `modeSpecificSettings.startTrigger` to change the trigger.\n- Stops after no new unique tag is detected for 3 seconds. Use `modeSpecificSettings.stopInterval` to change the stop interval.\n\n### CONVEYOR\n\n`CONVEYOR` mode reads tags and reports every unique tag for each antenna.\n\nBy default, the reader:\n\n- Reads tags on all antenna ports. Use `antennas` to select specific ports.\n- Reports all unique tags once. Use `filter` to restrict which tags are reported.\n\n## 5. Mode and Field Rules\n\n| Rule | Detail |\n|---|---|\n| Wholesale replace | The new body replaces the previous mode. Omitted fields are not merged. |\n| `SIMPLE` | Do not send `tagMetaData`. Tag events include only `eventNum`, `format`, and `idHex`. |\n| `INVENTORY` | `accesses` is not allowed. Use `modeSpecificSettings.interval` to control how often each tag is reported. |\n| `PORTAL` | `radioStartConditions` and `radioStopConditions` are not allowed. GPI `port` is 1–4. |\n| Prefix `filter` | Cannot be set together with `query` or `selects`. |\n| `reportFilter` and `accesses` | Cannot both be set. |\n| Memory-bank metadata | `accesses` cannot be combined with `tagMetaData` values `RESERVED`, `EPC`, `TID`, or `USER`. |\n| Array lengths | When `transmitPower`, `antennaStopCondition`, or `query` is an array, its length must match `antennas`. |\n\nSee the `custom_comprehensive` request example for a CUSTOM mode payload that combines query, selects, and tag metadata.\n"
+    },
+    {
+      "path": [
+        "paths",
+        "/set_mode",
+        "post",
+        "responses",
+        "default",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "oneOf",
+        1,
+        "properties",
+        "code"
+      ],
+      "before": {
+        "type": "integer",
+        "description": "The error code",
+        "example": 1,
+        "enum": [
+          1,
+          2,
+          3,
+          6,
+          7
+        ]
+      },
+      "after": {
+        "type": "integer",
+        "description": "The error code",
+        "example": 1
+      }
+    }
+  ],
+  "already_aligned": [
+    "delayAfterSelects integer 0–65 in set/get",
+    "query.tagPopulation minimum 0 in set/get",
+    "delayBetweenAntennaCycles required type/duration in set/get"
+  ],
+  "tests": [
+    {
+      "case": "0: existing delayAfterSelects constraints preserved",
+      "pass": true
+    },
+    {
+      "case": "0: existing delayBetweenAntennaCycles constraints preserved",
+      "pass": true
+    },
+    {
+      "case": "0: inventory default equals current unified description",
+      "pass": true
+    },
+    {
+      "case": "1: existing delayAfterSelects constraints preserved",
+      "pass": true
+    },
+    {
+      "case": "1: existing delayBetweenAntennaCycles constraints preserved",
+      "pass": true
+    },
+    {
+      "case": "1: inventory default equals current unified description",
+      "pass": true
+    },
+    {
+      "case": "error code schema acceptance 1",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "error code schema acceptance 4",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "error code schema acceptance 5",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "error code schema acceptance 42",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "error code schema acceptance '4'",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "error code schema acceptance 1.5",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "error code schema acceptance None",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "/set_mode requestBody example access_operations",
+      "valid_before": true,
+      "valid_after": true,
+      "regression": false
+    },
+    {
+      "case": "/set_mode requestBody example conveyor_baseline",
+      "valid_before": true,
+      "valid_after": true,
+      "regression": false
+    },
+    {
+      "case": "/set_mode requestBody example custom_comprehensive",
+      "valid_before": true,
+      "valid_after": true,
+      "regression": false
+    },
+    {
+      "case": "/set_mode requestBody example filter_by_prefix",
+      "valid_before": true,
+      "valid_after": true,
+      "regression": false
+    },
+    {
+      "case": "/set_mode requestBody example inventory_report_interval",
+      "valid_before": false,
+      "valid_after": false,
+      "regression": false
+    },
+    {
+      "case": "/set_mode requestBody example portal_gpi_trigger",
+      "valid_before": false,
+      "valid_after": false,
+      "regression": false
+    },
+    {
+      "case": "/set_mode requestBody example radio_stop_duration",
+      "valid_before": true,
+      "valid_after": true,
+      "regression": false
+    },
+    {
+      "case": "/set_mode requestBody example report_filter",
+      "valid_before": true,
+      "valid_after": true,
+      "regression": false
+    },
+    {
+      "case": "/set_mode requestBody example simple_baseline",
+      "valid_before": true,
+      "valid_after": true,
+      "regression": false
+    },
+    {
+      "case": "/set_mode requestBody example write_access_password",
+      "valid_before": true,
+      "valid_after": true,
+      "regression": false
+    },
+    {
+      "case": "/set_mode responses example success",
+      "valid_before": true,
+      "valid_after": true,
+      "regression": false
+    },
+    {
+      "case": "/get_mode responses example CONVEYOR",
+      "valid_before": true,
+      "valid_after": true,
+      "regression": false
+    },
+    {
+      "case": "/get_mode responses example INVENTORY",
+      "valid_before": false,
+      "valid_after": false,
+      "regression": false
+    },
+    {
+      "case": "/get_mode responses example PORTAL",
+      "valid_before": false,
+      "valid_after": false,
+      "regression": false
+    },
+    {
+      "case": "/get_mode responses example SIMPLE",
+      "valid_before": true,
+      "valid_after": true,
+      "regression": false
+    },
+    {
+      "case": "/get_mode responses example verbose_false",
+      "valid_before": true,
+      "valid_after": true,
+      "regression": false
+    },
+    {
+      "case": "/get_mode responses example verbose_true",
+      "valid_before": false,
+      "valid_after": false,
+      "regression": false
+    }
+  ],
+  "test_count": 30,
+  "evidence": [
+    "Latest developer YAML: inventorysettings.v1 and error.v1",
+    "ASC-6 report pp. 18–19: one-minute default",
+    "ASC-13 report pp. 27–28: MQTT enum omits valid gateway code 4; generic codes are integers."
+  ],
+  "scope": "Three default descriptions and the Set Mode failure-code enum only. Removing the enum describes an integer code contract; it does not claim every numeric code is emitted by Set Mode. Code 5 trigger belongs to get_status.",
+  "pending": [
+    "ASC-6 interval/trigger constraints and exact interval limits",
+    "ASC-13 other MQTT commands and code meanings/scope",
+    "Other Set Mode findings in developer correction workbook, including ASC-29 overlapping oneOf"
+  ],
+  "protected_hashes": {
+    "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Developer Updates\\openAPISpec 16.yaml": "51916258a365f4f2885230b31736df1b8ac157f028e1b6ab63037a9b9d5160be",
+    "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\FXR_rest_api.yaml": "6a850f67b71f24e4f0531106eed7371b4b94da1379d1c9fcfa46c9dcb3a06cc1",
+    "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Documentation Team Updates\\openapi_md.json": "76c30a1f081df33818088bbdb90f6965df75c63f6696d80dba4a231be749a542"
+  },
+  "runtime_testing": "No reader execution. Existing example acceptance preserved; pre-existing ASC-29 failures remain open.",
+  "tracker_file": "C:/Users/Admin/Desktop/FXR90 API Review and Issue Tracker/Issue Tracker/FXR90 API Master Tracker - Current.xlsx",
+  "tracker_sha256": "49c1832db5258caa26d64a5021e2b8c46e734de3ef7e47742a8ca86f150bddfb"
+}

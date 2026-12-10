@@ -1,0 +1,119 @@
+{
+  "finding": "ASC-38",
+  "approval_date": "2026-12-10",
+  "status": "REST and MQTT documentation fixed and validated; developer source wording update pending",
+  "scope": "Descriptions only. Required publickey, string type, examples and all other definitions unchanged.",
+  "developer_source_unchanged": true,
+  "developer_action": "At GET /cloud/certificates, update the publickey description to explain PEM content for server certificates and empty strings for client/app certificates. Preserve the required string field.",
+  "results": {
+    "rest": {
+      "file": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\FXR_rest_api.yaml",
+      "before_sha256": "a411145dfe47a8ce40c6479372ee38965ad85439296c8784171ff88a0d9d3609",
+      "backup": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\History\\FXR_rest_api.before-ASC-38-2026-12-10.yaml",
+      "test_count": 7,
+      "tests": [
+        {
+          "case": "client publickey",
+          "valid": true,
+          "unchanged": true
+        },
+        {
+          "case": "app publickey",
+          "valid": true,
+          "unchanged": true
+        },
+        {
+          "case": "server publickey",
+          "valid": true,
+          "unchanged": true
+        },
+        {
+          "case": "missing publickey",
+          "valid": false,
+          "unchanged": true
+        },
+        {
+          "case": "wrong publickey type None",
+          "valid": false,
+          "unchanged": true
+        },
+        {
+          "case": "wrong publickey type 123",
+          "valid": false,
+          "unchanged": true
+        },
+        {
+          "case": "existing response example",
+          "valid_before": true,
+          "valid_after": true
+        }
+      ],
+      "existing_response_examples": 1,
+      "required_publickey_preserved": true,
+      "semantic_changes": [
+        "Get Certificates operation description",
+        "publickey schema description"
+      ],
+      "after_sha256": "75f93804c1d1d08db0c125231af92e795924813b3d4d7049b79c2f531f737d71"
+    },
+    "mqtt": {
+      "file": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\openapi_md.json",
+      "before_sha256": "98142758b6bb5e86e48af38509e66cbc916863ce29d8e92f8598a5e93db7ddfb",
+      "backup": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\History\\openapi_md.before-ASC-38-2026-12-10.json",
+      "test_count": 7,
+      "tests": [
+        {
+          "case": "client publickey",
+          "valid": true,
+          "unchanged": true
+        },
+        {
+          "case": "app publickey",
+          "valid": true,
+          "unchanged": true
+        },
+        {
+          "case": "server publickey",
+          "valid": true,
+          "unchanged": true
+        },
+        {
+          "case": "missing publickey",
+          "valid": false,
+          "unchanged": true
+        },
+        {
+          "case": "wrong publickey type None",
+          "valid": false,
+          "unchanged": true
+        },
+        {
+          "case": "wrong publickey type 123",
+          "valid": false,
+          "unchanged": true
+        },
+        {
+          "case": "existing response installed_certificates",
+          "valid_before": true,
+          "valid_after": true
+        }
+      ],
+      "existing_response_examples": 1,
+      "required_publickey_preserved": true,
+      "semantic_changes": [
+        "Get Certificates operation description",
+        "publickey schema description"
+      ],
+      "after_sha256": "1af7998f7f969b38d1344227819448ac41bc04d9cfce7c251f78b182dc7765b8"
+    }
+  },
+  "test_count": 14,
+  "protected_hashes": {
+    "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Developer Updates\\openAPISpec 16.yaml": "51916258a365f4f2885230b31736df1b8ac157f028e1b6ab63037a9b9d5160be",
+    "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Documentation Team Updates\\openapi_md.json": "76c30a1f081df33818088bbdb90f6965df75c63f6696d80dba4a231be749a542",
+    "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Documentation Team Updates\\FXR_rest_api.yaml": "2b5f584da22f8ba61d66a89423e25b8498ddf246a32ce5c3762d6d6105cec0ab",
+    "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Corrected Schemas\\openapi_md.json": "1bd2925f61cc832bc8bcdf5a48eec33f952a5e46d56eda08a380bd0527743117",
+    "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Corrected Schemas\\FXR_rest_api.yaml": "b2bed49de98e524ec8e40d96824f67a2d2a619a602793a3e88cf4d7fbb6c9be5"
+  },
+  "runtime_testing": "No reader execution. Schema acceptance and existing response examples checked for regression."
+}

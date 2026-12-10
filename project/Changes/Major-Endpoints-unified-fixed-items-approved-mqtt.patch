@@ -1,0 +1,655 @@
+--- Approved Schemas/openapi_md.json (before major endpoint source alignment)
++++ Approved Schemas/openapi_md.json (confirmed major endpoint source alignment)
+@@ -5788,11 +5788,12 @@
+                                                                                 "3": {
+                                                                                     "type": "string",
+                                                                                     "enum": [
++                                                                                        "OFF",
+                                                                                         "RED",
+                                                                                         "GREEN",
+                                                                                         "AMBER"
+                                                                                     ],
+-                                                                                    "description": "set default color for LED 4"
++                                                                                    "description": "Set the startup default color for LED 3."
+                                                                                 }
+                                                                             }
+                                                                         },
+@@ -5875,7 +5876,7 @@
+                                                                                                     {
+                                                                                                         "type": "array",
+                                                                                                         "title": "Conditions Array",
+-                                                                                                        "description": "Predefined conditions\n\nIS_CLOUD_CONNECTED  : Condition will be true when reader is successfully connected to Cloud.\n\n~IS_CLOUD_CONNECTED : Condition will be true when reader lost Cloud connectivity.\n\nIS_RADIO_ONGOING    : Condition will be true when the reader is currently performing or has started an inventory operation.\n\n~IS_RADIO_ONGOING   : Condition will be true when the reader is not performing inventory or has stopped an inventory operation.",
++                                                                                                        "description": "Predefined conditions\n\nIS_CLOUD_CONNECTED  : Condition will be true after a CLOUD_CONNECT event.\n\n~IS_CLOUD_CONNECTED : Condition will be true until a CLOUD_CONNECT event or after a CLOUD_DISCONNECT event.\n\nIS_RADIO_ONGOING    : Condition will be true after a RADIO_START or TAG_READ event until a RADIO_STOP event.\n\n~IS_RADIO_ONGOING   : Condition will be true until a RADIO_START or TAG_READ event or after a RADIO_STOP event.\n\nIS_TAG_READ_ONGOING  : Condition will be true after a TAG_READ event until a RADIO_STOP event.\n\n~IS_TAG_READ_ONGOING : Condition will be true until a TAG_READ event or after a RADIO_STOP event.\n\nGPI_1_HIGH           : Condition will be true when the stored GPI 1 state is HIGH.\n\nGPI_1_LOW            : Condition will be true when the stored GPI 1 state is LOW.\n\nGPI_2_HIGH           : Condition will be true when the stored GPI 2 state is HIGH.\n\nGPI_2_LOW            : Condition will be true when the stored GPI 2 state is LOW.\n\nGPI condition states initially default to LOW and are updated through configured EventToConditions mappings, not by reading the current input state.",
+                                                                                                         "uniqueItems": true,
+                                                                                                         "minItems": 0,
+                                                                                                         "items": {
+@@ -5884,7 +5885,13 @@
+                                                                                                                 "IS_CLOUD_CONNECTED",
+                                                                                                                 "~IS_CLOUD_CONNECTED",
+                                                                                                                 "IS_RADIO_ONGOING",
+-                                                                                                                "~IS_RADIO_ONGOING"
++                                                                                                                "~IS_RADIO_ONGOING",
++                                                                                                                "IS_TAG_READ_ONGOING",
++                                                                                                                "~IS_TAG_READ_ONGOING",
++                                                                                                                "GPI_1_HIGH",
++                                                                                                                "GPI_1_LOW",
++                                                                                                                "GPI_2_HIGH",
++                                                                                                                "GPI_2_LOW"
+                                                                                                             ]
+                                                                                                         },
+                                                                                                         "x-internal": true
+@@ -6971,8 +6978,30 @@
+                                                                                     }
+                                                                                 },
+                                                                                 "ntp": {
+-                                                                                    "type": "boolean",
+-                                                                                    "description": "Enable NTP synchronization warning reporting."
++                                                                                    "description": "NTP synchronization warning configuration; a boolean toggles warnings, while an object configures offset warnings.",
++                                                                                    "oneOf": [
++                                                                                        {
++                                                                                            "type": "boolean"
++                                                                                        },
++                                                                                        {
++                                                                                            "type": "object",
++                                                                                            "properties": {
++                                                                                                "threshold": {
++                                                                                                    "type": "integer",
++                                                                                                    "description": "NTP offset threshold."
++                                                                                                },
++                                                                                                "reportIntervalInSec": {
++                                                                                                    "type": "integer",
++                                                                                                    "minimum": 1,
++                                                                                                    "maximum": 86400,
++                                                                                                    "description": "Minimum interval in seconds between NTP warning reports."
++                                                                                                }
++                                                                                            },
++                                                                                            "required": [
++                                                                                                "threshold"
++                                                                                            ]
++                                                                                        }
++                                                                                    ]
+                                                                                 },
+                                                                                 "radio_api": {
+                                                                                     "type": "boolean",
+@@ -7040,16 +7069,25 @@
+                                                                             "description": "Single retention config applied to all data endpoints.",
+                                                                             "properties": {
+                                                                                 "maxEventRetentionTimeInMin": {
+-                                                                                    "type": "number",
+-                                                                                    "description": "Maximum time in minutes to retain events when offline (0 - 10080). 0 or -1 retains events indefinitely until maxNumEvents is reached."
++                                                                                    "type": "integer",
++                                                                                    "description": "Maximum time in minutes to retain events when offline (0 - 10080). A value of 0 retains events indefinitely until maxNumEvents is reached.",
++                                                                                    "minimum": 0,
++                                                                                    "maximum": 10080,
++                                                                                    "default": 0
+                                                                                 },
+                                                                                 "maxNumEvents": {
+-                                                                                    "type": "number",
+-                                                                                    "description": "Maximum number of events to buffer when offline (0 - 150000)."
++                                                                                    "type": "integer",
++                                                                                    "description": "Maximum number of events to buffer when offline (0 - 150000).",
++                                                                                    "minimum": 0,
++                                                                                    "maximum": 150000,
++                                                                                    "default": 150000
+                                                                                 },
+                                                                                 "throttle": {
+-                                                                                    "type": "number",
+-                                                                                    "description": "Rate limit in events/sec for replaying retained events after reconnect (0 - 1000)."
++                                                                                    "type": "integer",
++                                                                                    "description": "Rate in events/sec for replaying retained events after reconnect (1 - 1000). Defaults to 500; when batching is disabled, values above 100 are reduced to 100 by the reader.",
++                                                                                    "minimum": 1,
++                                                                                    "maximum": 1000,
++                                                                                    "default": 500
+                                                                                 }
+                                                                             }
+                                                                         },
+@@ -7060,16 +7098,25 @@
+                                                                                 "type": "object",
+                                                                                 "properties": {
+                                                                                     "maxEventRetentionTimeInMin": {
+-                                                                                        "type": "number",
+-                                                                                        "description": "Maximum time in minutes to retain events when offline (0 - 10080). 0 or -1 retains events indefinitely until maxNumEvents is reached."
++                                                                                        "type": "integer",
++                                                                                        "description": "Maximum time in minutes to retain events when offline (0 - 10080). A value of 0 retains events indefinitely until maxNumEvents is reached.",
++                                                                                        "minimum": 0,
++                                                                                        "maximum": 10080,
++                                                                                        "default": 0
+                                                                                     },
+                                                                                     "maxNumEvents": {
+-                                                                                        "type": "number",
+-                                                                                        "description": "Maximum number of events to buffer when offline (0 - 150000)."
++                                                                                        "type": "integer",
++                                                                                        "description": "Maximum number of events to buffer when offline (0 - 150000).",
++                                                                                        "minimum": 0,
++                                                                                        "maximum": 150000,
++                                                                                        "default": 150000
+                                                                                     },
+                                                                                     "throttle": {
+-                                                                                        "type": "number",
+-                                                                                        "description": "Rate limit in events/sec for replaying retained events after reconnect (0 - 1000)."
++                                                                                        "type": "integer",
++                                                                                        "description": "Rate in events/sec for replaying retained events after reconnect (1 - 1000). Defaults to 500; when batching is disabled, values above 100 are reduced to 100 by the reader.",
++                                                                                        "minimum": 1,
++                                                                                        "maximum": 1000,
++                                                                                        "default": 500
+                                                                                     }
+                                                                                 }
+                                                                             }
+@@ -7088,14 +7135,7 @@
+                                                         "code": {
+                                                             "type": "integer",
+                                                             "description": "The error code",
+-                                                            "example": 1,
+-                                                            "enum": [
+-                                                                1,
+-                                                                2,
+-                                                                3,
+-                                                                6,
+-                                                                7
+-                                                            ]
++                                                            "example": 1
+                                                         },
+                                                         "message": {
+                                                             "type": "string",
+@@ -7543,11 +7583,12 @@
+                                                             "3": {
+                                                                 "type": "string",
+                                                                 "enum": [
++                                                                    "OFF",
+                                                                     "RED",
+                                                                     "GREEN",
+                                                                     "AMBER"
+                                                                 ],
+-                                                                "description": "set default color for LED 4"
++                                                                "description": "Set the startup default color for LED 3."
+                                                             }
+                                                         }
+                                                     },
+@@ -7630,7 +7671,7 @@
+                                                                                 {
+                                                                                     "type": "array",
+                                                                                     "title": "Conditions Array",
+-                                                                                    "description": "Predefined conditions\n\nIS_CLOUD_CONNECTED  : Condition will be true when reader is successfully connected to Cloud.\n\n~IS_CLOUD_CONNECTED : Condition will be true when reader lost Cloud connectivity.\n\nIS_RADIO_ONGOING    : Condition will be true when the reader is currently performing or has started an inventory operation.\n\n~IS_RADIO_ONGOING   : Condition will be true when the reader is not performing inventory or has stopped an inventory operation.",
++                                                                                    "description": "Predefined conditions\n\nIS_CLOUD_CONNECTED  : Condition will be true after a CLOUD_CONNECT event.\n\n~IS_CLOUD_CONNECTED : Condition will be true until a CLOUD_CONNECT event or after a CLOUD_DISCONNECT event.\n\nIS_RADIO_ONGOING    : Condition will be true after a RADIO_START or TAG_READ event until a RADIO_STOP event.\n\n~IS_RADIO_ONGOING   : Condition will be true until a RADIO_START or TAG_READ event or after a RADIO_STOP event.\n\nIS_TAG_READ_ONGOING  : Condition will be true after a TAG_READ event until a RADIO_STOP event.\n\n~IS_TAG_READ_ONGOING : Condition will be true until a TAG_READ event or after a RADIO_STOP event.\n\nGPI_1_HIGH           : Condition will be true when the stored GPI 1 state is HIGH.\n\nGPI_1_LOW            : Condition will be true when the stored GPI 1 state is LOW.\n\nGPI_2_HIGH           : Condition will be true when the stored GPI 2 state is HIGH.\n\nGPI_2_LOW            : Condition will be true when the stored GPI 2 state is LOW.\n\nGPI condition states initially default to LOW and are updated through configured EventToConditions mappings, not by reading the current input state.",
+                                                                                     "uniqueItems": true,
+                                                                                     "minItems": 0,
+                                                                                     "items": {
+@@ -7639,7 +7680,13 @@
+                                                                                             "IS_CLOUD_CONNECTED",
+                                                                                             "~IS_CLOUD_CONNECTED",
+                                                                                             "IS_RADIO_ONGOING",
+-                                                                                            "~IS_RADIO_ONGOING"
++                                                                                            "~IS_RADIO_ONGOING",
++                                                                                            "IS_TAG_READ_ONGOING",
++                                                                                            "~IS_TAG_READ_ONGOING",
++                                                                                            "GPI_1_HIGH",
++                                                                                            "GPI_1_LOW",
++                                                                                            "GPI_2_HIGH",
++                                                                                            "GPI_2_LOW"
+                                                                                         ]
+                                                                                     },
+                                                                                     "x-internal": true
+@@ -7811,29 +7858,33 @@
+                                                                                                     "example": null
+                                                                                                 },
+                                                                                                 "retention": {
++                                                                                                    "title": "Tag Data Events Retention Configuration",
+                                                                                                     "type": "object",
+-                                                                                                    "description": "Per-connection event retention configuration when the connection is offline.",
++                                                                                                    "description": "Tag data event retention configuration when the connection is lost. If omitted, defaults are maxNumEvents 150000, maxEventRetentionTimeInMin 0 (indefinite), and throttle 500 events/sec (reduced to 100 when batching is disabled).",
+                                                                                                     "properties": {
+-                                                                                                        "maxEventRetentionTimeInMin": {
++                                                                                                        "throttle": {
+                                                                                                             "type": "integer",
+-                                                                                                            "description": "Maximum time in minutes to retain events when offline (0 - 10080). 0 or -1 retains events indefinitely until maxNumEvents is reached.",
+-                                                                                                            "minimum": 0,
+-                                                                                                            "maximum": 10080,
+-                                                                                                            "example": 500
++                                                                                                            "default": 500,
++                                                                                                            "description": "Rate (in events per second) to replay retained data events after reconnection. With batching disabled, effective throttle is capped at 100.",
++                                                                                                            "maximum": 1000,
++                                                                                                            "example": 200,
++                                                                                                            "minimum": 1
+                                                                                                         },
+                                                                                                         "maxNumEvents": {
+                                                                                                             "type": "integer",
+-                                                                                                            "description": "Maximum number of events to buffer when offline (0 - 150000).",
++                                                                                                            "default": 150000,
++                                                                                                            "description": "Maximum number of events to retain. Defaults to 150000; a value of 0 disables retention.",
++                                                                                                            "maximum": 150000,
++                                                                                                            "example": 150000,
++                                                                                                            "minimum": 0
++                                                                                                        },
++                                                                                                        "maxEventRetentionTimeInMin": {
++                                                                                                            "type": "integer",
++                                                                                                            "default": 0,
++                                                                                                            "description": "Maximum event retention time in minutes (0 - 10080). Defaults to 0, which retains events indefinitely until maxNumEvents is reached.",
+                                                                                                             "minimum": 0,
+-                                                                                                            "maximum": 150000,
+-                                                                                                            "example": 150000
+-                                                                                                        },
+-                                                                                                        "throttle": {
+-                                                                                                            "type": "integer",
+-                                                                                                            "description": "Rate limit in events/sec for replaying retained events after reconnect (0 - 1000). 0 means no throttling.",
+-                                                                                                            "minimum": 0,
+-                                                                                                            "maximum": 1000,
+-                                                                                                            "example": 500
++                                                                                                            "maximum": 10080,
++                                                                                                            "example": 10
+                                                                                                         }
+                                                                                                     }
+                                                                                                 },
+@@ -7849,14 +7900,22 @@
+                                                                                                         "responseTopic": {
+                                                                                                             "type": "string",
+                                                                                                             "description": "MQTT topic on which the cloud sends acknowledgement messages back to the reader.",
+-                                                                                                            "example": "/devices/reader1/ack"
++                                                                                                            "example": "/devices/reader1/ack",
++                                                                                                            "minLength": 1
+                                                                                                         },
+                                                                                                         "correlationFieldName": {
+                                                                                                             "type": "string",
+-                                                                                                            "description": "Name of the field in the event payload used to correlate ACK responses. Defaults to \"correlationId\".",
+-                                                                                                            "example": "correlationId"
++                                                                                                            "description": "Name of the field in the event payload used to correlate ACK responses. This member must be supplied explicitly.",
++                                                                                                            "example": "correlationId",
++                                                                                                            "minLength": 1
+                                                                                                         }
+-                                                                                                    }
++                                                                                                    },
++                                                                                                    "required": [
++                                                                                                        "enable",
++                                                                                                        "responseTopic",
++                                                                                                        "correlationFieldName"
++                                                                                                    ],
++                                                                                                    "additionalProperties": false
+                                                                                                 }
+                                                                                             }
+                                                                                         },
+@@ -7930,7 +7989,7 @@
+                                                                                                             "example": "192.0.2.11"
+                                                                                                         },
+                                                                                                         "port": {
+-                                                                                                            "type": "number",
++                                                                                                            "type": "integer",
+                                                                                                             "description": "TCP port number of the MQTT broker or cloud endpoint.",
+                                                                                                             "example": 1883
+                                                                                                         },
+@@ -8145,23 +8204,26 @@
+                                                                 "properties": {
+                                                                     "maxEventRetentionTimeInMin": {
+                                                                         "type": "integer",
+-                                                                        "description": "Maximum event retention time in minutes (0 - 10080). 0 or -1 retains forever.",
++                                                                        "description": "Maximum event retention time in minutes (0 - 10080). A value of 0 retains events indefinitely until maxNumEvents is reached.",
+                                                                         "minimum": 0,
+                                                                         "maximum": 10080,
++                                                                        "default": 0,
+                                                                         "example": 1440
+                                                                     },
+                                                                     "maxNumEvents": {
+                                                                         "type": "integer",
+-                                                                        "description": "Maximum number of events to retain (0 - 150000).",
++                                                                        "description": "Maximum number of events to retain (0 - 150000). A value of 0 disables retention.",
+                                                                         "minimum": 0,
+                                                                         "maximum": 150000,
++                                                                        "default": 150000,
+                                                                         "example": 150000
+                                                                     },
+                                                                     "throttle": {
+                                                                         "type": "integer",
+-                                                                        "description": "Rate in events/sec to replay retained events on reconnect (0 - 1000).",
+-                                                                        "minimum": 0,
++                                                                        "description": "Rate in events/sec to replay retained events on reconnect (1 - 1000). Defaults to 500; when batching is disabled, values above 100 are reduced to 100 by the reader.",
++                                                                        "minimum": 1,
+                                                                         "maximum": 1000,
++                                                                        "default": 500,
+                                                                         "example": 500
+                                                                     }
+                                                                 }
+@@ -8174,20 +8236,26 @@
+                                                                     "properties": {
+                                                                         "maxEventRetentionTimeInMin": {
+                                                                             "type": "integer",
++                                                                            "description": "Maximum event retention time in minutes (0 - 10080). A value of 0 retains events indefinitely until maxNumEvents is reached.",
+                                                                             "minimum": 0,
+                                                                             "maximum": 10080,
++                                                                            "default": 0,
+                                                                             "example": 1440
+                                                                         },
+                                                                         "maxNumEvents": {
+                                                                             "type": "integer",
++                                                                            "description": "Maximum number of events to retain (0 - 150000). A value of 0 disables retention.",
+                                                                             "minimum": 0,
+                                                                             "maximum": 150000,
++                                                                            "default": 150000,
+                                                                             "example": 150000
+                                                                         },
+                                                                         "throttle": {
+                                                                             "type": "integer",
+-                                                                            "minimum": 0,
++                                                                            "description": "Rate in events/sec to replay retained events on reconnect (1 - 1000). Defaults to 500; when batching is disabled, values above 100 are reduced to 100 by the reader.",
++                                                                            "minimum": 1,
+                                                                             "maximum": 1000,
++                                                                            "default": 500,
+                                                                             "example": 500
+                                                                         }
+                                                                     }
+@@ -8309,12 +8377,12 @@
+                                                                         "description": "CPU Usage Error Alerts",
+                                                                         "properties": {
+                                                                             "threshold": {
+-                                                                                "type": "number",
++                                                                                "type": "integer",
+                                                                                 "description": "Error CPU usage limit",
+                                                                                 "default": 90,
+                                                                                 "example": 90,
+                                                                                 "minimum": 1,
+-                                                                                "maximum": 99
++                                                                                "maximum": 100
+                                                                             },
+                                                                             "reportIntervalInSec": {
+                                                                                 "type": "number",
+@@ -8333,12 +8401,12 @@
+                                                                         "description": "Flash Usage Error Alerts",
+                                                                         "properties": {
+                                                                             "threshold": {
+-                                                                                "type": "number",
++                                                                                "type": "integer",
+                                                                                 "description": "Error FLASH usage limit",
+                                                                                 "default": 90,
+                                                                                 "example": 90,
+                                                                                 "minimum": 1,
+-                                                                                "maximum": 99
++                                                                                "maximum": 100
+                                                                             },
+                                                                             "reportIntervalInSec": {
+                                                                                 "type": "number",
+@@ -8357,12 +8425,12 @@
+                                                                         "description": "RAM Usage Error Alerts",
+                                                                         "properties": {
+                                                                             "threshold": {
+-                                                                                "type": "number",
++                                                                                "type": "integer",
+                                                                                 "description": "Error RAM usage limit",
+                                                                                 "default": 90,
+                                                                                 "example": 90,
+                                                                                 "minimum": 1,
+-                                                                                "maximum": 99
++                                                                                "maximum": 100
+                                                                             },
+                                                                             "reportIntervalInSec": {
+                                                                                 "type": "number",
+@@ -8433,12 +8501,12 @@
+                                                                         "description": "CPU Usage Warning Alerts",
+                                                                         "properties": {
+                                                                             "threshold": {
+-                                                                                "type": "number",
++                                                                                "type": "integer",
+                                                                                 "description": "Warning CPU usage limit",
+                                                                                 "default": 80,
+                                                                                 "example": 80,
+                                                                                 "minimum": 1,
+-                                                                                "maximum": 99
++                                                                                "maximum": 100
+                                                                             },
+                                                                             "reportIntervalInSec": {
+                                                                                 "type": "number",
+@@ -8457,12 +8525,12 @@
+                                                                         "description": "Flash Usage Warning Alerts",
+                                                                         "properties": {
+                                                                             "threshold": {
+-                                                                                "type": "number",
++                                                                                "type": "integer",
+                                                                                 "description": "Warning FLASH usage limit",
+                                                                                 "default": 80,
+                                                                                 "example": 90,
+                                                                                 "minimum": 1,
+-                                                                                "maximum": 99
++                                                                                "maximum": 100
+                                                                             },
+                                                                             "reportIntervalInSec": {
+                                                                                 "type": "number",
+@@ -8481,12 +8549,12 @@
+                                                                         "description": "RAM Usage Warning Alerts",
+                                                                         "properties": {
+                                                                             "threshold": {
+-                                                                                "type": "number",
++                                                                                "type": "integer",
+                                                                                 "description": "Warning RAM usage limit",
+                                                                                 "default": 90,
+                                                                                 "example": 90,
+                                                                                 "minimum": 1,
+-                                                                                "maximum": 99
++                                                                                "maximum": 100
+                                                                             },
+                                                                             "reportIntervalInSec": {
+                                                                                 "type": "number",
+@@ -8566,6 +8634,24 @@
+                                                                         "type": "boolean",
+                                                                         "default": true,
+                                                                         "description": "Reader Gateway Errors"
++                                                                    },
++                                                                    "userApp": {
++                                                                        "type": "object",
++                                                                        "description": "User application heartbeat timeout warning configuration.",
++                                                                        "properties": {
++                                                                            "threshold": {
++                                                                                "type": "integer",
++                                                                                "minimum": 30,
++                                                                                "maximum": 86400,
++                                                                                "description": "Time in seconds without a user application heartbeat before a warning is reported."
++                                                                            },
++                                                                            "reportIntervalInSec": {
++                                                                                "type": "integer",
++                                                                                "minimum": 30,
++                                                                                "maximum": 86400,
++                                                                                "description": "Minimum interval in seconds between repeated warnings."
++                                                                            }
++                                                                        }
+                                                                     }
+                                                                 }
+                                                             },
+@@ -9505,14 +9591,7 @@
+                                                         "code": {
+                                                             "type": "integer",
+                                                             "description": "The error code",
+-                                                            "example": 1,
+-                                                            "enum": [
+-                                                                1,
+-                                                                2,
+-                                                                3,
+-                                                                6,
+-                                                                7
+-                                                            ]
++                                                            "example": 1
+                                                         },
+                                                         "message": {
+                                                             "type": "string",
+@@ -21308,7 +21387,7 @@
+                                                                                 "prefix": {
+                                                                                     "type": "string",
+                                                                                     "description": "IPv6 prefix for the assigned address.",
+-                                                                                    "example": 64
++                                                                                    "example": "64"
+                                                                                 },
+                                                                                 "dnsAddress": {
+                                                                                     "type": "string",
+@@ -21438,7 +21517,7 @@
+                                                                                 "prefix": {
+                                                                                     "type": "string",
+                                                                                     "description": "IPv6 prefix for the assigned address.",
+-                                                                                    "example": 64
++                                                                                    "example": "64"
+                                                                                 },
+                                                                                 "dnsAddress": {
+                                                                                     "type": "string",
+@@ -21850,14 +21929,7 @@
+                                                         "code": {
+                                                             "type": "integer",
+                                                             "description": "The error code",
+-                                                            "example": 1,
+-                                                            "enum": [
+-                                                                1,
+-                                                                2,
+-                                                                3,
+-                                                                6,
+-                                                                7
+-                                                            ]
++                                                            "example": 1
+                                                         },
+                                                         "message": {
+                                                             "type": "string",
+@@ -22009,7 +22081,7 @@
+                                                             "domainName": "example.com",
+                                                             "gatewayAddress": "fe80::f6ee:31ff:fe0c:5a1f",
+                                                             "ipAddress": "2001:db8:10:233:45:eab:f51f:957e:f729",
+-                                                            "prefix": 64
++                                                            "prefix": "64"
+                                                         },
+                                                         "Status": "connected",
+                                                         "isEnabled": true,
+@@ -22227,7 +22299,7 @@
+                                                             "prefix": {
+                                                                 "type": "string",
+                                                                 "description": "IPv6 prefix (required if dhcp is false).",
+-                                                                "example": 64
++                                                                "example": "64"
+                                                             },
+                                                             "dnsAddress": {
+                                                                 "type": "string",
+@@ -22355,7 +22427,7 @@
+                                                             "prefix": {
+                                                                 "type": "string",
+                                                                 "description": "IPv6 prefix (required if dhcp is false).",
+-                                                                "example": 64
++                                                                "example": "64"
+                                                             },
+                                                             "dnsAddress": {
+                                                                 "type": "string",
+@@ -22667,7 +22739,35 @@
+                                                 }
+                                             }
+                                         },
+-                                        "title": "set_network"
++                                        "title": "set_network",
++                                        "oneOf": [
++                                            {
++                                                "required": [
++                                                    "eth0"
++                                                ]
++                                            },
++                                            {
++                                                "required": [
++                                                    "mlan0"
++                                                ]
++                                            },
++                                            {
++                                                "required": [
++                                                    "bnep0"
++                                                ]
++                                            },
++                                            {
++                                                "required": [
++                                                    "wan0"
++                                                ]
++                                            },
++                                            {
++                                                "required": [
++                                                    "uap0"
++                                                ]
++                                            }
++                                        ],
++                                        "additionalProperties": false
+                                     }
+                                 },
+                                 "required": [
+@@ -22747,7 +22847,6 @@
+                                                     "enable": true,
+                                                     "802_1XEAP": {
+                                                         "authentication": "TLS",
+-                                                        "innerAuthentication": "",
+                                                         "certificate": "COMMON"
+                                                     }
+                                                 }
+@@ -22797,7 +22896,7 @@
+                                                     "domainName": "example.com",
+                                                     "gatewayAddress": "fe80::1643:8376:b32:4a16",
+                                                     "ipAddress": "2001:db8:1:0:8731:2eb1:cd28:f0cd",
+-                                                    "prefix": 64
++                                                    "prefix": "64"
+                                                 },
+                                                 "enable": true
+                                             }
+@@ -22825,14 +22924,13 @@
+                                                     "domainName": "example.com",
+                                                     "gatewayAddress": "fe80::1643:8376:b32:4a16",
+                                                     "ipAddress": "2001:db8:1:0:8731:2eb1:cd28:f0cd",
+-                                                    "prefix": 64
++                                                    "prefix": "64"
+                                                 },
+                                                 "enable": true,
+                                                 "security": {
+                                                     "enable": true,
+                                                     "802_1XEAP": {
+                                                         "authentication": "TLS",
+-                                                        "innerAuthentication": "",
+                                                         "certificate": "COMMON"
+                                                     }
+                                                 }
+@@ -22981,7 +23079,7 @@
+                                                     "domainName": "example.com",
+                                                     "gatewayAddress": "fe80::1643:8376:b32:4a16",
+                                                     "ipAddress": "2001:db8:1:0:8731:2eb1:cd28:f0cd",
+-                                                    "prefix": 64
++                                                    "prefix": "64"
+                                                 },
+                                                 "enable": true,
+                                                 "accesspoint": {
+@@ -23039,7 +23137,6 @@
+                                                         "enable": true,
+                                                         "WPA2Enterprise": {
+                                                             "authentication": "TLS",
+-                                                            "innerAuthentication": "",
+                                                             "certificate": "COMMON"
+                                                         }
+                                                     }
+@@ -23173,14 +23270,7 @@
+                                                         "code": {
+                                                             "type": "integer",
+                                                             "description": "The error code",
+-                                                            "example": 1,
+-                                                            "enum": [
+-                                                                1,
+-                                                                2,
+-                                                                3,
+-                                                                6,
+-                                                                7
+-                                                            ]
++                                                            "example": 1
+                                                         },
+                                                         "message": {
+                                                             "type": "string",
+@@ -35020,7 +35110,7 @@
+             "conditionsArray.v1": {
+                 "type": "array",
+                 "title": "Conditions Array",
+-                "description": "Predefined conditions\n\nIS_CLOUD_CONNECTED  : Condition will be true when reader is successfully connected to Cloud.\n\n~IS_CLOUD_CONNECTED : Condition will be true when reader lost Cloud connectivity.\n\nIS_RADIO_ONGOING    : Condition will be true when the reader is currently performing or has started an inventory operation.\n\n~IS_RADIO_ONGOING   : Condition will be true when the reader is not performing inventory or has stopped an inventory operation.",
++                "description": "Predefined conditions\n\nIS_CLOUD_CONNECTED  : Condition will be true after a CLOUD_CONNECT event.\n\n~IS_CLOUD_CONNECTED : Condition will be true until a CLOUD_CONNECT event or after a CLOUD_DISCONNECT event.\n\nIS_RADIO_ONGOING    : Condition will be true after a RADIO_START or TAG_READ event until a RADIO_STOP event.\n\n~IS_RADIO_ONGOING   : Condition will be true until a RADIO_START or TAG_READ event or after a RADIO_STOP event.\n\nIS_TAG_READ_ONGOING  : Condition will be true after a TAG_READ event until a RADIO_STOP event.\n\n~IS_TAG_READ_ONGOING : Condition will be true until a TAG_READ event or after a RADIO_STOP event.\n\nGPI_1_HIGH           : Condition will be true when the stored GPI 1 state is HIGH.\n\nGPI_1_LOW            : Condition will be true when the stored GPI 1 state is LOW.\n\nGPI_2_HIGH           : Condition will be true when the stored GPI 2 state is HIGH.\n\nGPI_2_LOW            : Condition will be true when the stored GPI 2 state is LOW.\n\nGPI condition states initially default to LOW and are updated through configured EventToConditions mappings, not by reading the current input state.",
+                 "uniqueItems": true,
+                 "minItems": 0,
+                 "items": {
+@@ -35029,7 +35119,13 @@
+                         "IS_CLOUD_CONNECTED",
+                         "~IS_CLOUD_CONNECTED",
+                         "IS_RADIO_ONGOING",
+-                        "~IS_RADIO_ONGOING"
++                        "~IS_RADIO_ONGOING",
++                        "IS_TAG_READ_ONGOING",
++                        "~IS_TAG_READ_ONGOING",
++                        "GPI_1_HIGH",
++                        "GPI_1_LOW",
++                        "GPI_2_HIGH",
++                        "GPI_2_LOW"
+                     ]
+                 },
+                 "x-internal": true

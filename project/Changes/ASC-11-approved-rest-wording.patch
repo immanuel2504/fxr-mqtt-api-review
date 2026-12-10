@@ -1,0 +1,42 @@
+--- Approved Schemas/FXR_rest_api.yaml (before ASC-11 wording)
++++ Approved Schemas/FXR_rest_api.yaml (ASC-11 wording approved)
+@@ -5668,7 +5668,7 @@
+         - `components` — optional array of `componentName` and `level`
+ 
+ 
+-        To set a component level, send `reader_gateway` or `radio_control` as the component name (`RG` is also accepted as an alias for `reader_gateway`). Send one of the valid levels — `OFF`, `FATAL`, `ERROR`, `WARNING`, `INFO`, `DEBUG`, `TRACE`, or `EXTRA`.
++        Use `radio_control` or `RC` for radio control, and `cloud_agent`, `reader_gateway` or `RG` for the reader gateway. For FXR readers, radio control supports `ERROR`, `WARNING`, `INFO` and `DEBUG`. The reader gateway supports `OFF`, `FATAL`, `ERROR`, `WARNING`, `INFO`, `DEBUG`, `TRACE` and `EXTRA`.
+ 
+ 
+         If `radioPacketLog` is omitted, the reader defaults it to `false`.
+@@ -5708,9 +5708,9 @@
+ 
+         | `radioPacketLog` | `true` to capture radio packets, `false` to stop. Include this field on every `PUT /cloud/logs` request. |
+ 
+-        | `componentName` | `reader_gateway`, `radio_control`, or `RG` (alias for `reader_gateway`). |
+-
+-        | `level` | `OFF`, `FATAL`, `ERROR`, `WARNING`, `INFO`, `DEBUG`, `TRACE`, or `EXTRA`. |
++        | `componentName` | `radio_control` or `RC` for radio control. `cloud_agent`, `reader_gateway` or `RG` for the reader gateway. |
++
++        | `level` | For FXR radio_control / RC, use `ERROR`, `WARNING`, `INFO` or `DEBUG`. For cloud_agent / reader_gateway / RG, use `OFF`, `FATAL`, `ERROR`, `WARNING`, `INFO`, `DEBUG`, `TRACE` or `EXTRA`. |
+ 
+         '
+       operationId: setLogs
+@@ -11674,7 +11674,7 @@
+             properties:
+               componentName:
+                 type: string
+-                description: Component identifier. Supported canonical names are radio_control and cloud_agent. Supported aliases are RC for radio_control and RG for reader_gateway.
++                description: Component identifier. radio_control and RC identify radio control. cloud_agent, reader_gateway and RG identify the reader gateway.
+                 enum:
+                 - radio_control
+                 - RC
+@@ -11683,7 +11683,7 @@
+                 - RG
+               level:
+                 type: string
+-                description: Log level to apply to the selected component.
++                description: For FXR readers, radio_control and RC support ERROR, WARNING, INFO and DEBUG. cloud_agent, reader_gateway and RG support OFF, FATAL, ERROR, WARNING, INFO, DEBUG, TRACE and EXTRA.
+                 enum:
+                 - "OFF"
+                 - FATAL

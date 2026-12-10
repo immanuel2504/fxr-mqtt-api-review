@@ -1,0 +1,20 @@
+--- Approved Schemas/FXR_rest_api.yaml (before ASC-38)
++++ Approved Schemas/FXR_rest_api.yaml (ASC-38 approved)
+@@ -6480,7 +6480,7 @@
+ 
+         - `issuerName`, `subjectName`
+ 
+-        - `publickey`
++        - `publickey` — PEM-formatted public key for a server certificate; an empty string for client and app certificates.
+ 
+ 
+         ## 2. Endpoint Details
+@@ -14864,7 +14864,7 @@
+             description: Certificate name as stored on the reader.
+           publickey:
+             type: string
+-            description: PEM-formatted public key for the certificate.
++            description: PEM-formatted public key for a server certificate; an empty string for client and app certificates.
+           serial:
+             type: string
+             description: Certificate serial number.

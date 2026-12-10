@@ -2,9 +2,11 @@
 
 ## Latest REST review
 
-[Download the REST developer review Excel](project/Developer%20Requests/REST%20API%20Schema%20Review%20-%20Developer%20Action%20Items.xlsx)
+[Download Unified REST API Schema Review - Developer Corrections.xlsx](project/Developer%20Requests/Unified%20REST%20API%20Schema%20Review%20-%20Developer%20Corrections.xlsx)
 
-The workbook contains 120 review items across GET and PUT `/cloud/config`, `/cloud/network`, and `/cloud/mode`. Each item includes its affected REST location, current issue, required correction or confirmation, and a column for the developer's response.
+The workbook contains 13 REST review sheets and 158 review rows covering 25 endpoint operations: configuration, network, mode, region, certificates and OS, time and NTP, logs, status and version, cable compensation, and hostname. Each sheet includes the affected endpoint and schema location, numbered problems, current and proposed schemas, developer actions or questions, and a Developer response / update column. Applications are set aside for a separate review.
+
+This workbook is the current consolidated REST review for the development team. Review proposals and questions require the corresponding developer corrections or confirmation; inclusion in the workbook does not mean an issue is resolved. MQTT review documents are tracked separately below.
 
 ## Complete project
 

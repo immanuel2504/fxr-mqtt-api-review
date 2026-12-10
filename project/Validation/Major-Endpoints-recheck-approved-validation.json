@@ -1,0 +1,912 @@
+{
+  "date": "2026-12-10",
+  "file": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\openapi_md.json",
+  "before_sha256": "2f1c216c80242ff8fdce3ba596aed23a77243a7425bbcdd0abc0f58f2eef39a9",
+  "after_sha256": "9e280093a28cfa5e3cad20e0eb13a208607205e2f7ca29c37d9840c54f25f5d5",
+  "backup": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\History\\openapi_md.before-Major-Endpoints-recheck-update-2026-12-10.json",
+  "actions": [
+    {
+      "path": [
+        "paths",
+        "/set_config",
+        "post",
+        "requestBody",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "properties",
+        "READER-GATEWAY",
+        "properties",
+        "endpointConfig",
+        "properties",
+        "data",
+        "properties",
+        "event",
+        "properties",
+        "connections",
+        "items"
+      ],
+      "correction": "Align existing source integer types and generic MQTT required/QoS rules without imposing them on other transports."
+    },
+    {
+      "path": [
+        "paths",
+        "/set_config",
+        "post",
+        "requestBody",
+        "content",
+        "application/json",
+        "examples",
+        "azure_data_endpoint",
+        "value",
+        "payload",
+        "READER-GATEWAY",
+        "endpointConfig",
+        "data",
+        "event",
+        "connections",
+        0
+      ],
+      "correction": "Use exact mqtt-AZURE capitalization and explicit Boolean debug in the Azure example. Provider credentials remain placeholders."
+    },
+    {
+      "path": [
+        "paths",
+        "/set_config",
+        "post",
+        "requestBody",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "properties",
+        "GPIO-LED",
+        "properties",
+        "GPI_1_H",
+        "items",
+        "anyOf",
+        0,
+        "properties",
+        "conditions"
+      ],
+      "correction": "Require operator and operands for the object condition form, as already specified in the unified schema."
+    },
+    {
+      "path": [
+        "paths",
+        "/get_config",
+        "post",
+        "responses",
+        "default",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "oneOf",
+        0,
+        "properties",
+        "GPIO-LED",
+        "anyOf",
+        1,
+        "properties",
+        "GPI_1_H",
+        "items",
+        "anyOf",
+        0,
+        "properties",
+        "conditions"
+      ],
+      "correction": "Require operator and operands for the object condition form, as already specified in the unified schema."
+    },
+    {
+      "path": [
+        "components",
+        "schemas",
+        "actionConditions.v1"
+      ],
+      "correction": "Require operator and operands for the object condition form, as already specified in the unified schema."
+    }
+  ],
+  "tests": [
+    {
+      "case": "Complete generic MQTT connection accepted",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "Generic MQTT option required: endpoint",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "Generic MQTT option required: enableSecurity",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "Generic MQTT option required: additional",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "Generic MQTT option required: publishTopic",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "Generic MQTT additional member required: keepAlive",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "Generic MQTT additional member required: cleanSession",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "Generic MQTT additional member required: debug",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "Generic MQTT additional member required: reconnectDelay",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "Generic MQTT additional member required: reconnectDelayMax",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "Generic MQTT additional member required: clientId",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "Generic MQTT additional member required: qos",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "mqtt fractional keepAlive rejected",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "mqtt fractional reconnectDelay rejected",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "mqtt fractional reconnectDelayMax rejected",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "mqtt fractional qos rejected",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "mqtt-AWS fractional keepAlive rejected",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "mqtt-AWS fractional reconnectDelay rejected",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "mqtt-AWS fractional reconnectDelayMax rejected",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "mqtt-AWS fractional qos rejected",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "mqtt-AZURE fractional keepAlive rejected",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "mqtt-AZURE fractional reconnectDelay rejected",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "mqtt-AZURE fractional reconnectDelayMax rejected",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "mqtt-AZURE fractional qos rejected",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "Generic MQTT QoS -1",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "Generic MQTT QoS 0",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "Generic MQTT QoS 1",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "Generic MQTT QoS 2",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "Generic MQTT QoS 3",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "Unresolved generic keepAlive minimum remains unchanged",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "Existing http_post_data_endpoint remains accepted",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "Existing tcpip_server_data_endpoint remains accepted",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "Existing websocket_data_endpoint remains accepted",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "Existing aws_data_endpoint remains accepted",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "Existing azure_data_endpoint remains accepted",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "set_config conditions empty object",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "set_config conditions missing operands",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "set_config conditions missing operator",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "set_config conditions complete object",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "set_config conditions array form",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "get_config conditions empty object",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "get_config conditions missing operands",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "get_config conditions missing operator",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "get_config conditions complete object",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "get_config conditions array form",
+      "valid": true,
+      "expected": true
+    }
+  ],
+  "examples": [
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "aws_data_endpoint",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "azure_data_endpoint",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "clear_data_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "cloud_event_gpio_led",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "combined_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "conditional_gpio_led",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "gpi_event_gpio_led",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "gpio_led_defaults",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "http_post_data_endpoint",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "mqtt_data_endpoint",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "mqtt_data_endpoint_with_batching",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "rfid_xml_profile",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "tag_and_radio_event_gpio_led",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "tcpip_server_data_endpoint",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "websocket_data_endpoint",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_config",
+      "section": "responses",
+      "example": "success",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "get_config",
+      "section": "requestBody",
+      "example": "get_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "get_config",
+      "section": "responses",
+      "example": "full_configuration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_bluetooth",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_ethernet_dhcp",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_ethernet_dhcp_8021x_peap_mschapv2",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_ethernet_dhcp_8021x_tls",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_ethernet_dhcp_8021x_ttls_mschapv2",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_ethernet_static",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_ethernet_static_8021x_tls",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_hotspot",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_wan",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_wan_esim",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_wifi_dhcp",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_wifi_security_wpa2_personal",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_wifi_security_wpa3_personal",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_wifi_static",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_wifi_wpa2_enterprise_peap_tls",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_wifi_wpa2_enterprise_tls",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_wifi_wpa2_enterprise_ttls_tls",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_wifi_wpa3_enterprise_peap_mschapv2",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_wifi_wpa3_enterprise_ttls_mschapv2",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_network",
+      "section": "responses",
+      "example": "success",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "get_network",
+      "section": "requestBody",
+      "example": "all_interfaces",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "get_network",
+      "section": "requestBody",
+      "example": "interface_bnep0",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "get_network",
+      "section": "requestBody",
+      "example": "interface_eth0",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "get_network",
+      "section": "responses",
+      "example": "all_interfaces",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "get_network",
+      "section": "responses",
+      "example": "Bluetooth",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "get_network",
+      "section": "responses",
+      "example": "Ethernet",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "get_network",
+      "section": "responses",
+      "example": "Hotspot",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "get_network",
+      "section": "responses",
+      "example": "WAN",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "get_network",
+      "section": "responses",
+      "example": "WiFi",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_mode",
+      "section": "requestBody",
+      "example": "access_operations",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_mode",
+      "section": "requestBody",
+      "example": "conveyor_baseline",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_mode",
+      "section": "requestBody",
+      "example": "custom_comprehensive",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_mode",
+      "section": "requestBody",
+      "example": "filter_by_prefix",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_mode",
+      "section": "requestBody",
+      "example": "inventory_report_interval",
+      "before_valid": false,
+      "after_valid": false
+    },
+    {
+      "command": "set_mode",
+      "section": "requestBody",
+      "example": "portal_gpi_trigger",
+      "before_valid": false,
+      "after_valid": false
+    },
+    {
+      "command": "set_mode",
+      "section": "requestBody",
+      "example": "radio_stop_duration",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_mode",
+      "section": "requestBody",
+      "example": "report_filter",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_mode",
+      "section": "requestBody",
+      "example": "simple_baseline",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_mode",
+      "section": "requestBody",
+      "example": "write_access_password",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "set_mode",
+      "section": "responses",
+      "example": "success",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "get_mode",
+      "section": "requestBody",
+      "example": "verbose_false",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "get_mode",
+      "section": "requestBody",
+      "example": "verbose_true",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "get_mode",
+      "section": "responses",
+      "example": "CONVEYOR",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "get_mode",
+      "section": "responses",
+      "example": "INVENTORY",
+      "before_valid": false,
+      "after_valid": false
+    },
+    {
+      "command": "get_mode",
+      "section": "responses",
+      "example": "PORTAL",
+      "before_valid": false,
+      "after_valid": false
+    },
+    {
+      "command": "get_mode",
+      "section": "responses",
+      "example": "SIMPLE",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "get_mode",
+      "section": "responses",
+      "example": "verbose_false",
+      "before_valid": true,
+      "after_valid": true
+    },
+    {
+      "command": "get_mode",
+      "section": "responses",
+      "example": "verbose_true",
+      "before_valid": false,
+      "after_valid": false
+    }
+  ],
+  "test_count": 111,
+  "remaining_invalid_operation_examples": [
+    {
+      "command": "set_mode",
+      "section": "requestBody",
+      "example": "inventory_report_interval",
+      "before_valid": false,
+      "after_valid": false
+    },
+    {
+      "command": "set_mode",
+      "section": "requestBody",
+      "example": "portal_gpi_trigger",
+      "before_valid": false,
+      "after_valid": false
+    },
+    {
+      "command": "get_mode",
+      "section": "responses",
+      "example": "INVENTORY",
+      "before_valid": false,
+      "after_valid": false
+    },
+    {
+      "command": "get_mode",
+      "section": "responses",
+      "example": "PORTAL",
+      "before_valid": false,
+      "after_valid": false
+    },
+    {
+      "command": "get_mode",
+      "section": "responses",
+      "example": "verbose_true",
+      "before_valid": false,
+      "after_valid": false
+    }
+  ],
+  "protected_hashes": {
+    "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Developer Updates\\openAPISpec 16.yaml": "51916258a365f4f2885230b31736df1b8ac157f028e1b6ab63037a9b9d5160be",
+    "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\FXR_rest_api.yaml": "6a850f67b71f24e4f0531106eed7371b4b94da1379d1c9fcfa46c9dcb3a06cc1",
+    "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Documentation Team Updates\\openapi_md.json": "76c30a1f081df33818088bbdb90f6965df75c63f6696d80dba4a231be749a542"
+  },
+  "scope": "Confirmed source fixes only. Type-specific generic MQTT requirements, MQTT-family integer fields, Azure spelling/sample debug, condition-object required fields. No HTTP status mappings, source schema edits or guessed provider rules. No reader execution.",
+  "review_workbook": "C:/Users/Admin/Desktop/FXR90 API Review and Issue Tracker/Developer Requests/Unified REST API - Major Endpoint Corrections - Updated.xlsx",
+  "review_rows": 80,
+  "component_examples_validated": 14,
+  "developer_drafts_added": 3,
+  "shared_candidates": "Reconciled across both Mode reviews; technical decisions remain explicit.",
+  "tracker_file": "C:/Users/Admin/Desktop/FXR90 API Review and Issue Tracker/Issue Tracker/FXR90 API Master Tracker - Current.xlsx",
+  "tracker_sha256": "5bbffc0134703dbeaaf6dd5b5786e2251a7359d0c74839cb42fe16e8085b41f3",
+  "deliveries": [
+    {
+      "original": "C:/Users/Admin/Desktop/FXR90 API Review and Issue Tracker/Developer Requests/Unified REST API - Major Endpoint Corrections.xlsx",
+      "delivered": "C:/Users/Admin/Desktop/FXR90 API Review and Issue Tracker/Developer Requests/Unified REST API - Major Endpoint Corrections - Updated.xlsx",
+      "sha256": "b2505d84b53bb9ded67fecc2b69e8dba7021e283ab54e949a643bad0ec81615a",
+      "separateUpdatedCopy": true
+    },
+    {
+      "original": "C:/Users/Admin/Desktop/FXR90 API Review and Issue Tracker/Developer Requests/Major Endpoint Reviews/Set Config - Unified REST Schema Corrections.xlsx",
+      "delivered": "C:/Users/Admin/Desktop/FXR90 API Review and Issue Tracker/Developer Requests/Major Endpoint Reviews/Set Config - Unified REST Schema Corrections.xlsx",
+      "sha256": "e38327f04c88365cbfbf46a2053623370f75b941583529ef1552bea3658f613a",
+      "separateUpdatedCopy": false
+    },
+    {
+      "original": "C:/Users/Admin/Desktop/FXR90 API Review and Issue Tracker/Developer Requests/Major Endpoint Reviews/Get Config - Unified REST Schema Corrections.xlsx",
+      "delivered": "C:/Users/Admin/Desktop/FXR90 API Review and Issue Tracker/Developer Requests/Major Endpoint Reviews/Get Config - Unified REST Schema Corrections.xlsx",
+      "sha256": "0dfdaccba7c329f861cdf31d5ad5e912a3d4e63d5019ca79cf08f25bd2b04ce6",
+      "separateUpdatedCopy": false
+    },
+    {
+      "original": "C:/Users/Admin/Desktop/FXR90 API Review and Issue Tracker/Developer Requests/Major Endpoint Reviews/Set Network - Unified REST Schema Corrections.xlsx",
+      "delivered": "C:/Users/Admin/Desktop/FXR90 API Review and Issue Tracker/Developer Requests/Major Endpoint Reviews/Set Network - Unified REST Schema Corrections.xlsx",
+      "sha256": "964f63f164785ad2bfc5481226b978383373e513329da1e13ee0d6f2364eb16c",
+      "separateUpdatedCopy": false
+    },
+    {
+      "original": "C:/Users/Admin/Desktop/FXR90 API Review and Issue Tracker/Developer Requests/Major Endpoint Reviews/Get Network - Unified REST Schema Corrections.xlsx",
+      "delivered": "C:/Users/Admin/Desktop/FXR90 API Review and Issue Tracker/Developer Requests/Major Endpoint Reviews/Get Network - Unified REST Schema Corrections.xlsx",
+      "sha256": "b705279434a70d6bf22757ad56840aea63cb2fa19768b75cde3c2573eb0aeb03",
+      "separateUpdatedCopy": false
+    },
+    {
+      "original": "C:/Users/Admin/Desktop/FXR90 API Review and Issue Tracker/Developer Requests/Major Endpoint Reviews/Set Mode - Unified REST Schema Corrections.xlsx",
+      "delivered": "C:/Users/Admin/Desktop/FXR90 API Review and Issue Tracker/Developer Requests/Major Endpoint Reviews/Set Mode - Unified REST Schema Corrections.xlsx",
+      "sha256": "17020f8175ab42506d044077d7d0505e3cbdb285b6f1d600364995d885c1b1ab",
+      "separateUpdatedCopy": false
+    },
+    {
+      "original": "C:/Users/Admin/Desktop/FXR90 API Review and Issue Tracker/Developer Requests/Major Endpoint Reviews/Get Mode - Unified REST Schema Corrections.xlsx",
+      "delivered": "C:/Users/Admin/Desktop/FXR90 API Review and Issue Tracker/Developer Requests/Major Endpoint Reviews/Get Mode - Unified REST Schema Corrections.xlsx",
+      "sha256": "b199f885f6b9f702af6e89bffa04e2d04e879f3921bd2cf51263b0a13e4a381f",
+      "separateUpdatedCopy": false
+    },
+    {
+      "original": "C:/Users/Admin/Desktop/FXR90 API Review and Issue Tracker/Developer Requests/Set Mode - Unified REST Schema Corrections.xlsx",
+      "delivered": "C:/Users/Admin/Desktop/FXR90 API Review and Issue Tracker/Developer Requests/Set Mode - Unified REST Schema Corrections.xlsx",
+      "sha256": "3b7f1d576c6db60b3c5668bc29443753c810cc37403a749c7d477a1f032f31d9",
+      "separateUpdatedCopy": false
+    },
+    {
+      "original": "C:/Users/Admin/Desktop/FXR90 API Review and Issue Tracker/Issue Tracker/FXR90 API Master Tracker - Current.xlsx",
+      "delivered": "C:/Users/Admin/Desktop/FXR90 API Review and Issue Tracker/Issue Tracker/FXR90 API Master Tracker - Current.xlsx",
+      "sha256": "5bbffc0134703dbeaaf6dd5b5786e2251a7359d0c74839cb42fe16e8085b41f3",
+      "separateUpdatedCopy": false
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaChecks": 11,
+  "componentExamplesValidated": 14,
+  "checks": [
+    "Shared candidate identical: components.schemas.tagReportFilter.v1",
+    "Shared candidate identical: components.schemas.operatingMode.v1",
+    "Shared candidate identical: components.schemas.rssiFilter.v1",
+    "Shared candidate identical: components.schemas.error.v1",
+    "Shared candidate identical: components.schemas.inventorysettings.v1",
+    "Shared candidate identical: components.schemas.select.v1",
+    "Additional \u2014 Required top-level configuration section rejects empty and unknown-only objects",
+    "Additional \u2014 Required top-level configuration section retains supported section",
+    "Additional \u2014 Required reader-gateway section rejects empty and unknown-only objects",
+    "Additional \u2014 Required reader-gateway section retains supported section",
+    "Conditional uint32 representation accommodates the preserved large examples; developer width decision remains explicit"
+  ],
+  "notes": "Checks of review proposals only. Conditional source candidates are not applied to source or MQTT."
+}

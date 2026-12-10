@@ -1,0 +1,1448 @@
+{
+  "date": "2026-12-10",
+  "file": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\openapi_md.json",
+  "before_sha256": "31985d7044b6beea2f1487d9637aa0839d20b2f37b63a597ead9acdee0f8a64c",
+  "after_sha256": "2f1c216c80242ff8fdce3ba596aed23a77243a7425bbcdd0abc0f58f2eef39a9",
+  "backup": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\History\\openapi_md.before-Major-Endpoints-source-alignment-2026-12-10.json",
+  "source": "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Developer Updates\\openAPISpec 16.yaml",
+  "source_sha256": "51916258a365f4f2885230b31736df1b8ac157f028e1b6ab63037a9b9d5160be",
+  "actions": [
+    {
+      "path": [
+        "paths",
+        "/set_config",
+        "post",
+        "requestBody",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "properties",
+        "READER-GATEWAY",
+        "properties",
+        "retention"
+      ],
+      "reason": "ASC-3: global retention bounds/defaults/zero semantics",
+      "unified_source_location": "PUT /cloud/config request schema READER-GATEWAY.retention"
+    },
+    {
+      "path": [
+        "paths",
+        "/get_config",
+        "post",
+        "responses",
+        "default",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "oneOf",
+        0,
+        "properties",
+        "READER-GATEWAY",
+        "properties",
+        "retention"
+      ],
+      "reason": "ASC-3: global retention readback definition",
+      "unified_source_location": "GET /cloud/config response schema READER-GATEWAY.retention"
+    },
+    {
+      "path": [
+        "paths",
+        "/set_config",
+        "post",
+        "requestBody",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "properties",
+        "READER-GATEWAY",
+        "properties",
+        "endpointConfig",
+        "properties",
+        "data",
+        "properties",
+        "event",
+        "properties",
+        "connections",
+        "items",
+        "properties",
+        "additionalOptions",
+        "properties",
+        "retention"
+      ],
+      "reason": "ASC-3: per-data-connection retention limits",
+      "unified_source_location": "components.schemas.retention"
+    },
+    {
+      "path": [
+        "paths",
+        "/set_config",
+        "post",
+        "requestBody",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "properties",
+        "READER-GATEWAY",
+        "properties",
+        "endpointConfig",
+        "properties",
+        "data",
+        "properties",
+        "event",
+        "properties",
+        "connections",
+        "items",
+        "properties",
+        "additionalOptions",
+        "properties",
+        "dataAck"
+      ],
+      "reason": "ASC-32: required nonempty and strict dataAck",
+      "unified_source_location": "components.schemas.dataEventConfig.v1.connections.items.additionalOptions.dataAck"
+    },
+    {
+      "path": [
+        "paths",
+        "/set_config",
+        "post",
+        "requestBody",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "properties",
+        "READER-GATEWAY",
+        "properties",
+        "managementEventConfig",
+        "properties",
+        "errors",
+        "properties",
+        "cpu",
+        "properties",
+        "threshold"
+      ],
+      "reason": "ASC-4: integer CPU/RAM/flash threshold 1–100",
+      "unified_source_location": "components.schemas.eventsConfig.v1.errors.cpu.threshold"
+    },
+    {
+      "path": [
+        "paths",
+        "/set_config",
+        "post",
+        "requestBody",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "properties",
+        "READER-GATEWAY",
+        "properties",
+        "managementEventConfig",
+        "properties",
+        "errors",
+        "properties",
+        "ram",
+        "properties",
+        "threshold"
+      ],
+      "reason": "ASC-4: integer CPU/RAM/flash threshold 1–100",
+      "unified_source_location": "components.schemas.eventsConfig.v1.errors.ram.threshold"
+    },
+    {
+      "path": [
+        "paths",
+        "/set_config",
+        "post",
+        "requestBody",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "properties",
+        "READER-GATEWAY",
+        "properties",
+        "managementEventConfig",
+        "properties",
+        "errors",
+        "properties",
+        "flash",
+        "properties",
+        "threshold"
+      ],
+      "reason": "ASC-4: integer CPU/RAM/flash threshold 1–100",
+      "unified_source_location": "components.schemas.eventsConfig.v1.errors.flash.threshold"
+    },
+    {
+      "path": [
+        "paths",
+        "/set_config",
+        "post",
+        "requestBody",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "properties",
+        "READER-GATEWAY",
+        "properties",
+        "managementEventConfig",
+        "properties",
+        "warnings",
+        "properties",
+        "cpu",
+        "properties",
+        "threshold"
+      ],
+      "reason": "ASC-4: integer CPU/RAM/flash threshold 1–100",
+      "unified_source_location": "components.schemas.eventsConfig.v1.warnings.cpu.threshold"
+    },
+    {
+      "path": [
+        "paths",
+        "/set_config",
+        "post",
+        "requestBody",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "properties",
+        "READER-GATEWAY",
+        "properties",
+        "managementEventConfig",
+        "properties",
+        "warnings",
+        "properties",
+        "ram",
+        "properties",
+        "threshold"
+      ],
+      "reason": "ASC-4: integer CPU/RAM/flash threshold 1–100",
+      "unified_source_location": "components.schemas.eventsConfig.v1.warnings.ram.threshold"
+    },
+    {
+      "path": [
+        "paths",
+        "/set_config",
+        "post",
+        "requestBody",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "properties",
+        "READER-GATEWAY",
+        "properties",
+        "managementEventConfig",
+        "properties",
+        "warnings",
+        "properties",
+        "flash",
+        "properties",
+        "threshold"
+      ],
+      "reason": "ASC-4: integer CPU/RAM/flash threshold 1–100",
+      "unified_source_location": "components.schemas.eventsConfig.v1.warnings.flash.threshold"
+    },
+    {
+      "path": [
+        "paths",
+        "/set_config",
+        "post",
+        "requestBody",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "properties",
+        "READER-GATEWAY",
+        "properties",
+        "managementEventConfig",
+        "properties",
+        "warnings"
+      ],
+      "reason": "ASC-4: declared warning userApp with 30–86400 second ranges",
+      "unified_source_location": "components.schemas.eventsConfig.v1.warnings.userApp"
+    },
+    {
+      "path": [
+        "paths",
+        "/get_config",
+        "post",
+        "responses",
+        "default",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "oneOf",
+        0,
+        "properties",
+        "READER-GATEWAY",
+        "properties",
+        "managementEventConfig",
+        "properties",
+        "warnings",
+        "properties",
+        "ntp"
+      ],
+      "reason": "ASC-23: Boolean or object NTP warning readback",
+      "unified_source_location": "GET /cloud/config response managementEventConfig.warnings.ntp"
+    },
+    {
+      "path": [
+        "paths",
+        "/set_config",
+        "post",
+        "requestBody",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "properties",
+        "READER-GATEWAY",
+        "properties",
+        "endpointConfig",
+        "properties",
+        "data",
+        "properties",
+        "event",
+        "properties",
+        "connections",
+        "items",
+        "properties",
+        "options",
+        "properties",
+        "endpoint",
+        "properties",
+        "port"
+      ],
+      "reason": "ASC-2: integer broker port",
+      "unified_source_location": "components.schemas.mqttEndpointObj.v1.port"
+    },
+    {
+      "path": [
+        "paths",
+        "/set_network",
+        "post",
+        "requestBody",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload"
+      ],
+      "reason": "ASC-17: exactly one FXR interface per write",
+      "unified_source_location": "components.schemas.SetNetworkRequestFXR"
+    },
+    {
+      "path": [
+        "paths",
+        "/set_network",
+        "post",
+        "requestBody",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "properties",
+        "eth0",
+        "properties",
+        "IPV6",
+        "properties",
+        "prefix",
+        "example"
+      ],
+      "reason": "ASC-1/18: string IPv6 prefix property example",
+      "unified_source_location": "components.schemas.FXR_WriteIPV6 / FXR_IPV6Config"
+    },
+    {
+      "path": [
+        "paths",
+        "/set_network",
+        "post",
+        "requestBody",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "properties",
+        "mlan0",
+        "properties",
+        "IPV6",
+        "properties",
+        "prefix",
+        "example"
+      ],
+      "reason": "ASC-1/18: string IPv6 prefix property example",
+      "unified_source_location": "components.schemas.FXR_WriteIPV6 / FXR_IPV6Config"
+    },
+    {
+      "path": [
+        "paths",
+        "/set_network",
+        "post",
+        "requestBody",
+        "content",
+        "application/json",
+        "examples",
+        "Network_ethernet_dhcp_8021x_tls",
+        "value",
+        "payload",
+        "eth0",
+        "security",
+        "802_1XEAP"
+      ],
+      "reason": "ASC-28: omit invalid empty TLS innerAuthentication",
+      "unified_source_location": "PUT /cloud/network corrected TLS request examples"
+    },
+    {
+      "path": [
+        "paths",
+        "/set_network",
+        "post",
+        "requestBody",
+        "content",
+        "application/json",
+        "examples",
+        "Network_ethernet_static",
+        "value",
+        "payload",
+        "eth0",
+        "IPV6",
+        "prefix"
+      ],
+      "reason": "ASC-1/18: string IPv6 prefix operation example",
+      "unified_source_location": "PUT/GET /cloud/network string prefix examples"
+    },
+    {
+      "path": [
+        "paths",
+        "/set_network",
+        "post",
+        "requestBody",
+        "content",
+        "application/json",
+        "examples",
+        "Network_ethernet_static_8021x_tls",
+        "value",
+        "payload",
+        "eth0",
+        "IPV6",
+        "prefix"
+      ],
+      "reason": "ASC-1/18: string IPv6 prefix operation example",
+      "unified_source_location": "PUT/GET /cloud/network string prefix examples"
+    },
+    {
+      "path": [
+        "paths",
+        "/set_network",
+        "post",
+        "requestBody",
+        "content",
+        "application/json",
+        "examples",
+        "Network_ethernet_static_8021x_tls",
+        "value",
+        "payload",
+        "eth0",
+        "security",
+        "802_1XEAP"
+      ],
+      "reason": "ASC-28: omit invalid empty TLS innerAuthentication",
+      "unified_source_location": "PUT /cloud/network corrected TLS request examples"
+    },
+    {
+      "path": [
+        "paths",
+        "/set_network",
+        "post",
+        "requestBody",
+        "content",
+        "application/json",
+        "examples",
+        "Network_wifi_static",
+        "value",
+        "payload",
+        "mlan0",
+        "IPV6",
+        "prefix"
+      ],
+      "reason": "ASC-1/18: string IPv6 prefix operation example",
+      "unified_source_location": "PUT/GET /cloud/network string prefix examples"
+    },
+    {
+      "path": [
+        "paths",
+        "/set_network",
+        "post",
+        "requestBody",
+        "content",
+        "application/json",
+        "examples",
+        "Network_wifi_wpa2_enterprise_tls",
+        "value",
+        "payload",
+        "mlan0",
+        "accesspoint",
+        "security",
+        "WPA2Enterprise"
+      ],
+      "reason": "ASC-28: omit invalid empty TLS innerAuthentication",
+      "unified_source_location": "PUT /cloud/network corrected TLS request examples"
+    },
+    {
+      "path": [
+        "paths",
+        "/get_network",
+        "post",
+        "responses",
+        "default",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "oneOf",
+        0,
+        "properties",
+        "networkInterface",
+        "properties",
+        "eth0",
+        "properties",
+        "IPV6",
+        "properties",
+        "prefix",
+        "example"
+      ],
+      "reason": "ASC-1/18: string IPv6 prefix property example",
+      "unified_source_location": "components.schemas.FXR_WriteIPV6 / FXR_IPV6Config"
+    },
+    {
+      "path": [
+        "paths",
+        "/get_network",
+        "post",
+        "responses",
+        "default",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "oneOf",
+        0,
+        "properties",
+        "networkInterface",
+        "properties",
+        "mlan0",
+        "properties",
+        "IPV6",
+        "properties",
+        "prefix",
+        "example"
+      ],
+      "reason": "ASC-1/18: string IPv6 prefix property example",
+      "unified_source_location": "components.schemas.FXR_WriteIPV6 / FXR_IPV6Config"
+    },
+    {
+      "path": [
+        "paths",
+        "/get_network",
+        "post",
+        "responses",
+        "default",
+        "content",
+        "application/json",
+        "examples",
+        "Ethernet",
+        "value",
+        "payload",
+        "networkInterface",
+        "eth0",
+        "IPV6",
+        "prefix"
+      ],
+      "reason": "ASC-1/18: string IPv6 prefix operation example",
+      "unified_source_location": "PUT/GET /cloud/network string prefix examples"
+    },
+    {
+      "path": [
+        "paths",
+        "/set_config",
+        "post",
+        "requestBody",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "properties",
+        "GPIO-LED",
+        "properties",
+        "LEDDefaults"
+      ],
+      "reason": "ASC-44/52: OFF startup color on confirmed LED 3",
+      "unified_source_location": "components.schemas.GPIOLEDConfig.v1.LEDDefaults.3"
+    },
+    {
+      "path": [
+        "paths",
+        "/set_config",
+        "post",
+        "requestBody",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "properties",
+        "GPIO-LED",
+        "properties",
+        "GPI_1_H",
+        "items",
+        "anyOf",
+        0,
+        "properties",
+        "conditions",
+        "oneOf",
+        0
+      ],
+      "reason": "ASC-44/52: applicable FXR condition additions and state meaning",
+      "unified_source_location": "components.schemas.conditionsArray.v1"
+    },
+    {
+      "path": [
+        "paths",
+        "/get_config",
+        "post",
+        "responses",
+        "default",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "oneOf",
+        0,
+        "properties",
+        "GPIO-LED",
+        "anyOf",
+        1,
+        "properties",
+        "LEDDefaults"
+      ],
+      "reason": "ASC-44/52: OFF startup color on confirmed LED 3",
+      "unified_source_location": "components.schemas.GPIOLEDConfig.v1.LEDDefaults.3"
+    },
+    {
+      "path": [
+        "paths",
+        "/get_config",
+        "post",
+        "responses",
+        "default",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "oneOf",
+        0,
+        "properties",
+        "GPIO-LED",
+        "anyOf",
+        1,
+        "properties",
+        "GPI_1_H",
+        "items",
+        "anyOf",
+        0,
+        "properties",
+        "conditions",
+        "oneOf",
+        0
+      ],
+      "reason": "ASC-44/52: applicable FXR condition additions and state meaning",
+      "unified_source_location": "components.schemas.conditionsArray.v1"
+    },
+    {
+      "path": [
+        "components",
+        "schemas",
+        "conditionsArray.v1"
+      ],
+      "reason": "ASC-44/52: applicable FXR condition additions and state meaning",
+      "unified_source_location": "components.schemas.conditionsArray.v1"
+    },
+    {
+      "path": [
+        "paths",
+        "/set_config",
+        "post",
+        "responses",
+        "default",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "oneOf",
+        1,
+        "properties",
+        "code"
+      ],
+      "reason": "ASC-13: generic integer failure code acceptance",
+      "unified_source_location": "components.schemas.error.v1"
+    },
+    {
+      "path": [
+        "paths",
+        "/get_config",
+        "post",
+        "responses",
+        "default",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "oneOf",
+        1,
+        "properties",
+        "code"
+      ],
+      "reason": "ASC-13: generic integer failure code acceptance",
+      "unified_source_location": "components.schemas.error.v1"
+    },
+    {
+      "path": [
+        "paths",
+        "/set_network",
+        "post",
+        "responses",
+        "default",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "oneOf",
+        1,
+        "properties",
+        "code"
+      ],
+      "reason": "ASC-13: generic integer failure code acceptance",
+      "unified_source_location": "components.schemas.error.v1"
+    },
+    {
+      "path": [
+        "paths",
+        "/get_network",
+        "post",
+        "responses",
+        "default",
+        "content",
+        "application/json",
+        "schema",
+        "properties",
+        "payload",
+        "oneOf",
+        1,
+        "properties",
+        "code"
+      ],
+      "reason": "ASC-13: generic integer failure code acceptance",
+      "unified_source_location": "components.schemas.error.v1"
+    }
+  ],
+  "semantic_edit_count": 47,
+  "tests": [
+    {
+      "case": "set_config MQTT envelope requirements/types/strictness preserved",
+      "pass": true
+    },
+    {
+      "case": "get_config MQTT envelope requirements/types/strictness preserved",
+      "pass": true
+    },
+    {
+      "case": "set_network MQTT envelope requirements/types/strictness preserved",
+      "pass": true
+    },
+    {
+      "case": "get_network MQTT envelope requirements/types/strictness preserved",
+      "pass": true
+    },
+    {
+      "case": "set_mode MQTT envelope requirements/types/strictness preserved",
+      "pass": true
+    },
+    {
+      "case": "get_mode MQTT envelope requirements/types/strictness preserved",
+      "pass": true
+    },
+    {
+      "case": "empty network payload rejected",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "one interface accepted",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "two interfaces rejected",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "unknown interface rejected",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "complete dataAck accepted",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "dataAck correlation field required",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "empty ACK topic rejected",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "unknown ACK key rejected",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "NTP warning object accepted",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "NTP warning Boolean retained",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "retention throttle zero rejected",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "retention throttle one accepted",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "retention event zero accepted",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "retention negative time rejected",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "errors cpu threshold 100 accepted",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "errors cpu fractional threshold rejected",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "errors ram threshold 100 accepted",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "errors ram fractional threshold rejected",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "errors flash threshold 100 accepted",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "errors flash fractional threshold rejected",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "warnings cpu threshold 100 accepted",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "warnings cpu fractional threshold rejected",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "warnings ram threshold 100 accepted",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "warnings ram fractional threshold rejected",
+      "valid": false,
+      "expected": false
+    },
+    {
+      "case": "warnings flash threshold 100 accepted",
+      "valid": true,
+      "expected": true
+    },
+    {
+      "case": "warnings flash fractional threshold rejected",
+      "valid": false,
+      "expected": false
+    }
+  ],
+  "examples": [
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "aws_data_endpoint",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "azure_data_endpoint",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "clear_data_configuration",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "cloud_event_gpio_led",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "combined_configuration",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "conditional_gpio_led",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "gpi_event_gpio_led",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "gpio_led_defaults",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "http_post_data_endpoint",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "mqtt_data_endpoint",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "mqtt_data_endpoint_with_batching",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "rfid_xml_profile",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "tag_and_radio_event_gpio_led",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "tcpip_server_data_endpoint",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_config",
+      "section": "requestBody",
+      "example": "websocket_data_endpoint",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_config",
+      "section": "responses",
+      "example": "success",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "get_config",
+      "section": "requestBody",
+      "example": "get_configuration",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "get_config",
+      "section": "responses",
+      "example": "full_configuration",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_bluetooth",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_ethernet_dhcp",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_ethernet_dhcp_8021x_peap_mschapv2",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_ethernet_dhcp_8021x_tls",
+      "valid_before": false,
+      "valid_after": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_ethernet_dhcp_8021x_ttls_mschapv2",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_ethernet_static",
+      "valid_before": false,
+      "valid_after": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_ethernet_static_8021x_tls",
+      "valid_before": false,
+      "valid_after": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_hotspot",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_wan",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_wan_esim",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_wifi_dhcp",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_wifi_security_wpa2_personal",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_wifi_security_wpa3_personal",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_wifi_static",
+      "valid_before": false,
+      "valid_after": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_wifi_wpa2_enterprise_peap_tls",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_wifi_wpa2_enterprise_tls",
+      "valid_before": false,
+      "valid_after": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_wifi_wpa2_enterprise_ttls_tls",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_wifi_wpa3_enterprise_peap_mschapv2",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_network",
+      "section": "requestBody",
+      "example": "Network_wifi_wpa3_enterprise_ttls_mschapv2",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_network",
+      "section": "responses",
+      "example": "success",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "get_network",
+      "section": "requestBody",
+      "example": "all_interfaces",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "get_network",
+      "section": "requestBody",
+      "example": "interface_bnep0",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "get_network",
+      "section": "requestBody",
+      "example": "interface_eth0",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "get_network",
+      "section": "responses",
+      "example": "all_interfaces",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "get_network",
+      "section": "responses",
+      "example": "Bluetooth",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "get_network",
+      "section": "responses",
+      "example": "Ethernet",
+      "valid_before": false,
+      "valid_after": true
+    },
+    {
+      "command": "get_network",
+      "section": "responses",
+      "example": "Hotspot",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "get_network",
+      "section": "responses",
+      "example": "WAN",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "get_network",
+      "section": "responses",
+      "example": "WiFi",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_mode",
+      "section": "requestBody",
+      "example": "access_operations",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_mode",
+      "section": "requestBody",
+      "example": "conveyor_baseline",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_mode",
+      "section": "requestBody",
+      "example": "custom_comprehensive",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_mode",
+      "section": "requestBody",
+      "example": "filter_by_prefix",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_mode",
+      "section": "requestBody",
+      "example": "inventory_report_interval",
+      "valid_before": false,
+      "valid_after": false
+    },
+    {
+      "command": "set_mode",
+      "section": "requestBody",
+      "example": "portal_gpi_trigger",
+      "valid_before": false,
+      "valid_after": false
+    },
+    {
+      "command": "set_mode",
+      "section": "requestBody",
+      "example": "radio_stop_duration",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_mode",
+      "section": "requestBody",
+      "example": "report_filter",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_mode",
+      "section": "requestBody",
+      "example": "simple_baseline",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_mode",
+      "section": "requestBody",
+      "example": "write_access_password",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "set_mode",
+      "section": "responses",
+      "example": "success",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "get_mode",
+      "section": "requestBody",
+      "example": "verbose_false",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "get_mode",
+      "section": "requestBody",
+      "example": "verbose_true",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "get_mode",
+      "section": "responses",
+      "example": "CONVEYOR",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "get_mode",
+      "section": "responses",
+      "example": "INVENTORY",
+      "valid_before": false,
+      "valid_after": false
+    },
+    {
+      "command": "get_mode",
+      "section": "responses",
+      "example": "PORTAL",
+      "valid_before": false,
+      "valid_after": false
+    },
+    {
+      "command": "get_mode",
+      "section": "responses",
+      "example": "SIMPLE",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "get_mode",
+      "section": "responses",
+      "example": "verbose_false",
+      "valid_before": true,
+      "valid_after": true
+    },
+    {
+      "command": "get_mode",
+      "section": "responses",
+      "example": "verbose_true",
+      "valid_before": false,
+      "valid_after": false
+    }
+  ],
+  "test_count": 98,
+  "examples_newly_valid": 6,
+  "preexisting_invalid_examples_remaining": [
+    {
+      "command": "set_mode",
+      "section": "requestBody",
+      "example": "inventory_report_interval",
+      "valid_before": false,
+      "valid_after": false
+    },
+    {
+      "command": "set_mode",
+      "section": "requestBody",
+      "example": "portal_gpi_trigger",
+      "valid_before": false,
+      "valid_after": false
+    },
+    {
+      "command": "get_mode",
+      "section": "responses",
+      "example": "INVENTORY",
+      "valid_before": false,
+      "valid_after": false
+    },
+    {
+      "command": "get_mode",
+      "section": "responses",
+      "example": "PORTAL",
+      "valid_before": false,
+      "valid_after": false
+    },
+    {
+      "command": "get_mode",
+      "section": "responses",
+      "example": "verbose_true",
+      "valid_before": false,
+      "valid_after": false
+    }
+  ],
+  "protected_hashes": {
+    "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Developer Updates\\openAPISpec 16.yaml": "51916258a365f4f2885230b31736df1b8ac157f028e1b6ab63037a9b9d5160be",
+    "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Approved Schemas\\FXR_rest_api.yaml": "6a850f67b71f24e4f0531106eed7371b4b94da1379d1c9fcfa46c9dcb3a06cc1",
+    "C:\\Users\\Admin\\Desktop\\FXR90 API Review and Issue Tracker\\Documentation Team Updates\\openapi_md.json": "76c30a1f081df33818088bbdb90f6965df75c63f6696d80dba4a231be749a542"
+  },
+  "scope": "Only confirmed source corrections aligned in MQTT. REST documentation/source are unchanged. No reader execution. Missing response error branches are not invented. Source-only modern keywords and FX-only branches were not copied into MQTT 3.0.",
+  "review_workbook": "C:/Users/Admin/Desktop/FXR90 API Review and Issue Tracker/Developer Requests/Unified REST API - Major Endpoint Corrections.xlsx",
+  "tracker_file": "C:/Users/Admin/Desktop/FXR90 API Review and Issue Tracker/Issue Tracker/FXR90 API Master Tracker - Current.xlsx",
+  "tracker_sha256": "066584ec5ee19b6e0e813ec8062b2bd199821c2cd2ef51a80578511ca8413f20"
+}
