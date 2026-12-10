@@ -1,5 +1,11 @@
 # REST and MQTT API schema review
 
+## Latest MQTT issue tracker
+
+[MQTT Documentation Issue Tracker.xlsx](project/Issue%20Tracker/MQTT%20Documentation%20Issue%20Tracker.xlsx)
+
+Tracks all 58 MQTT findings with six columns: finding, command, issue, status, remaining work, and response/update. Findings opens first; Summary is the second tab. Status means corrected in the working MQTT schema, using the published documentation as the starting point. Publication is a separate step.
+
 ## Latest REST review
 
 [Download Unified REST API Schema Review - Developer Corrections.xlsx](project/Developer%20Requests/Unified%20REST%20API%20Schema%20Review%20-%20Developer%20Corrections.xlsx)
